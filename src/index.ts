@@ -20,6 +20,7 @@ app.use(session({
 app.use('/auth', routes.auth);
 app.use('/profile', routes.profile);
 app.use('/search', routes.search);
+app.use('/recommend', routes.recommend);
 
 // Basic health check
 app.get('/', (req, res) => {

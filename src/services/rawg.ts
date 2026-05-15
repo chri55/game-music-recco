@@ -1,0 +1,136 @@
+const RAWG_API = 'https://api.rawg.io/api';
+
+async function rawgFetch(path: string, params: Record<string, string> = {}) {
+  const url = new URL(`${RAWG_API}${path}`);
+  url.searchParams.set('key', process.env.RAWG_API_KEY as string);
+  for (const [k, v] of Object.entries(params)) url.searchParams.set(k, v);
+
+  const res = await fetch(url.toString());
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({}));
+    throw new Error(`RAWG API error ${res.status}: ${err?.detail ?? path}`);
+  }
+  return res.json();
+}
+
+// -------------------------------------------------------------------
+// Paginated list utilities
+// -------------------------------------------------------------------
+
+export interface RawgCategory {
+  id: number;
+  name: string;
+  slug: string;
+  games_count: number;
+}
+
+// Follows RAWG's `next` URLs until exhausted or maxResults is reached.
+// The first URL is built by rawgFetch so the API key is already embedded
+// in subsequent `next` links returned by the API.
+async function fetchAllPages<T>(path: string, params: Record<string, string>, maxResults: number): Promise<T[]> {
+  const all: T[] = [];
+  // Kick off with rawgFetch so the key is set; after that follow RAWG's own `next` URLs
+  let data = await rawgFetch(path, { ...params, page_size: '40' });
+  all.push(...data.results);
+
+  while (data.next && all.length < maxResults) {
+    const res = await fetch(data.next as string);
+    if (!res.ok) throw new Error(`RAWG pagination error ${res.status}`);
+    data = await res.json();
+    all.push(...data.results);
+  }
+
+  return all.slice(0, maxResults);
+}
+
+const cache: { genres: RawgCategory[] | null; tags: RawgCategory[] | null } = {
+  genres: null,
+  tags: null,
+};
+
+export function clearCache() {
+  cache.genres = null;
+  cache.tags = null;
+}
+
+// Genres: only 19 exist in RAWG — always fetch all of them.
+export async function getAllGenres(): Promise<RawgCategory[]> {
+  if (!cache.genres) {
+    cache.genres = await fetchAllPages<RawgCategory>('/genres', {}, Infinity);
+  }
+  return cache.genres;
+}
+
+// Tags: 9700+ exist — default cap is 500 (top by games_count, which is RAWG's default order).
+// Pass a higher maxResults if you need more coverage.
+export async function getAllTags(maxResults = 500): Promise<RawgCategory[]> {
+  if (!cache.tags) {
+    cache.tags = await fetchAllPages<RawgCategory>('/tags', {}, maxResults);
+  }
+  return cache.tags;
+}
+
+// -------------------------------------------------------------------
+// Game search
+// -------------------------------------------------------------------
+
+// Friendly platform name → RAWG platform ID
+export const PLATFORMS: Record<string, number> = {
+  pc: 4,
+  macos: 5,
+  linux: 6,
+  ps5: 187,
+  ps4: 18,
+  ps3: 16,
+  'xbox-series': 186,
+  'xbox-one': 1,
+  'xbox-360': 14,
+  switch: 7,
+  ios: 3,
+  android: 21,
+};
+
+export interface GameSearchOptions {
+  genres: string[];
+  tags: string[];
+  excludeGenres?: string[];  // slugs to remove before querying
+  excludeTags?: string[];    // slugs to remove before querying
+  platforms?: string[];      // keys from PLATFORMS above
+  releasedAfter?: string;    // YYYY-MM-DD
+  releasedBefore?: string;   // YYYY-MM-DD
+  pageSize?: number;
+}
+
+export async function searchGames(options: GameSearchOptions) {
+  const {
+    genres,
+    tags,
+    excludeGenres = [],
+    excludeTags = [],
+    platforms = [],
+    releasedAfter,
+    releasedBefore,
+    pageSize = 10,
+  } = options;
+
+  const filteredGenres = genres.filter(g => !excludeGenres.includes(g));
+  const filteredTags = tags.filter(t => !excludeTags.includes(t));
+
+  const params: Record<string, string> = {
+    ordering: '-rating',
+    page_size: String(pageSize),
+  };
+
+  if (filteredGenres.length) params.genres = filteredGenres.join(',');
+  if (filteredTags.length) params.tags = filteredTags.join(',');
+
+  const platformIds = platforms
+    .map(p => PLATFORMS[p.toLowerCase()])
+    .filter(Boolean);
+  if (platformIds.length) params.platforms = platformIds.join(',');
+
+  // RAWG expects "dates=YYYY-MM-DD,YYYY-MM-DD" — both sides required or results are empty
+  if (releasedAfter && releasedBefore) params.dates = `${releasedAfter},${releasedBefore}`;
+
+  return rawgFetch('/games', params);
+}

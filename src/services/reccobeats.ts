@@ -16,16 +16,12 @@ async function reccoBeatsFetch(path: string, options: RequestInit = {}) {
     throw new Error(`Spotify API Error ${res.status}: ${err.error.message ?? path}`);
   }
 
-  const body = await res.json();
-  console.log({body});
-  return body.content;
+  return await res.json();
 }
 
 // Fetch audio features for up to 100 track IDs at once
 export async function getAudioFeatures(trackIds: string[]) {
-  console.log({trackIds});
   const params = new URLSearchParams({ ids: trackIds.join(',') });
-  console.log({params});
   const data = await reccoBeatsFetch(`/audio-features?${params}`);
-  return data as any[];
+  return data.content as any[];
 }
