@@ -2,6 +2,8 @@ import { useState } from 'react'
 import { useLazyGetGameRecommendationsQuery } from '../store/api'
 import GameFilters, { DEFAULT_FILTERS, type GameFilterState } from '../components/GameFilters'
 import GameCard from '../components/GameCard'
+import layout from './recommendationLayout.module.css'
+import styles from './PlaylistRecommendations.module.css'
 
 function isValidSpotifyUrl(url: string): boolean {
   return (
@@ -36,64 +38,56 @@ export default function PlaylistRecommendations() {
   const serverError = isError && (error as any)?.data?.error
 
   return (
-    <div style={{ display: 'flex', gap: 32, padding: 32, maxWidth: 1200, margin: '0 auto' }}>
+    <div className={layout.page}>
 
-      <aside style={{ width: 220, flexShrink: 0 }}>
-        <h2 style={{ marginTop: 0, marginBottom: 20 }}>Filters</h2>
+      <aside className={layout.sidebar}>
+        <h2 className={layout.sidebarHeading}>Filters</h2>
         <GameFilters filters={filters} onChange={setFilters} dateError={dateError} hideTimeRange />
         <button
+          className={layout.searchButton}
           onClick={handleSearch}
           disabled={isLoading || !canSearch}
-          style={{ width: '100%', marginTop: 24, padding: '10px 0', cursor: isLoading ? 'wait' : 'pointer' }}
         >
           {isLoading ? 'Finding games…' : 'Find games'}
         </button>
       </aside>
 
-      <main style={{ flex: 1 }}>
-        <h1 style={{ marginTop: 0 }}>Playlist / album recommendations</h1>
+      <main className={layout.main}>
+        <h1 className={layout.pageTitle}>Playlist / album recommendations</h1>
 
-        <div style={{ marginBottom: 24 }}>
-          <label style={{ display: 'block', fontWeight: 600, marginBottom: 6 }}>
-            Spotify playlist or album URL
-          </label>
+        <div className={styles.urlSection}>
+          <label className={styles.urlLabel}>Spotify playlist or album URL</label>
           <input
             type="url"
+            className={styles.urlInput}
             value={url}
             onChange={e => setUrl(e.target.value)}
             placeholder="https://open.spotify.com/playlist/…"
-            style={{ width: '100%', boxSizing: 'border-box', padding: '8px 10px', fontSize: 14 }}
           />
-          {urlError && (
-            <span style={{ fontSize: 12, color: '#c0392b' }}>{urlError}</span>
-          )}
+          {urlError && <span className={styles.urlError}>{urlError}</span>}
         </div>
 
         {!data && !isLoading && !isError && (
-          <p style={{ color: '#888' }}>
+          <p className={layout.hint}>
             Paste a Spotify playlist or album link above and click "Find games" to get recommendations.
           </p>
         )}
 
         {isError && (
-          <p style={{ color: '#c0392b' }}>
+          <p className={layout.errorText}>
             {serverError ?? 'Something went wrong. Try again.'}
           </p>
         )}
 
         {data && (
           <>
-            <p style={{ color: '#888', marginBottom: 16 }}>
+            <p className={layout.matchSummary}>
               Matched{' '}
               <strong>{data.profile.trackCount} track{data.profile.trackCount !== 1 ? 's' : ''}</strong>{' '}
               to <strong>{data.genres.join(', ')}</strong> with tags{' '}
               <strong>{data.tags.join(', ')}</strong>
             </p>
-            <div style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))',
-              gap: 16,
-            }}>
+            <div className={layout.grid}>
               {data.games.map(game => (
                 <GameCard key={game.id} game={game} />
               ))}

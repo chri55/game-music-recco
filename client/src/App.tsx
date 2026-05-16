@@ -1,27 +1,28 @@
 import { Link, Redirect, Route, Switch, useRoute } from 'wouter'
 import { useGetHealthQuery } from './store/api'
+import { useTheme } from './context/theme'
 import Login from './routes/Login'
 import GameRecommendations from './routes/GameRecommendations'
 import PlaylistRecommendations from './routes/PlaylistRecommendations'
 import DevAnalyze from './routes/DevAnalyze'
+import styles from './App.module.css'
 
 function Nav() {
   const [onGames] = useRoute('/games')
   const [onPlaylist] = useRoute('/playlist')
-  const linkStyle = (active: boolean): React.CSSProperties => ({
-    padding: '8px 16px',
-    borderRadius: 6,
-    textDecoration: 'none',
-    fontWeight: 500,
-    fontSize: 14,
-    background: active ? '#1db954' : 'transparent',
-    color: active ? '#fff' : '#555',
-    border: active ? 'none' : '1px solid #ddd',
-  })
+  const { theme, toggle } = useTheme()
   return (
-    <nav style={{ display: 'flex', gap: 8, padding: '12px 32px', borderBottom: '1px solid #eee' }}>
-      <Link href="/games" style={linkStyle(!!onGames)}>My listening history</Link>
-      <Link href="/playlist" style={linkStyle(!!onPlaylist)}>Playlist / Album</Link>
+    <nav className={styles.nav}>
+      <Link href="/games" className={[styles.navLink, onGames ? styles.active : ''].filter(Boolean).join(' ')}>
+        My listening history
+      </Link>
+      <Link href="/playlist" className={[styles.navLink, onPlaylist ? styles.active : ''].filter(Boolean).join(' ')}>
+        Playlist / Album
+      </Link>
+      <span className={styles.navSpacer} />
+      <button className={styles.themeToggle} onClick={toggle}>
+        {theme === 'dark' ? 'Light mode' : 'Dark mode'}
+      </button>
     </nav>
   )
 }

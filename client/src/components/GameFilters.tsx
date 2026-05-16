@@ -1,4 +1,5 @@
 import { ALL_SOURCES, type GameSource } from '@game-music-rec/shared'
+import styles from './GameFilters.module.css'
 
 export interface GameFilterState {
   timeRange: 'short_term' | 'medium_term' | 'long_term'
@@ -78,14 +79,14 @@ const PLATFORM_GROUPS = [
   {
     group: 'Atari',
     platforms: [
-      { slug: 'atari-2600',     label: 'Atari 2600' },
-      { slug: 'atari-5200',     label: 'Atari 5200' },
-      { slug: 'atari-7800',     label: 'Atari 7800' },
-      { slug: 'atari-8bit',     label: 'Atari 8-bit' },
-      { slug: 'atari-st',       label: 'Atari ST' },
-      { slug: 'atari-lynx',     label: 'Atari Lynx' },
+      { slug: 'atari-2600',      label: 'Atari 2600' },
+      { slug: 'atari-5200',      label: 'Atari 5200' },
+      { slug: 'atari-7800',      label: 'Atari 7800' },
+      { slug: 'atari-8bit',      label: 'Atari 8-bit' },
+      { slug: 'atari-st',        label: 'Atari ST' },
+      { slug: 'atari-lynx',      label: 'Atari Lynx' },
       { slug: 'atari-flashback', label: 'Atari Flashback' },
-      { slug: 'atari-xegs',     label: 'Atari XEGS' },
+      { slug: 'atari-xegs',      label: 'Atari XEGS' },
     ],
   },
   {
@@ -115,7 +116,7 @@ export default function GameFilters({ filters, onChange, dateError, hideTimeRang
   }
 
   function toggleSource(source: GameSource) {
-    if (filters.sources.includes(source) && filters.sources.length === 1) return // keep at least one
+    if (filters.sources.includes(source) && filters.sources.length === 1) return
     const next = filters.sources.includes(source)
       ? filters.sources.filter(s => s !== source)
       : [...filters.sources, source]
@@ -130,17 +131,15 @@ export default function GameFilters({ filters, onChange, dateError, hideTimeRang
   }
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
+    <div className={styles.filters}>
 
       {!hideTimeRange && (
         <div>
-          <label style={{ display: 'block', fontWeight: 600, marginBottom: 6 }}>
-            Listening history
-          </label>
+          <label className={styles.label}>Listening history</label>
           <select
+            className={styles.select}
             value={filters.timeRange}
             onChange={e => set('timeRange', e.target.value as GameFilterState['timeRange'])}
-            style={{ width: '100%' }}
           >
             {TIME_RANGES.map(r => (
               <option key={r.value} value={r.value}>{r.label}</option>
@@ -150,16 +149,14 @@ export default function GameFilters({ filters, onChange, dateError, hideTimeRang
       )}
 
       <div>
-        <label style={{ display: 'block', fontWeight: 600, marginBottom: 6 }}>
-          Sources
-        </label>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+        <label className={styles.label}>Sources</label>
+        <div className={styles.checkList}>
           {ALL_SOURCES.map(source => {
             const isLast = filters.sources.includes(source) && filters.sources.length === 1
             return (
               <label
                 key={source}
-                style={{ display: 'flex', alignItems: 'center', gap: 8, cursor: isLast ? 'not-allowed' : 'pointer', fontSize: 13 }}
+                className={`${styles.checkLabel} ${isLast ? styles.checkLabelDisabled : ''}`}
               >
                 <input
                   type="checkbox"
@@ -175,18 +172,14 @@ export default function GameFilters({ filters, onChange, dateError, hideTimeRang
       </div>
 
       <div>
-        <label style={{ display: 'block', fontWeight: 600, marginBottom: 8 }}>
-          Platforms
-        </label>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+        <label className={styles.label}>Platforms</label>
+        <div className={styles.platformGroups}>
           {PLATFORM_GROUPS.map(({ group, platforms }) => (
             <div key={group}>
-              <div style={{ fontSize: 11, fontWeight: 600, textTransform: 'uppercase', color: '#999', marginBottom: 4 }}>
-                {group}
-              </div>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
+              <div className={styles.platformGroupHeading}>{group}</div>
+              <div className={styles.platformList}>
                 {platforms.map(p => (
-                  <label key={p.slug} style={{ display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer', fontSize: 13 }}>
+                  <label key={p.slug} className={styles.checkLabel}>
                     <input
                       type="checkbox"
                       checked={filters.platforms.includes(p.slug)}
@@ -202,46 +195,42 @@ export default function GameFilters({ filters, onChange, dateError, hideTimeRang
       </div>
 
       <div>
-        <label style={{ display: 'block', fontWeight: 600, marginBottom: 6 }}>
-          Release window
-        </label>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-          <label style={{ fontSize: 13, color: '#666' }}>
+        <label className={styles.label}>Release window</label>
+        <div className={styles.dateInputs}>
+          <label className={styles.dateLabel}>
             From
             <input
               type="date"
+              className={styles.dateInput}
               value={filters.releasedAfter}
               onChange={e => set('releasedAfter', e.target.value)}
-              style={{ display: 'block', width: '100%', marginTop: 2 }}
             />
           </label>
-          <label style={{ fontSize: 13, color: '#666' }}>
+          <label className={styles.dateLabel}>
             To
             <input
               type="date"
+              className={styles.dateInput}
               value={filters.releasedBefore}
               onChange={e => set('releasedBefore', e.target.value)}
-              style={{ display: 'block', width: '100%', marginTop: 2 }}
             />
           </label>
-          {dateError && (
-            <span style={{ fontSize: 12, color: '#c0392b' }}>{dateError}</span>
-          )}
+          {dateError && <span className={styles.dateError}>{dateError}</span>}
         </div>
       </div>
 
       <div>
-        <label style={{ display: 'block', fontWeight: 600, marginBottom: 6 }}>
+        <label className={styles.label}>
           Results
-          <span style={{ fontWeight: 400, color: '#888', marginLeft: 6 }}>{filters.count}</span>
+          <span className={styles.labelMuted}>{filters.count}</span>
         </label>
         <input
           type="range"
+          className={styles.rangeInput}
           min={1}
           max={40}
           value={filters.count}
           onChange={e => set('count', Number(e.target.value))}
-          style={{ width: '100%' }}
         />
       </div>
 

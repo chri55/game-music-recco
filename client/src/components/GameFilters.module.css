@@ -1,0 +1,85 @@
+.filters {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.labelMuted {
+  font-weight: 400;
+  color: var(--color-text-muted);
+  margin-left: 6px;
+}
+
+.select {
+  width: 100%;
+}
+
+.checkList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.checkLabel {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  cursor: pointer;
+  font-size: var(--text-base);
+}
+
+.checkLabelDisabled {
+  cursor: not-allowed;
+}
+
+.platformGroups {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.platformGroupHeading {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--color-text-faint);
+  margin-bottom: var(--space-xs);
+}
+
+.platformList {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.dateInputs {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dateLabel {
+  font-size: var(--text-base);
+  color: var(--color-text-light);
+}
+
+.dateInput {
+  display: block;
+  width: 100%;
+  margin-top: 2px;
+}
+
+.dateError {
+  font-size: var(--text-sm);
+  color: var(--color-error-dark);
+}
+
+.rangeInput {
+  width: 100%;
+}

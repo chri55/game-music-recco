@@ -1,0 +1,22 @@
+.urlSection {
+  margin-bottom: var(--space-xl);
+}
+
+.urlLabel {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.urlInput {
+  width: 100%;
+  padding: 8px 10px;
+  font-size: var(--text-md);
+}
+
+.urlError {
+  display: block;
+  font-size: var(--text-sm);
+  color: var(--color-error-dark);
+  margin-top: var(--space-xs);
+}
