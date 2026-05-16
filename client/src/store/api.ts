@@ -1,5 +1,5 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
-import type { ProfileTasteResponse, RecommendGamesResponse } from '@game-music-rec/shared';
+import type { ProfileTasteResponse, RecommendGamesResponse, DevAnalysisResponse, GameInfo } from '@game-music-rec/shared';
 
 export interface RecommendGamesParams {
   timeRange?: 'short_term' | 'medium_term' | 'long_term';
@@ -25,6 +25,18 @@ export const api = createApi({
       query: ({ timeRange = 'medium_term', limit = 50 } = {}) =>
         `/profile/taste?timeRange=${timeRange}&limit=${limit}`,
     }),
+    getDevAnalysis: builder.query<DevAnalysisResponse, { playlistUrl?: string; timeRange?: string }>({
+      query: (params = {}) => {
+        const q = new URLSearchParams();
+        if (params.playlistUrl) q.set('playlistUrl', params.playlistUrl);
+        if (params.timeRange) q.set('timeRange', params.timeRange);
+        return `/dev/analyze?${q}`;
+      },
+    }),
+    getDevGame: builder.query<GameInfo[], { search: string; source?: 'igdb' | 'rawg' }>({
+      query: ({ search, source = 'igdb' }) =>
+        `/dev/game?search=${encodeURIComponent(search)}&source=${source}`,
+    }),
     getGameRecommendations: builder.query<RecommendGamesResponse, RecommendGamesParams>({
       query: (params = {}) => {
         const q = new URLSearchParams();
@@ -47,4 +59,6 @@ export const {
   useGetGameRecommendationsQuery,
   useLazyGetGameRecommendationsQuery,
   useLazyGetHealthQuery,
+  useLazyGetDevAnalysisQuery,
+  useLazyGetDevGameQuery,
 } = api;

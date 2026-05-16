@@ -3,6 +3,7 @@ import { useGetHealthQuery } from './store/api'
 import Login from './routes/Login'
 import GameRecommendations from './routes/GameRecommendations'
 import PlaylistRecommendations from './routes/PlaylistRecommendations'
+import DevAnalyze from './routes/DevAnalyze'
 
 function Nav() {
   const [onGames] = useRoute('/games')
@@ -37,6 +38,7 @@ export default function App() {
       <Switch>
         <Route path="/games" component={GameRecommendations} />
         <Route path="/playlist" component={PlaylistRecommendations} />
+        <Route path="/dev/analyze" component={DevAnalyze} />
         <Route path="/">
           <Redirect to="/games" />
         </Route>
