@@ -80,11 +80,11 @@ function buildSuggestions(entry: ScorerEntry, currentScore: number, targetScore:
   for (const [feat, sens] of sorted) {
     const val = (profile as any)[feat] as number
     if (sens > 0.05 && val < 0.4) {
-      lines.push(`  ↑ ${feat} (sensitivity +${sens.toFixed(2)}, current ${val.toFixed(2)}) — increasing weight here helps`)
+      lines.push(`  ↑ ${feat} (sensitivity +${sens.toFixed(2)}, current ${val.toFixed(2)}) - increasing weight here helps`)
     } else if (sens > 0.05 && val >= 0.4) {
-      lines.push(`  ✓ ${feat} (sensitivity +${sens.toFixed(2)}, current ${val.toFixed(2)}) — already contributing`)
+      lines.push(`  ✓ ${feat} (sensitivity +${sens.toFixed(2)}, current ${val.toFixed(2)}) - already contributing`)
     } else if (sens < -0.05 && val > 0.6) {
-      lines.push(`  ↓ ${feat} (sensitivity ${sens.toFixed(2)}, current ${val.toFixed(2)}) — high value is hurting this scorer`)
+      lines.push(`  ↓ ${feat} (sensitivity ${sens.toFixed(2)}, current ${val.toFixed(2)}) - high value is hurting this scorer`)
     } else if (Math.abs(sens) > 0.02) {
       lines.push(`  · ${feat} (sensitivity ${sens.toFixed(2)}, current ${val.toFixed(2)})`)
     }
@@ -163,8 +163,8 @@ function GameComparison({ analysis }: { analysis: DevAnalysisResponse }) {
         <br />
         <span style={{ display: 'inline-flex', gap: 12, marginTop: 6 }}>
           <span style={{ background: '#1db954', color: '#fff', padding: '1px 8px', borderRadius: 4, fontSize: 12 }}>hit</span>
-          <span style={{ background: '#e74c3c', color: '#fff', padding: '1px 8px', borderRadius: 4, fontSize: 12 }}>gap — in game, not selected</span>
-          <span style={{ background: '#bbb', color: '#fff', padding: '1px 8px', borderRadius: 4, fontSize: 12 }}>extra — selected, not in game</span>
+          <span style={{ background: '#e74c3c', color: '#fff', padding: '1px 8px', borderRadius: 4, fontSize: 12 }}>gap - in game, not selected</span>
+          <span style={{ background: '#bbb', color: '#fff', padding: '1px 8px', borderRadius: 4, fontSize: 12 }}>extra - selected, not in game</span>
         </span>
       </p>
 
@@ -216,7 +216,7 @@ function GameComparison({ analysis }: { analysis: DevAnalysisResponse }) {
                 {g.cover && <img src={g.cover} alt="" style={{ width: 32, height: 42, objectFit: 'cover', borderRadius: 3 }} />}
                 <div>
                   <div style={{ fontWeight: 600 }}>{g.name}</div>
-                  <div style={{ color: '#888', fontSize: 12 }}>{g.source.toUpperCase()} · {g.genres.map(x => x.name).join(', ') || '—'}</div>
+                  <div style={{ color: '#888', fontSize: 12 }}>{g.source.toUpperCase()} · {g.genres.map(x => x.name).join(', ') || '-'}</div>
                 </div>
               </button>
             ))}
@@ -309,7 +309,7 @@ function GameComparison({ analysis }: { analysis: DevAnalysisResponse }) {
             if (!allGaps.length) {
               return (
                 <div style={{ padding: 12, background: '#f0faf4', borderRadius: 6, fontSize: 13, color: '#1db954' }}>
-                  All game categories are selected — mapper agrees with this game.
+                  All game categories are selected - mapper agrees with this game.
                 </div>
               )
             }
@@ -339,7 +339,7 @@ function GameComparison({ analysis }: { analysis: DevAnalysisResponse }) {
 
           {selectedGame.source === 'rawg' && (
             <p style={{ color: '#888', fontSize: 12 }}>
-              RAWG results are shown as reference only — scorer IDs aren't available for automated gap analysis.
+              RAWG results are shown as reference only - scorer IDs aren't available for automated gap analysis.
             </p>
           )}
         </div>
