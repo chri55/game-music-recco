@@ -63,7 +63,7 @@ router.get('/games', ...middleware, async (req, res) => {
       releasedBefore = new Date().toISOString().slice(0, 10);
     }
 
-    // Build taste profile — from a playlist/album URL or from the user's top tracks
+    // Build taste profile - from a playlist/album URL or from the user's top tracks
     const rawPlaylistUrl = req.query.playlistUrl as string | undefined;
     let audioFeatures: any[];
 

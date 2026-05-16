@@ -53,7 +53,7 @@ export function clearCache() {
   cache.tags = null;
 }
 
-// Genres: only 19 exist in RAWG — always fetch all of them.
+// Genres: only 19 exist in RAWG - always fetch all of them.
 export async function getAllGenres(): Promise<RawgCategory[]> {
   if (!cache.genres) {
     cache.genres = await fetchAllPages<RawgCategory>('/genres', {}, Infinity);
@@ -61,7 +61,7 @@ export async function getAllGenres(): Promise<RawgCategory[]> {
   return cache.genres;
 }
 
-// Tags: 9700+ exist — default cap is 500 (top by games_count, which is RAWG's default order).
+// Tags: 9700+ exist - default cap is 500 (top by games_count, which is RAWG's default order).
 // Pass a higher maxResults if you need more coverage.
 export async function getAllTags(maxResults = 500): Promise<RawgCategory[]> {
   if (!cache.tags) {
@@ -166,8 +166,27 @@ export async function searchGames(options: GameSearchOptions) {
     .filter(Boolean);
   if (platformIds.length) params.platforms = platformIds.join(',');
 
-  // RAWG expects "dates=YYYY-MM-DD,YYYY-MM-DD" — both sides required or results are empty
+  // RAWG expects "dates=YYYY-MM-DD,YYYY-MM-DD" - both sides required or results are empty
   if (releasedAfter && releasedBefore) params.dates = `${releasedAfter},${releasedBefore}`;
 
   return rawgFetch('/games', params);
+}
+
+// -------------------------------------------------------------------
+// Game info search - for dev ground-truth comparison
+// -------------------------------------------------------------------
+
+import type { GameInfo } from '../../../shared/types.ts';
+
+export async function searchGameInfo(name: string): Promise<GameInfo[]> {
+  const data = await rawgFetch('/games', { search: name, page_size: '5' });
+  return (data.results ?? []).map((g: any): GameInfo => ({
+    id: g.id,
+    name: g.name,
+    cover: g.background_image ?? null,
+    source: 'rawg',
+    genres: (g.genres ?? []).map((x: any) => ({ name: x.name, slug: x.slug })),
+    themes: [],
+    keywords: (g.tags ?? []).slice(0, 20).map((x: any) => ({ name: x.name, slug: x.slug })),
+  }));
 }

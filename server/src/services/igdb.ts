@@ -33,50 +33,104 @@ async function igdbFetch(endpoint: string, query: string): Promise<any[]> {
 }
 
 // -------------------------------------------------------------------
-// Feature mapping — IGDB genre/theme IDs
+// Feature mapping - IGDB genre/theme/keyword IDs
 // -------------------------------------------------------------------
 
-type IdScorer = { id: number; score: (p: TasteProfile) => number };
+type IdScorer = { id: number; name: string; score: (p: TasteProfile) => number };
 
 const GENRE_SCORERS: IdScorer[] = [
-  { id: 5,  score: p => p.energy * 1.2 + p.tempo * 0.8 },         // Shooter
-  { id: 10, score: p => p.tempo * 1.5 + p.energy * 0.5 },         // Racing
-  { id: 7,  score: p => p.danceability * 2.0 },                    // Music / Rhythm
-  { id: 32, score: p => p.acousticness * 1.5 },                    // Indie
-  { id: 31, score: p => p.valence * 0.5 + p.instrumentalness * 0.5 }, // Adventure
-  { id: 25, score: p => p.energy * 1.5 + p.danceability * 0.5 },  // Hack and slash
-  { id: 9,  score: p => (1 - p.energy) * 1.5 + (1 - p.tempo) * 0.5 },  // Puzzle
-  { id: 15, score: p => (1 - p.energy) * 0.8 + (1 - p.tempo) * 1.2 },  // Strategy
-  { id: 12, score: p => (1 - p.tempo) * 1.5 + (1 - p.energy) * 0.5 },  // RPG
-  { id: 13, score: p => (1 - p.tempo) * 0.8 + (1 - p.danceability) * 0.8 }, // Simulator
+  { id: 5,  name: 'Shooter',        score: p => p.energy * 1.2 + p.tempo * 0.8 },
+  { id: 10, name: 'Racing',         score: p => p.tempo * 1.5 + p.energy * 0.5 },
+  { id: 7,  name: 'Music / Rhythm', score: p => p.danceability * 2.0 },
+  { id: 32, name: 'Indie',          score: p => p.acousticness * 1.5 },
+  { id: 31, name: 'Adventure',      score: p => p.valence * 0.5 + p.instrumentalness * 0.5 },
+  { id: 25, name: 'Hack and slash', score: p => p.energy * 1.5 + p.danceability * 0.5 },
+  { id: 4,  name: 'Fighting',       score: p => p.energy * 1.3 + p.tempo * 0.7 },
+  { id: 9,  name: 'Puzzle',         score: p => (1 - p.energy) * 1.5 + (1 - p.tempo) * 0.5 },
+  { id: 15, name: 'Strategy',       score: p => (1 - p.energy) * 0.8 + (1 - p.tempo) * 1.2 },
+  { id: 12, name: 'RPG',            score: p => (1 - p.tempo) * 1.5 + (1 - p.energy) * 0.5 },
+  { id: 13, name: 'Simulator',      score: p => (1 - p.tempo) * 0.8 + (1 - p.danceability) * 0.8 },
+  { id: 11, name: 'Real Time Strategy', score: p => (1 - p.tempo) * 0.5 + (1 - p.valence) * 0.5 + p.instrumentalness * 0.5 },
 ];
 
 const THEME_SCORERS: IdScorer[] = [
-  { id: 1,  score: p => p.energy * 1.5 + p.tempo * 0.5 },         // Action
-  { id: 19, score: p => (1 - p.valence) * 2.0 },                   // Horror
-  { id: 20, score: p => (1 - p.valence) * 1.5 + p.energy * 0.3 }, // Thriller
-  { id: 21, score: p => (1 - p.valence) * 0.8 + p.energy * 0.8 }, // Survival
-  { id: 38, score: p => (1 - p.danceability) * 1.0 + p.instrumentalness * 0.5 }, // Open world
-  { id: 40, score: p => p.danceability * 1.5 + p.valence * 1.0 },  // Party
+  { id: 1,  name: 'Action',     score: p => p.energy * 1.5 + p.tempo * 0.5 },
+  { id: 19, name: 'Horror',     score: p => (1 - p.valence) * 2.0 },
+  { id: 20, name: 'Thriller',   score: p => (1 - p.valence) * 1.5 + p.energy * 0.3 },
+  { id: 21, name: 'Survival',   score: p => (1 - p.valence) * 0.8 + p.energy * 0.8 },
+  { id: 38, name: 'Open world', score: p => (1 - p.danceability) * 1.0 + p.instrumentalness * 0.5 },
+  { id: 40, name: 'Party',      score: p => p.danceability * 1.5 + p.valence * 1.0 },
+  { id: 23, name: 'Stealth',    score: p => (1 - p.energy) * 1.5 + p.instrumentalness * 0.8 },
+  { id: 17, name: 'Fantasy',    score: p => p.instrumentalness * 1.0 + (1 - p.speechiness) * 0.8 },
+  { id: 18, name: 'Science Fiction', score: p => (1 - p.acousticness) * 1.5 + p.energy * 0.5 },
 ];
 
-function topIds(scorers: IdScorer[], profile: TasteProfile, n: number): number[] {
+// Keyword IDs - verify with: GET /api/v1/dev/keywords?search=<term>
+// Listed IDs are best-effort; use the dev tool to confirm and correct them.
+const KEYWORD_SCORERS: IdScorer[] = [
+  { id: 4004, name: 'soulslike',      score: p => (1 - p.valence) * 1.5 + p.instrumentalness * 0.5 },
+  { id: 493,  name: 'roguelike',      score: p => p.energy * 1.0 + p.tempo * 1.0 },
+  { id: 4171, name: 'roguelite',      score: p => p.energy * 1.0 + p.tempo * 1.0 },
+  { id: 2755, name: 'metroidvania',   score: p => p.instrumentalness * 1.5 + (1 - p.tempo) * 0.5 },
+  { id: 1372, name: 'dungeon crawler',score: p => (1 - p.valence) * 1.0 + p.energy * 1.0 },
+  { id: 5,    name: 'beat-em-up',     score: p => p.energy * 1.5 + p.tempo * 0.5 },
+  { id: 858,  name: 'co-op',          score: p => p.valence * 1.5 + p.danceability * 0.5 },
+];
+
+const SENSITIVITY_FEATURES = [
+  'energy', 'valence', 'danceability', 'acousticness',
+  'instrumentalness', 'tempo', 'liveness', 'speechiness',
+] as const
+
+function computeSensitivities(
+  scorerFn: (p: TasteProfile) => number,
+  profile: TasteProfile
+): Record<string, number> {
+  const delta = 0.1
+  const result: Record<string, number> = {}
+  for (const f of SENSITIVITY_FEATURES) {
+    const val = profile[f] as number
+    const up   = Math.min(1, val + delta)
+    const down = Math.max(0, val - delta)
+    const range = up - down || 0.001
+    result[f] = (scorerFn({ ...profile, [f]: up }) - scorerFn({ ...profile, [f]: down })) / range
+  }
+  return result
+}
+
+export function allScored(scorers: IdScorer[], profile: TasteProfile) {
   return scorers
-    .map(({ id, score }) => ({ id, score: score(profile) }))
-    .sort((a, b) => b.score - a.score)
-    .slice(0, n)
-    .map(e => e.id);
+    .map(({ id, name, score }) => ({
+      id,
+      name,
+      score: score(profile),
+      sensitivities: computeSensitivities(score, profile),
+    }))
+    .sort((a, b) => b.score - a.score);
+}
+
+function topIds(scorers: IdScorer[], profile: TasteProfile, n: number): number[] {
+  return allScored(scorers, profile).slice(0, n).map(e => e.id);
 }
 
 export function mapToIgdbParams(profile: TasteProfile) {
   return {
     genreIds: topIds(GENRE_SCORERS, profile, 2),
     themeIds: topIds(THEME_SCORERS, profile, 1),
+    keywordIds: topIds(KEYWORD_SCORERS, profile, 2),
+  };
+}
+
+export function allIgdbScores(profile: TasteProfile) {
+  return {
+    genreScores: allScored(GENRE_SCORERS, profile),
+    themeScores: allScored(THEME_SCORERS, profile),
+    keywordScores: allScored(KEYWORD_SCORERS, profile),
   };
 }
 
 // -------------------------------------------------------------------
-// Platform mapping — IGDB platform IDs
+// Platform mapping - IGDB platform IDs
 // -------------------------------------------------------------------
 
 export const IGDB_PLATFORMS: Record<string, number> = {
@@ -128,19 +182,25 @@ export const IGDB_PLATFORMS: Record<string, number> = {
 
 export interface IgdbSearchOptions {
   profile: TasteProfile;
-  platforms?: string[];   // slugs from IGDB_PLATFORMS
-  releasedAfter?: string; // YYYY-MM-DD
+  platforms?: string[];
+  releasedAfter?: string;
   releasedBefore?: string;
   count?: number;
 }
 
 export async function searchGames(options: IgdbSearchOptions): Promise<GameResult[]> {
   const { profile, platforms = [], releasedAfter, releasedBefore, count = 10 } = options;
-  const { genreIds, themeIds } = mapToIgdbParams(profile);
+  const { genreIds, themeIds, keywordIds } = mapToIgdbParams(profile);
 
   const conditions: string[] = [];
 
-  if (genreIds.length) conditions.push(`genres = (${genreIds.join(',')})`);
+  // OR keywords with genres so they expand rather than narrow results
+  const genreOrKeyword: string[] = [];
+  if (genreIds.length) genreOrKeyword.push(`genres = (${genreIds.join(',')})`);
+  if (keywordIds.length) genreOrKeyword.push(`keywords = (${keywordIds.join(',')})`);
+  if (genreOrKeyword.length === 1) conditions.push(genreOrKeyword[0]);
+  if (genreOrKeyword.length === 2) conditions.push(`(${genreOrKeyword.join(' | ')})`);
+
   if (themeIds.length) conditions.push(`themes = (${themeIds.join(',')})`);
 
   const platformIds = platforms
@@ -155,12 +215,11 @@ export async function searchGames(options: IgdbSearchOptions): Promise<GameResul
     conditions.push(`first_release_date <= ${Math.floor(new Date(releasedBefore).getTime() / 1000)}`);
   }
 
-  // Only return games with a rating
   conditions.push('aggregated_rating != null');
 
   const where = conditions.length ? `where ${conditions.join(' & ')};` : '';
   const query = `
-    fields name, cover.url, first_release_date, aggregated_rating, genres.name, themes.name;
+    fields name, cover.url, first_release_date, aggregated_rating, aggregated_rating_count, genres.name, themes.name, keywords.name;
     ${where}
     sort aggregated_rating desc;
     limit ${count};
@@ -175,9 +234,51 @@ export async function searchGames(options: IgdbSearchOptions): Promise<GameResul
       ? new Date(g.first_release_date * 1000).toISOString().slice(0, 10)
       : '',
     rating: g.aggregated_rating ? Math.round(g.aggregated_rating) / 10 : 0,
+    ratingCount: g.aggregated_rating_count ?? 0,
     genres: (g.genres ?? []).map((x: any) => x.name),
-    tags: (g.themes ?? []).map((x: any) => x.name),
+    tags: [
+      ...(g.themes ?? []).map((x: any) => x.name),
+      ...(g.keywords ?? []).slice(0, 3).map((x: any) => x.name),
+    ],
     image: g.cover?.url ? `https:${g.cover.url.replace('t_thumb', 't_cover_big')}` : null,
     source: 'igdb',
   }));
+}
+
+// -------------------------------------------------------------------
+// Game info search - for dev ground-truth comparison
+// -------------------------------------------------------------------
+
+import type { GameInfo } from '../../../shared/types.ts';
+
+export async function searchGameInfo(name: string): Promise<GameInfo[]> {
+  const query = `
+    search "${name.replace(/"/g, '')}";
+    fields name, cover.url, genres.id, genres.name, themes.id, themes.name, keywords.id, keywords.name;
+    limit 5;
+  `;
+  const results = await igdbFetch('/games', query);
+  return results.map((g: any): GameInfo => ({
+    id: g.id,
+    name: g.name,
+    cover: g.cover?.url ? `https:${g.cover.url.replace('t_thumb', 't_cover_big')}` : null,
+    source: 'igdb',
+    genres: (g.genres ?? []).map((x: any) => ({ id: x.id, name: x.name })),
+    themes: (g.themes ?? []).map((x: any) => ({ id: x.id, name: x.name })),
+    keywords: (g.keywords ?? []).map((x: any) => ({ id: x.id, name: x.name })),
+  }));
+}
+
+// -------------------------------------------------------------------
+// Keyword search - for dev tooling
+// -------------------------------------------------------------------
+
+export async function searchKeywords(term: string): Promise<Array<{ id: number; name: string }>> {
+  const query = `
+    search "${term}";
+    fields name;
+    limit 10;
+  `;
+  const results = await igdbFetch('/keywords', query);
+  return results.map((k: any) => ({ id: k.id, name: k.name }));
 }

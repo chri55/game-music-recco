@@ -1,4 +1,4 @@
-// ReccoBeats audio feature limit — 40 IDs per request max
+// ReccoBeats audio feature limit - 40 IDs per request max
 export const RECCOBEATS_LIMIT = 40;
 // Max tracks to fetch from a playlist or album before batching audio features
 export const PLAYLIST_TRACK_LIMIT = 200;

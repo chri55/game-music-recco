@@ -38,7 +38,7 @@ router.get('/callback', async (req, res) => {
 
   // Verify state to prevent CSRF attacks
   if (state !== req.session.oauthState) {
-    return res.status(400).json({ error: 'State mismatch — possible CSRF attack' });
+    return res.status(400).json({ error: 'State mismatch - possible CSRF attack' });
   }
   delete req.session.oauthState;
 
@@ -80,7 +80,7 @@ router.get('/callback', async (req, res) => {
 // Refresh the access token using the refresh token
 router.get('/refresh', async (req, res) => {
   if (!req.session.refreshToken) {
-    return res.status(401).json({ error: 'No refresh token — please log in again' });
+    return res.status(401).json({ error: 'No refresh token - please log in again' });
   }
 
   const body = new URLSearchParams({

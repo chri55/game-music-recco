@@ -45,6 +45,34 @@ export interface RecommendGamesResponse {
   games: GameResult[]
 }
 
+export interface ScorerEntry {
+  id: number
+  name: string
+  score: number
+  sensitivities: Record<string, number>
+}
+
+export interface GameInfo {
+  id: number
+  name: string
+  cover: string | null
+  source: 'igdb' | 'rawg'
+  genres: Array<{ id?: number; name: string; slug?: string }>
+  themes: Array<{ id?: number; name: string }>
+  keywords: Array<{ id?: number; name: string; slug?: string }>
+}
+
+export interface DevAnalysisResponse {
+  profile: TasteProfile
+  description: Record<string, string>
+  genreScores: ScorerEntry[]
+  themeScores: ScorerEntry[]
+  keywordScores: ScorerEntry[]
+  selectedGenreIds: number[]
+  selectedThemeIds: number[]
+  selectedKeywordIds: number[]
+}
+
 export interface ProfileTasteResponse {
   user: {
     id: string

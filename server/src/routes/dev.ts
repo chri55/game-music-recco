@@ -12,7 +12,7 @@ const router = Router();
 
 // GET /dev/analyze?playlistUrl=... OR ?timeRange=...
 // Returns full taste profile + all genre/theme/keyword scorer rankings.
-// Useful for tuning scorer weights — paste a game's OST and see what ranks.
+// Useful for tuning scorer weights - paste a game's OST and see what ranks.
 router.get('/analyze', ...middleware, async (req, res) => {
   try {
     const rawPlaylistUrl = req.query.playlistUrl as string | undefined;
@@ -80,7 +80,7 @@ router.get('/game', ...middleware, async (req, res) => {
 });
 
 // GET /dev/keywords?search=soulslike
-// Searches IGDB for keyword IDs by name — use this to find IDs for KEYWORD_SCORERS.
+// Searches IGDB for keyword IDs by name - use this to find IDs for KEYWORD_SCORERS.
 router.get('/keywords', ...middleware, async (req, res) => {
   const term = req.query.search as string;
   if (!term) return res.status(400).json({ error: 'search param required' });
