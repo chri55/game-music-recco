@@ -23,12 +23,12 @@ export default function GameCard({ game }: Props) {
         </div>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>
           {game.genres.map(g => (
-            <span key={g} style={{ fontSize: 11, padding: '2px 6px', background: '#e8f0fe', borderRadius: 4 }}>
+            <span key={g} style={{ fontSize: 11, padding: '2px 6px', background: '#333', borderRadius: 4 }}>
               {g}
             </span>
           ))}
           {game.tags.slice(0, 3).map(t => (
-            <span key={t} style={{ fontSize: 11, padding: '2px 6px', background: '#f0f0f0', borderRadius: 4 }}>
+            <span key={t} style={{ fontSize: 11, padding: '2px 6px', background: '#444', color: '#fff', borderRadius: 4 }}>
               {t}
             </span>
           ))}

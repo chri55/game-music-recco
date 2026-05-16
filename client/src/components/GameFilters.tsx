@@ -1,6 +1,9 @@
+import { ALL_SOURCES, type GameSource } from '@game-music-rec/shared'
+
 export interface GameFilterState {
   timeRange: 'short_term' | 'medium_term' | 'long_term'
   count: number
+  sources: GameSource[]
   platforms: string[]
   releasedAfter: string
   releasedBefore: string
@@ -9,6 +12,7 @@ export interface GameFilterState {
 export const DEFAULT_FILTERS: GameFilterState = {
   timeRange: 'medium_term',
   count: 10,
+  sources: [...ALL_SOURCES],
   platforms: [],
   releasedAfter: '',
   releasedBefore: '',
@@ -102,11 +106,20 @@ interface Props {
   filters: GameFilterState
   onChange: (filters: GameFilterState) => void
   dateError: string | null
+  hideTimeRange?: boolean
 }
 
-export default function GameFilters({ filters, onChange, dateError }: Props) {
+export default function GameFilters({ filters, onChange, dateError, hideTimeRange }: Props) {
   function set<K extends keyof GameFilterState>(key: K, value: GameFilterState[K]) {
     onChange({ ...filters, [key]: value })
+  }
+
+  function toggleSource(source: GameSource) {
+    if (filters.sources.includes(source) && filters.sources.length === 1) return // keep at least one
+    const next = filters.sources.includes(source)
+      ? filters.sources.filter(s => s !== source)
+      : [...filters.sources, source]
+    set('sources', next)
   }
 
   function togglePlatform(slug: string) {
@@ -119,19 +132,46 @@ export default function GameFilters({ filters, onChange, dateError }: Props) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
 
+      {!hideTimeRange && (
+        <div>
+          <label style={{ display: 'block', fontWeight: 600, marginBottom: 6 }}>
+            Listening history
+          </label>
+          <select
+            value={filters.timeRange}
+            onChange={e => set('timeRange', e.target.value as GameFilterState['timeRange'])}
+            style={{ width: '100%' }}
+          >
+            {TIME_RANGES.map(r => (
+              <option key={r.value} value={r.value}>{r.label}</option>
+            ))}
+          </select>
+        </div>
+      )}
+
       <div>
         <label style={{ display: 'block', fontWeight: 600, marginBottom: 6 }}>
-          Listening history
+          Sources
         </label>
-        <select
-          value={filters.timeRange}
-          onChange={e => set('timeRange', e.target.value as GameFilterState['timeRange'])}
-          style={{ width: '100%' }}
-        >
-          {TIME_RANGES.map(r => (
-            <option key={r.value} value={r.value}>{r.label}</option>
-          ))}
-        </select>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+          {ALL_SOURCES.map(source => {
+            const isLast = filters.sources.includes(source) && filters.sources.length === 1
+            return (
+              <label
+                key={source}
+                style={{ display: 'flex', alignItems: 'center', gap: 8, cursor: isLast ? 'not-allowed' : 'pointer', fontSize: 13 }}
+              >
+                <input
+                  type="checkbox"
+                  checked={filters.sources.includes(source)}
+                  disabled={isLast}
+                  onChange={() => toggleSource(source)}
+                />
+                {source.toUpperCase()}
+              </label>
+            )
+          })}
+        </div>
       </div>
 
       <div>

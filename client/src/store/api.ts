@@ -4,9 +4,11 @@ import type { ProfileTasteResponse, RecommendGamesResponse } from '@game-music-r
 export interface RecommendGamesParams {
   timeRange?: 'short_term' | 'medium_term' | 'long_term';
   count?: number;
+  sources?: string;
   platforms?: string;
   releasedAfter?: string;
   releasedBefore?: string;
+  playlistUrl?: string;
 }
 
 export const api = createApi({
@@ -28,9 +30,11 @@ export const api = createApi({
         const q = new URLSearchParams();
         if (params.timeRange) q.set('timeRange', params.timeRange);
         if (params.count) q.set('count', String(params.count));
+        if (params.sources) q.set('sources', params.sources);
         if (params.platforms) q.set('platforms', params.platforms);
         if (params.releasedAfter) q.set('releasedAfter', params.releasedAfter);
         if (params.releasedBefore) q.set('releasedBefore', params.releasedBefore);
+        if (params.playlistUrl) q.set('playlistUrl', params.playlistUrl);
         return `/recommend/games?${q}`;
       },
     }),

@@ -16,6 +16,7 @@ export default function GameRecommendations() {
     search({
       timeRange: filters.timeRange,
       count: filters.count,
+      sources: filters.sources.join(','),
       platforms: filters.platforms.length ? filters.platforms.join(',') : undefined,
       releasedAfter: filters.releasedAfter || undefined,
       releasedBefore: filters.releasedBefore || undefined,
