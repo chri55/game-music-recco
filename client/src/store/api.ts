@@ -23,7 +23,7 @@ export const api = createApi({
       query: ({ timeRange = 'medium_term', limit = 50 } = {}) =>
         `/profile/taste?timeRange=${timeRange}&limit=${limit}`,
     }),
-    getRecommendations: builder.query<RecommendGamesResponse, RecommendGamesParams>({
+    getGameRecommendations: builder.query<RecommendGamesResponse, RecommendGamesParams>({
       query: (params = {}) => {
         const q = new URLSearchParams();
         if (params.timeRange) q.set('timeRange', params.timeRange);
@@ -40,5 +40,7 @@ export const api = createApi({
 export const {
   useGetHealthQuery,
   useGetTasteProfileQuery,
-  useGetRecommendationsQuery,
+  useGetGameRecommendationsQuery,
+  useLazyGetGameRecommendationsQuery,
+  useLazyGetHealthQuery,
 } = api;
