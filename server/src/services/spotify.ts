@@ -1,5 +1,5 @@
 import type { Session, SessionData } from 'express-session';
-import { RECCOBEATS_LIMIT } from '../types';
+import { RECCOBEATS_LIMIT, PLAYLIST_TRACK_LIMIT } from '../types';
 
 type SpotifySession = Session & Partial<SessionData>;
 
@@ -78,4 +78,44 @@ export async function getSearch(session: SpotifySession, options: {
 }): Promise<any> {
   const { term, types } = options;
   return spotifyFetch(session, `/search?q=${encodeURIComponent(term)}&type=${encodeURIComponent(types.join(','))}`);
+}
+
+export function parseSpotifyUrl(url: string): { type: 'playlist' | 'album'; id: string } | null {
+  // Matches open.spotify.com URLs and spotify: URI format
+  const urlMatch = url.match(/open\.spotify\.com\/(playlist|album)\/([A-Za-z0-9]+)/)
+  if (urlMatch) return { type: urlMatch[1] as 'playlist' | 'album', id: urlMatch[2] }
+  const uriMatch = url.match(/^spotify:(playlist|album):([A-Za-z0-9]+)$/)
+  if (uriMatch) return { type: uriMatch[1] as 'playlist' | 'album', id: uriMatch[2] }
+  return null
+}
+
+export async function getPlaylistTracks(session: SpotifySession, playlistId: string, limit = PLAYLIST_TRACK_LIMIT): Promise<any[]> {
+  const tracks: any[] = []
+  const pageSize = 50
+  let offset = 0
+  while (tracks.length < limit) {
+    const params = new URLSearchParams({ limit: String(pageSize), offset: String(offset), fields: 'items(track(id,name))' })
+    const data = await spotifyFetch(session, `/playlists/${playlistId}/tracks?${params}`)
+    const items: any[] = data.items ?? []
+    const valid = items.map((i: any) => i.track).filter(Boolean)
+    tracks.push(...valid)
+    if (items.length < pageSize) break
+    offset += pageSize
+  }
+  return tracks.slice(0, limit)
+}
+
+export async function getAlbumTracks(session: SpotifySession, albumId: string, limit = PLAYLIST_TRACK_LIMIT): Promise<any[]> {
+  const tracks: any[] = []
+  const pageSize = 50
+  let offset = 0
+  while (tracks.length < limit) {
+    const params = new URLSearchParams({ limit: String(pageSize), offset: String(offset) })
+    const data = await spotifyFetch(session, `/albums/${albumId}/tracks?${params}`)
+    const items: any[] = data.items ?? []
+    tracks.push(...items)
+    if (items.length < pageSize) break
+    offset += pageSize
+  }
+  return tracks.slice(0, limit)
 }

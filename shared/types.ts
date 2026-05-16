@@ -1,4 +1,8 @@
 // Shared between server and client
+
+export type GameSource = 'rawg' | 'igdb'
+export const ALL_SOURCES: GameSource[] = ['rawg', 'igdb']
+
 export interface TasteProfile {
   energy: number
   valence: number
@@ -31,6 +35,7 @@ export interface GameResult {
   genres: string[]
   tags: string[]
   image: string | null
+  source: GameSource
 }
 
 export interface RecommendGamesResponse {

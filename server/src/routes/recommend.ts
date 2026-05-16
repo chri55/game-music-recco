@@ -1,19 +1,23 @@
 import { Router } from 'express';
-import { getTopTracks } from '../services/spotify.ts';
-import { getAudioFeatures } from '../services/reccobeats.ts';
+import { getTopTracks, getPlaylistTracks, getAlbumTracks, parseSpotifyUrl } from '../services/spotify.ts';
+import { getAudioFeatures, getAudioFeaturesInBatches } from '../services/reccobeats.ts';
 import { buildTasteProfile } from '../services/tasteProfile.ts';
 import { mapToRawgParams } from '../services/featureMap.ts';
-import { searchGames, PLATFORMS } from '../services/rawg.ts';
+import { searchGames as searchRawg, PLATFORMS } from '../services/rawg.ts';
+import { searchGames as searchIgdb } from '../services/igdb.ts';
 import middleware from '../middleware/index.ts';
 import { RECCOBEATS_LIMIT, RECOMMENDATIONS_DEFAULT, RECOMMENDATIONS_UPPER_LIMIT } from '../types/index.ts';
+import { ALL_SOURCES } from '../../../shared/types.ts';
+import type { GameSource, GameResult } from '../../../shared/types.ts';
 
 const router = Router();
 
 // GET /recommend/games
-//   ?timeRange=medium_term  (short_term | medium_term | long_term)
-//   &limit=50               (max Spotify tracks to analyze)
-//   &count=10               (number of game results)
-//   &platforms=pc,switch    (comma-separated; see PLATFORMS map)
+//   ?timeRange=medium_term        (short_term | medium_term | long_term)
+//   &limit=50                     (max Spotify tracks to analyze)
+//   &count=10                     (total game results across all sources)
+//   &sources=rawg,igdb            (comma-separated, default all)
+//   &platforms=pc,switch          (comma-separated; shared slug list)
 //   &releasedAfter=2015-01-01
 //   &releasedBefore=2024-12-31
 router.get('/games', ...middleware, async (req, res) => {
@@ -22,6 +26,23 @@ router.get('/games', ...middleware, async (req, res) => {
     const limit = Math.min(parseInt(req.query.limit as string) || RECCOBEATS_LIMIT, RECCOBEATS_LIMIT);
     const count = Math.min(parseInt(req.query.count as string) || RECOMMENDATIONS_DEFAULT, RECOMMENDATIONS_UPPER_LIMIT);
 
+    // Source validation
+    const rawSources = req.query.sources as string | undefined;
+    const sources: GameSource[] = rawSources
+      ? (rawSources.split(',').map(s => s.trim()) as GameSource[])
+      : [...ALL_SOURCES];
+    const invalidSources = sources.filter(s => !ALL_SOURCES.includes(s));
+    if (invalidSources.length) {
+      return res.status(400).json({
+        error: `Unknown source(s): ${invalidSources.join(', ')}`,
+        validSources: ALL_SOURCES,
+      });
+    }
+    if (sources.length === 0) {
+      return res.status(400).json({ error: 'At least one source is required' });
+    }
+
+    // Platform validation
     const rawPlatforms = req.query.platforms as string | undefined;
     const platforms = rawPlatforms ? rawPlatforms.split(',').map(p => p.trim()) : [];
     const unknownPlatforms = platforms.filter(p => !(p.toLowerCase() in PLATFORMS));
@@ -32,9 +53,9 @@ router.get('/games', ...middleware, async (req, res) => {
       });
     }
 
+    // Date validation
     const releasedAfter = req.query.releasedAfter as string | undefined;
     let releasedBefore = req.query.releasedBefore as string | undefined;
-
     if (releasedBefore && !releasedAfter) {
       return res.status(400).json({ error: 'releasedAfter is required when releasedBefore is provided' });
     }
@@ -42,30 +63,69 @@ router.get('/games', ...middleware, async (req, res) => {
       releasedBefore = new Date().toISOString().slice(0, 10);
     }
 
-    const topTracks = await getTopTracks(req.session, { limit, timeRange });
-    if (!topTracks.length) {
-      return res.status(404).json({ error: 'No top tracks found for this time range' });
+    // Build taste profile — from a playlist/album URL or from the user's top tracks
+    const rawPlaylistUrl = req.query.playlistUrl as string | undefined;
+    let audioFeatures: any[];
+
+    if (rawPlaylistUrl) {
+      const parsed = parseSpotifyUrl(rawPlaylistUrl);
+      if (!parsed) {
+        return res.status(400).json({ error: 'Invalid Spotify playlist or album URL' });
+      }
+      const tracks = parsed.type === 'playlist'
+        ? await getPlaylistTracks(req.session, parsed.id)
+        : await getAlbumTracks(req.session, parsed.id);
+      if (!tracks.length) {
+        return res.status(404).json({ error: 'No tracks found in this playlist or album' });
+      }
+      audioFeatures = await getAudioFeaturesInBatches(tracks.map((t: any) => t.id));
+    } else {
+      const topTracks = await getTopTracks(req.session, { limit, timeRange });
+      if (!topTracks.length) {
+        return res.status(404).json({ error: 'No top tracks found for this time range' });
+      }
+      audioFeatures = await getAudioFeatures(topTracks.map(t => t.id));
     }
 
-    const audioFeatures = await getAudioFeatures(topTracks.map(t => t.id));
     const profile = buildTasteProfile(audioFeatures);
-    const { genres, tags } = mapToRawgParams(profile);
-    const rawgData = await searchGames({ genres, tags, platforms, releasedAfter, releasedBefore, pageSize: count });
 
-    res.json({
-      profile,
-      genres,
-      tags,
-      games: rawgData.results.map((g: any) => ({
-        id: g.id,
-        name: g.name,
-        released: g.released,
-        rating: g.rating,
-        genres: g.genres.map((x: any) => x.name),
-        tags: g.tags.slice(0, 5).map((x: any) => x.name),
-        image: g.background_image,
-      })),
+    // Split count evenly across selected sources
+    const perSource = Math.ceil(count / sources.length);
+
+    // Query each selected source in parallel
+    const { genres, tags } = mapToRawgParams(profile);
+
+    const queries = await Promise.allSettled([
+      sources.includes('rawg')
+        ? searchRawg({ genres, tags, platforms, releasedAfter, releasedBefore, pageSize: perSource })
+            .then(data => data.results.map((g: any): GameResult => ({
+              id: g.id,
+              name: g.name,
+              released: g.released ?? '',
+              rating: g.rating ?? 0,
+              genres: g.genres.map((x: any) => x.name),
+              tags: g.tags.slice(0, 5).map((x: any) => x.name),
+              image: g.background_image,
+              source: 'rawg',
+            })))
+        : Promise.resolve([]),
+      sources.includes('igdb')
+        ? searchIgdb({ profile, platforms, releasedAfter, releasedBefore, count: perSource })
+        : Promise.resolve([]),
+    ]);
+
+    const games: GameResult[] = queries
+      .flatMap(r => r.status === 'fulfilled' ? r.value : [])
+      .sort((a, b) => b.rating - a.rating);
+
+    // Log any partial failures without killing the response
+    queries.forEach((r, i) => {
+      if (r.status === 'rejected') {
+        console.error(`Source ${sources[i]} failed:`, r.reason);
+      }
     });
+
+    res.json({ profile, genres, tags, games });
   } catch (err) {
     console.error(err);
     res.status(500).json({ error: (err as Error).message });
