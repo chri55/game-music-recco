@@ -74,8 +74,7 @@ router.get('/callback', async (req, res) => {
   req.session.refreshToken = refresh_token;
   req.session.tokenExpiresAt = Date.now() + expires_in * 1000;
 
-  // In a real app, redirect to your frontend here
-  res.redirect('/profile/taste');
+  res.redirect(process.env.FRONTEND_URL || 'http://localhost:5173');
 });
 
 // Refresh the access token using the refresh token
