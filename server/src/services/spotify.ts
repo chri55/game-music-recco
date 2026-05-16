@@ -1,4 +1,5 @@
 import type { Session, SessionData } from 'express-session';
+import { RECCOBEATS_LIMIT } from '../types';
 
 type SpotifySession = Session & Partial<SessionData>;
 
@@ -55,7 +56,10 @@ async function refreshAccessToken(session: SpotifySession) {
 
 // Fetch user's top tracks (short/medium/long term, up to 50)
 export async function getTopTracks(session: SpotifySession, options: { limit?: number; timeRange?: string } = {}) {
-  const { limit = 50, timeRange = 'medium_term' } = options;
+  const { limit = RECCOBEATS_LIMIT, timeRange = 'medium_term' } = options;
+  if (limit > RECCOBEATS_LIMIT) {
+    throw new Error("Must analyze between 1-40 tracks");
+  }
   const params = new URLSearchParams({ limit: String(limit), time_range: timeRange });
   const data = await spotifyFetch(session, `/me/top/tracks?${params}`);
   return data.items as any[];

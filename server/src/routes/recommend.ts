@@ -5,6 +5,7 @@ import { buildTasteProfile } from '../services/tasteProfile.ts';
 import { mapToRawgParams } from '../services/featureMap.ts';
 import { searchGames, PLATFORMS } from '../services/rawg.ts';
 import middleware from '../middleware/index.ts';
+import { RECCOBEATS_LIMIT, RECOMMENDATIONS_DEFAULT, RECOMMENDATIONS_UPPER_LIMIT } from '../types/index.ts';
 
 const router = Router();
 
@@ -18,8 +19,8 @@ const router = Router();
 router.get('/games', ...middleware, async (req, res) => {
   try {
     const timeRange = (req.query.timeRange as string) || 'medium_term';
-    const limit = Math.min(parseInt(req.query.limit as string) || 50, 50);
-    const count = Math.min(parseInt(req.query.count as string) || 10, 40);
+    const limit = Math.min(parseInt(req.query.limit as string) || RECCOBEATS_LIMIT, RECCOBEATS_LIMIT);
+    const count = Math.min(parseInt(req.query.count as string) || RECOMMENDATIONS_DEFAULT, RECOMMENDATIONS_UPPER_LIMIT);
 
     const rawPlatforms = req.query.platforms as string | undefined;
     const platforms = rawPlatforms ? rawPlatforms.split(',').map(p => p.trim()) : [];

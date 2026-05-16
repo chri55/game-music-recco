@@ -3,6 +3,7 @@ import { getTopTracks, getMe } from '../services/spotify.ts';
 import { getAudioFeatures } from '../services/reccobeats.ts';
 import { buildTasteProfile, describeProfile } from '../services/tasteProfile.ts';
 import middleware from '../middleware/index.ts';
+import { RECCOBEATS_LIMIT } from '../types/index.ts';
 
 const router = Router();
 
@@ -11,7 +12,7 @@ const router = Router();
 router.get('/taste', ...middleware, async (req, res) => {
   try {
     const timeRange = req.query.timeRange || 'medium_term'; // short_term | medium_term | long_term
-    const limit = Math.min(parseInt(req.query.limit as string) || 50, 50);
+    const limit = Math.min(parseInt(req.query.limit as string) || RECCOBEATS_LIMIT, RECCOBEATS_LIMIT);
 
     // 1. Fetch user info + top tracks in parallel
     const [me, topTracks] = await Promise.all([
