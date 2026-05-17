@@ -39,7 +39,7 @@ router.get('/analyze', ...middleware, async (req, res) => {
     const profile = buildTasteProfile(audioFeatures);
     const description = describeProfile(profile);
     const { genreScores, themeScores, keywordScores } = allIgdbScores(profile);
-    const { genreIds, themeIds, keywordIds } = mapToIgdbParams(profile);
+    const { themeIds, keywordIds } = mapToIgdbParams(profile);
 
     const response: DevAnalysisResponse = {
       profile,
@@ -47,7 +47,7 @@ router.get('/analyze', ...middleware, async (req, res) => {
       genreScores,
       themeScores,
       keywordScores,
-      selectedGenreIds: genreIds,
+      selectedGenreIds: [],
       selectedThemeIds: themeIds,
       selectedKeywordIds: keywordIds,
     };
@@ -127,10 +127,10 @@ router.get('/score', ...middleware, (req, res) => {
     tempoRaw: 120, loudnessRaw: -10, trackCount: 0, key: 0,
   }
   const { genreScores, themeScores, keywordScores } = allIgdbScores(profile)
-  const { genreIds, themeIds, keywordIds } = mapToIgdbParams(profile)
+  const { themeIds, keywordIds } = mapToIgdbParams(profile)
   const response: DevScoreResponse = {
     genreScores, themeScores, keywordScores,
-    selectedGenreIds: genreIds,
+    selectedGenreIds: [],
     selectedThemeIds: themeIds,
     selectedKeywordIds: keywordIds,
   }

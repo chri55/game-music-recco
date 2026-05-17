@@ -4,9 +4,26 @@ import { getAudioFeatures, getAudioFeaturesInBatches } from '../services/reccobe
 import { buildTasteProfile } from '../services/tasteProfile.ts';
 import { mapToRawgParams } from '../services/featureMap.ts';
 import { searchGames as searchRawg, PLATFORMS } from '../services/rawg.ts';
-import { searchGames as searchIgdb } from '../services/igdb.ts';
+import { searchGames as searchIgdb, selectedNames } from '../services/igdb.ts';
 import middleware from '../middleware/index.ts';
 import { RECCOBEATS_LIMIT, RECOMMENDATIONS_DEFAULT, RECOMMENDATIONS_UPPER_LIMIT } from '../types/index.ts';
+
+// IMDb-style Bayesian weighted rating.
+// m = confidence prior (treat every game as if it starts with m votes at the mean C).
+// Normalizes raw ratings to 0–10 before applying.
+const BAYES_PRIOR_VOTES = 50;
+const BAYES_PRIOR_MEAN = 6.5; // assumed average quality on 0–10 scale
+
+function countMatches(game: GameResult, matchSet: Set<string>): number {
+  return [...game.themeTags, ...game.keywordTags].filter(t => matchSet.has(t.toLowerCase())).length;
+}
+
+function bayesianScore(rawRating: number, ratingCount: number, rawScale: 10 | 5): number {
+  const rating = rawScale === 5 ? rawRating * 2 : rawRating; // normalize to 0–10
+  const v = ratingCount;
+  const m = BAYES_PRIOR_VOTES;
+  return (rating * v + BAYES_PRIOR_MEAN * m) / (v + m);
+}
 import { ALL_SOURCES } from '../../../shared/types.ts';
 import type { GameSource, GameResult } from '../../../shared/types.ts';
 
@@ -89,32 +106,52 @@ router.get('/games', ...middleware, async (req, res) => {
     // Split count evenly across selected sources
     const perSource = Math.ceil(count / sources.length);
 
-    // Query each selected source in parallel
+    // IGDB theme/keyword selections (shown in response summary)
+    const { themes, keywords } = selectedNames(profile);
+
+    // RAWG genre/tag params (internal use only — RAWG has its own taxonomy)
     const { genres, tags } = mapToRawgParams(profile);
 
     const queries = await Promise.allSettled([
       sources.includes('rawg')
         ? searchRawg({ genres, tags, platforms, releasedAfter, releasedBefore, pageSize: perSource })
-            .then(data => data.results.map((g: any): GameResult => ({
-              id: g.id,
-              name: g.name,
-              released: g.released ?? '',
-              rating: g.rating ?? 0,
-              ratingCount: g.ratings_count ?? 0,
-              genres: g.genres.map((x: any) => x.name),
-              tags: g.tags.slice(0, 5).map((x: any) => x.name),
-              image: g.background_image,
-              source: 'rawg',
-            })))
+            .then(data => data.results.map((g: any): GameResult => {
+              const ratingCount = g.ratings_count ?? 0;
+              // Prefer Metacritic (0–100 critic score) when available; fall back to community rating (0–5)
+              const hasMeta = g.metacritic != null;
+              const rating = hasMeta ? g.metacritic / 10 : (g.rating ?? 0) * 2;  // normalize to 0–10
+              const popScore = hasMeta
+                ? bayesianScore(g.metacritic, 30, 10)    // ~30 critics is a typical Metacritic sample
+                : bayesianScore(g.rating ?? 0, ratingCount, 5);
+              return {
+                id: g.id,
+                name: g.name,
+                released: g.released ?? '',
+                rating,
+                ratingCount,
+                popularityScore: popScore,
+                genres: g.genres.map((x: any) => x.name),
+                themeTags: [],
+                keywordTags: g.tags.slice(0, 5).map((x: any) => x.name),
+                image: g.background_image,
+                source: 'rawg',
+              };
+            }))
         : Promise.resolve([]),
       sources.includes('igdb')
         ? searchIgdb({ profile, platforms, releasedAfter, releasedBefore, count: perSource })
         : Promise.resolve([]),
     ]);
 
+    const matchSet = new Set([...themes, ...keywords].map(n => n.toLowerCase()));
+
     const games: GameResult[] = queries
       .flatMap(r => r.status === 'fulfilled' ? r.value : [])
-      .sort((a, b) => b.rating - a.rating);
+      .sort((a, b) => {
+        const matchDiff = countMatches(b, matchSet) - countMatches(a, matchSet);
+        if (matchDiff !== 0) return matchDiff;
+        return b.popularityScore - a.popularityScore;
+      });
 
     // Log any partial failures without killing the response
     queries.forEach((r, i) => {
@@ -123,7 +160,7 @@ router.get('/games', ...middleware, async (req, res) => {
       }
     });
 
-    res.json({ profile, genres, tags, games });
+    res.json({ profile, themes, keywords, games });
   } catch (err: any) {
     console.error(err);
     const status = err.spotifyStatus ?? 500;

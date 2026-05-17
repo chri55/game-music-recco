@@ -18,7 +18,7 @@
 
 .searchButton {
   width: 100%;
-  margin-top: var(--space-xl);
+  margin-bottom: var(--space-xl);
   padding: 10px 0;
 }
 
@@ -35,8 +35,26 @@
 }
 
 .matchSummary {
-  color: var(--color-text-muted);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs);
   margin-bottom: var(--space-lg);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.matchLabel {
+  color: var(--color-text-muted);
+}
+
+.matchPill {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  color: #fff;
+  font-size: var(--text-sm);
+  font-weight: 500;
 }
 
 .errorText {

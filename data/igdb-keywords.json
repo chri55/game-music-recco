@@ -1,0 +1,289 @@
+{
+  "generated": "2026-05-17",
+  "refresh": "node scripts/fetch-igdb-keywords.mjs",
+  "note": "IDs are stable — IGDB does not reassign keyword IDs. Some common gaming terms do not exist as IGDB keywords and are tracked as genres or themes instead (noted below). 'match: closest' entries with no id mean we rejected the fuzzy result as too different.",
+  "keywords": [
+    {
+      "id": 1697,
+      "name": "atmospheric",
+      "in_scorer": true,
+      "scorer_profile": "ambient, quiet, instrumental — minimal speech and energy",
+      "notes": null
+    },
+    {
+      "id": 911,
+      "name": "bullet hell",
+      "in_scorer": true,
+      "scorer_profile": "peak energy AND tempo, extremely low variance — every track is consistently intense",
+      "notes": null
+    },
+    {
+      "id": 3533,
+      "name": "city builder",
+      "in_scorer": true,
+      "scorer_profile": "positive, calm, instrumental — organized and methodical feel",
+      "notes": null
+    },
+    {
+      "id": 103,
+      "name": "cyberpunk",
+      "in_scorer": true,
+      "scorer_profile": "electronic (not acoustic), energetic, dark — low mode, low acousticness",
+      "notes": null
+    },
+    {
+      "id": 537,
+      "name": "dark fantasy",
+      "in_scorer": true,
+      "scorer_profile": "orchestral, instrumental, dark valence, often minor key",
+      "notes": null
+    },
+    {
+      "id": 2228,
+      "name": "dungeon crawler",
+      "in_scorer": true,
+      "scorer_profile": "dark action, instrumental",
+      "notes": "Old scorer had wrong ID 1372"
+    },
+    {
+      "id": 1103,
+      "name": "farming",
+      "in_scorer": true,
+      "scorer_profile": "relaxed, cheerful, acoustic — slow tempo, positive valence; covers cozy/farming-sim signal",
+      "notes": null
+    },
+    {
+      "id": 521,
+      "name": "jrpg",
+      "in_scorer": true,
+      "scorer_profile": "emotionally diverse OST, J-pop adjacent — high energyStd and valenceStd",
+      "notes": null
+    },
+    {
+      "id": 1635,
+      "name": "local co-op",
+      "in_scorer": true,
+      "scorer_profile": "positive, social, upbeat — high valence and danceability",
+      "notes": "Generic 'co-op' does not exist as an IGDB keyword"
+    },
+    {
+      "id": 26519,
+      "name": "looter shooter",
+      "in_scorer": true,
+      "scorer_profile": "high energy action with some variety — high energy + tempo, moderate energyStd",
+      "notes": null
+    },
+    {
+      "id": 477,
+      "name": "metroidvania",
+      "in_scorer": true,
+      "scorer_profile": "atmospheric + boss fight diversity — instrumental, moderate energyStd, slower tempo",
+      "notes": "Old scorer had wrong ID 2755"
+    },
+    {
+      "id": 17268,
+      "name": "narrative",
+      "in_scorer": true,
+      "scorer_profile": "emotional range, often vocal-forward — high valenceStd, lower instrumentalness",
+      "notes": null
+    },
+    {
+      "id": 69,
+      "name": "post-apocalyptic",
+      "in_scorer": true,
+      "scorer_profile": "desolate, dark, minor key — low valence and mode, instrumental",
+      "notes": null
+    },
+    {
+      "id": 131,
+      "name": "psychological horror",
+      "in_scorer": true,
+      "scorer_profile": "dark, dissonant, unsettling — very low valence, minor key, instrumental, low energy",
+      "notes": "More specific signal than generic Horror theme (id=19)"
+    },
+    {
+      "id": 416,
+      "name": "roguelike",
+      "in_scorer": true,
+      "scorer_profile": "high energy, fast tempo — consistent urgency",
+      "notes": "Old scorer had wrong ID 493"
+    },
+    {
+      "id": 17292,
+      "name": "roguelite",
+      "in_scorer": true,
+      "scorer_profile": "high energy, fast tempo — same signal as roguelike",
+      "notes": "Old scorer had wrong ID 4171"
+    },
+    {
+      "id": 660,
+      "name": "run and gun",
+      "in_scorer": true,
+      "scorer_profile": "fast, high energy, very consistent — like bullet hell but slightly less extreme",
+      "notes": null
+    },
+    {
+      "id": 17326,
+      "name": "soulslike",
+      "in_scorer": true,
+      "scorer_profile": "dark, instrumental, emotionally diverse — low valence, high instrumentalness, moderate energyStd",
+      "notes": "Old scorer had wrong ID 4004"
+    },
+    {
+      "id": 19113,
+      "name": "space opera",
+      "in_scorer": true,
+      "scorer_profile": "epic, orchestral, emotionally diverse — instrumental, high energyStd",
+      "notes": null
+    },
+    {
+      "id": 1836,
+      "name": "survival horror",
+      "in_scorer": true,
+      "scorer_profile": "tense, dark, minimal — low valence, low energy, instrumental",
+      "notes": null
+    },
+    {
+      "id": 77,
+      "name": "tower defense",
+      "in_scorer": true,
+      "scorer_profile": "calm, methodical, strategic — low energy and tempo, instrumental",
+      "notes": null
+    },
+    {
+      "id": 415,
+      "name": "turn-based",
+      "in_scorer": true,
+      "scorer_profile": "calm, deliberate, instrumental — low energy and tempo",
+      "notes": "turn-based strategy was not found; related: turn-based-rpg (25963), turn-based-tactics (1548)"
+    },
+    {
+      "id": 1493,
+      "name": "walking simulator",
+      "in_scorer": true,
+      "scorer_profile": "quiet, ambient, instrumental — minimal energy and tempo, exploratory",
+      "notes": null
+    },
+
+    {
+      "id": 43599,
+      "name": "action-rpg",
+      "in_scorer": false,
+      "scorer_profile": "energetic but emotionally diverse — high energy, moderate energyStd",
+      "notes": "Candidate for scorer; 'action rpg' (no hyphen) was not found"
+    },
+    {
+      "id": 43348,
+      "name": "action platformer",
+      "in_scorer": false,
+      "scorer_profile": "high energy, upbeat, consistent",
+      "notes": "Candidate for scorer expansion"
+    },
+    {
+      "id": 4527,
+      "name": "puzzle platformer",
+      "in_scorer": false,
+      "scorer_profile": "light, varied, moderate energy",
+      "notes": "Candidate for scorer expansion"
+    },
+    {
+      "id": 50609,
+      "name": "tactical rpg",
+      "in_scorer": false,
+      "scorer_profile": "calm, strategic, instrumental — deliberate pace",
+      "notes": "Candidate for scorer expansion"
+    },
+    {
+      "id": 25963,
+      "name": "turn-based rpg",
+      "in_scorer": false,
+      "scorer_profile": "calm, instrumental, emotionally varied",
+      "notes": "Found via fuzzy 'turn-based' search; may overlap with turn-based (415)"
+    },
+    {
+      "id": 1548,
+      "name": "turn-based tactics",
+      "in_scorer": false,
+      "scorer_profile": "very calm, strategic, minimal",
+      "notes": "Found via fuzzy 'turn-based' search"
+    },
+    {
+      "id": 50415,
+      "name": "multiplayer",
+      "in_scorer": false,
+      "scorer_profile": "too broad for music scoring on its own",
+      "notes": null
+    },
+
+    {
+      "id": null,
+      "name": "beat 'em up",
+      "in_scorer": false,
+      "scorer_profile": "high energy, fast, consistent — use genre Hack and Slash (genre id=25) instead",
+      "notes": "Not an IGDB keyword"
+    },
+    {
+      "id": null,
+      "name": "hack and slash",
+      "in_scorer": false,
+      "scorer_profile": "use genre id=25",
+      "notes": "Not an IGDB keyword; tracked as genre id=25"
+    },
+    {
+      "id": null,
+      "name": "twin-stick shooter",
+      "in_scorer": false,
+      "scorer_profile": "high energy, consistent",
+      "notes": "Not found as IGDB keyword"
+    },
+    {
+      "id": null,
+      "name": "battle royale",
+      "in_scorer": false,
+      "scorer_profile": null,
+      "notes": "Not found as IGDB keyword"
+    },
+    {
+      "id": null,
+      "name": "visual novel",
+      "in_scorer": false,
+      "scorer_profile": "calm, emotional, piano/strings — low energy, high valenceStd",
+      "notes": "Not found as IGDB keyword; tracked as genre id=34"
+    },
+    {
+      "id": null,
+      "name": "point and click",
+      "in_scorer": false,
+      "scorer_profile": "calm, ambient, atmospheric",
+      "notes": "Not found as IGDB keyword; tracked as genre id=2"
+    },
+    {
+      "id": null,
+      "name": "sandbox",
+      "in_scorer": false,
+      "scorer_profile": null,
+      "notes": "Not found as IGDB keyword; 'sandbox rpg' (47732) exists but is too specific"
+    },
+    {
+      "id": null,
+      "name": "platformer",
+      "in_scorer": false,
+      "scorer_profile": null,
+      "notes": "Not found as IGDB keyword; tracked as genre id=8"
+    },
+    {
+      "id": null,
+      "name": "party game",
+      "in_scorer": false,
+      "scorer_profile": null,
+      "notes": "Not found as IGDB keyword; use theme Party (theme id=40) instead"
+    },
+    {
+      "id": null,
+      "name": "co-op",
+      "in_scorer": false,
+      "scorer_profile": null,
+      "notes": "Not found as IGDB keyword; use local-co-op (1635) instead"
+    }
+  ]
+}

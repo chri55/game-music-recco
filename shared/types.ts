@@ -36,18 +36,20 @@ export interface GameResult {
   id: number
   name: string
   released: string
-  rating: number
+  rating: number       // normalized 0–10 across all sources
   ratingCount: number
+  popularityScore: number  // Bayesian confidence-weighted rating for cross-source sorting
   genres: string[]
-  tags: string[]
+  themeTags: string[]
+  keywordTags: string[]
   image: string | null
   source: GameSource
 }
 
 export interface RecommendGamesResponse {
   profile: TasteProfile
-  genres: string[]
-  tags: string[]
+  themes: string[]
+  keywords: string[]
   games: GameResult[]
 }
 

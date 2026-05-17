@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useLazyGetGameRecommendationsQuery } from '../store/api'
 import GameFilters, { DEFAULT_FILTERS, type GameFilterState } from '../components/GameFilters'
 import GameCard from '../components/GameCard'
+import { buildMatchColors, buildMatchOrder } from '../utils/tagColors'
 import layout from './recommendationLayout.module.css'
 
 export default function GameRecommendations() {
@@ -29,7 +30,6 @@ export default function GameRecommendations() {
 
       <aside className={layout.sidebar}>
         <h2 className={layout.sidebarHeading}>Filters</h2>
-        <GameFilters filters={filters} onChange={setFilters} dateError={dateError} />
         <button
           className={layout.searchButton}
           onClick={handleSearch}
@@ -37,6 +37,7 @@ export default function GameRecommendations() {
         >
           {isLoading ? 'Finding games…' : 'Find games'}
         </button>
+        <GameFilters filters={filters} onChange={setFilters} dateError={dateError} />
       </aside>
 
       <main className={layout.main}>
@@ -50,19 +51,27 @@ export default function GameRecommendations() {
 
         {isError && <p className={layout.errorText}>Something went wrong. Try again.</p>}
 
-        {data && (
-          <>
-            <p className={layout.matchSummary}>
-              Matched your taste to <strong>{data.genres.join(', ')}</strong> with tags{' '}
-              <strong>{data.tags.join(', ')}</strong>
-            </p>
-            <div className={layout.grid}>
-              {data.games.map(game => (
-                <GameCard key={game.id} game={game} />
-              ))}
-            </div>
-          </>
-        )}
+        {data && (() => {
+          const matchColors = buildMatchColors(data.themes, data.keywords)
+          const matchOrder = buildMatchOrder(data.themes, data.keywords)
+          return (
+            <>
+              <div className={layout.matchSummary}>
+                <span className={layout.matchLabel}>Matched:</span>
+                {[...data.themes, ...data.keywords].map(name => (
+                  <span key={name} className={layout.matchPill} style={{ backgroundColor: matchColors[name.toLowerCase()] }}>
+                    {name}
+                  </span>
+                ))}
+              </div>
+              <div className={layout.grid}>
+                {data.games.map(game => (
+                  <GameCard key={game.id} game={game} matchColors={matchColors} matchOrder={matchOrder} />
+                ))}
+              </div>
+            </>
+          )
+        })()}
       </main>
 
     </div>

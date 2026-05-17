@@ -66,43 +66,111 @@ const GENRE_SCORERS: IdScorer[] = [
 ];
 
 const THEME_SCORERS: IdScorer[] = [
+  // High-energy / intense themes
   { id: 1,  name: 'Action',
     score: p => p.energy * 1.5 + p.tempo * 0.5 - p.energyStd * 0.3 },
+  { id: 39, name: 'Warfare',
+    score: p => (1 - p.valence) * 1.2 + p.energy * 0.5 + (1 - p.mode) * 0.5 - p.danceability * 0.5 },
+
+  // Dark / tense themes
   { id: 19, name: 'Horror',
-    score: p => (1 - p.valence) * 1.5 + (1 - p.mode) * 0.5 + p.instrumentalness * 0.3 },
+    score: p => (1 - p.valence) * 1.5 + (1 - p.mode) * 0.8 + p.instrumentalness * 0.5 - p.energy * 0.2 },
   { id: 20, name: 'Thriller',
     score: p => (1 - p.valence) * 1.2 + p.energy * 0.5 + (1 - p.mode) * 0.3 },
+  { id: 43, name: 'Mystery',
+    score: p => (1 - p.valence) * 1.0 + p.instrumentalness * 1.0 + (1 - p.energy) * 0.5 + (1 - p.mode) * 0.3 },
   { id: 21, name: 'Survival',
-    score: p => (1 - p.valence) * 0.8 + p.energy * 0.8 + p.energyStd * 0.3 },
-  { id: 38, name: 'Open world',
-    score: p => p.energyStd * 1.0 + p.valenceStd * 0.5 + p.instrumentalness * 0.8 + (1 - p.danceability) * 0.3 },
-  { id: 40, name: 'Party',
-    score: p => p.danceability * 1.5 + p.valence * 1.0 },
+    score: p => (1 - p.valence) * 0.8 + p.energy * 0.8 + p.energyStd * 0.5 },
   { id: 23, name: 'Stealth',
-    score: p => (1 - p.energy) * 1.5 + p.instrumentalness * 0.8 },
+    score: p => (1 - p.energy) * 1.5 + p.instrumentalness * 1.0 + (1 - p.valence) * 0.3 },
+
+  // Bright / social themes
+  { id: 40, name: 'Party',
+    score: p => p.danceability * 1.5 + p.valence * 1.0 + p.energy * 0.3 },
+  { id: 27, name: 'Comedy',
+    score: p => p.valence * 1.5 + p.danceability * 0.5 + p.mode * 0.3 - p.instrumentalness * 0.3 },
+  { id: 32, name: 'Kids',
+    score: p => p.valence * 0.8 + p.mode * 0.4 + p.danceability * 0.2 - p.instrumentalness * 0.5 },
+
+  // Atmospheric / world-building themes
   { id: 17, name: 'Fantasy',
-    score: p => p.instrumentalness * 1.2 + p.energyStd * 0.5 + (1 - p.speechiness) * 0.5 + p.mode * 0.3 },
+    score: p => p.instrumentalness * 1.2 + p.energyStd * 0.8 + (1 - p.speechiness) * 0.5 + p.mode * 0.3 },
   { id: 18, name: 'Science Fiction',
-    score: p => (1 - p.acousticness) * 1.5 + p.energy * 0.5 },
+    score: p => (1 - p.acousticness) * 0.8 + p.energy * 0.5 + p.instrumentalness * 1.0 + (1 - p.speechiness) * 0.3 },
+  { id: 38, name: 'Open World',
+    score: p => p.energyStd * 1.2 + p.valenceStd * 0.8 + p.instrumentalness * 0.8 + (1 - p.danceability) * 0.3 },
+  { id: 22, name: 'Historical',
+    score: p => p.acousticness * 1.0 + p.instrumentalness * 0.8 + (1 - p.tempo) * 0.5 + (1 - p.energyStd) * 0.3 },
+
+  // Calm / strategic themes
+  { id: 33, name: 'Card & Board Game',
+    score: p => (1 - p.energy) * 0.8 + (1 - p.tempo) * 0.8 + p.instrumentalness * 0.8 + (1 - p.energyStd) * 0.3 },
+  { id: 28, name: 'Business',
+    score: p => (1 - p.energyStd) * 0.4 + (1 - p.valenceStd) * 0.4 + (1 - p.tempo) * 0.3 + p.instrumentalness * 0.2 },
+  { id: 31, name: 'Educational',
+    score: p => (1 - p.energy) * 1.0 + p.instrumentalness * 0.8 + (1 - p.tempo) * 0.5 + (1 - p.speechiness) * 0.3 },
 ];
 
-// Keyword IDs - verify with: GET /api/v1/dev/keywords?search=<term>
-// Listed IDs are best-effort; use the dev tool to confirm and correct them.
+// Keyword IDs verified against IGDB API. See data/igdb-keywords.json for
+// full list including terms not found as keywords (beat-em-up, sandbox, etc.).
 const KEYWORD_SCORERS: IdScorer[] = [
-  { id: 4004, name: 'soulslike',
+  // Dark / intense subgenres
+  { id: 17326, name: 'soulslike',
     score: p => (1 - p.valence) * 1.2 + p.instrumentalness * 0.8 + p.energyStd * 0.5 },
-  { id: 493,  name: 'roguelike',
-    score: p => p.energy * 1.0 + p.tempo * 1.0 },
-  { id: 4171, name: 'roguelite',
-    score: p => p.energy * 1.0 + p.tempo * 1.0 },
-  { id: 2755, name: 'metroidvania',
-    score: p => p.instrumentalness * 1.2 + (1 - p.tempo) * 0.5 + p.energyStd * 0.5 },
-  { id: 1372, name: 'dungeon crawler',
+  { id: 131,   name: 'psychological horror',
+    score: p => (1 - p.valence) * 1.5 + p.instrumentalness * 0.8 + (1 - p.mode) * 0.5 + (1 - p.energy) * 0.3 },
+  { id: 1836,  name: 'survival horror',
+    score: p => (1 - p.valence) * 1.2 + (1 - p.energy) * 0.8 + p.instrumentalness * 0.5 },
+  { id: 2228,  name: 'dungeon crawler',
     score: p => (1 - p.valence) * 1.0 + p.energy * 0.8 + p.instrumentalness * 0.3 },
-  { id: 5,    name: 'beat-em-up',
-    score: p => p.energy * 1.5 + p.tempo * 0.5 - p.energyStd * 0.3 },
-  { id: 858,  name: 'co-op',
+  { id: 537,   name: 'dark fantasy',
+    score: p => p.instrumentalness * 1.2 + (1 - p.valence) * 0.8 + (1 - p.mode) * 0.5 + p.energyStd * 0.3 },
+
+  // High energy / fast subgenres
+  { id: 911,   name: 'bullet hell',
+    score: p => p.energy * 1.5 + p.tempo * 1.0 - p.energyStd * 1.0 },
+  { id: 416,   name: 'roguelike',
+    score: p => p.energy * 1.0 + p.tempo * 1.0 - p.energyStd * 0.3 },
+  { id: 17292, name: 'roguelite',
+    score: p => p.energy * 1.0 + p.tempo * 1.0 - p.energyStd * 0.3 },
+  { id: 660,   name: 'run and gun',
+    score: p => p.energy * 1.2 + p.tempo * 0.8 - p.energyStd * 0.5 },
+  { id: 26519, name: 'looter shooter',
+    score: p => p.energy * 1.2 + p.tempo * 0.5 + p.energyStd * 0.3 },
+
+  // Atmospheric / exploratory
+  { id: 1697,  name: 'atmospheric',
+    score: p => p.instrumentalness * 1.5 + (1 - p.energy) * 0.8 + (1 - p.tempo) * 0.5 },
+  { id: 477,   name: 'metroidvania',
+    score: p => p.instrumentalness * 1.2 + (1 - p.tempo) * 0.5 + p.energyStd * 0.5 },
+  { id: 1493,  name: 'walking simulator',
+    score: p => (1 - p.energy) * 1.5 + p.instrumentalness * 1.0 + (1 - p.tempo) * 0.5 },
+  { id: 19113, name: 'space opera',
+    score: p => p.instrumentalness * 1.0 + p.energyStd * 0.8 + (1 - p.speechiness) * 0.5 },
+
+  // Narrative / social / cozy
+  { id: 17268, name: 'narrative',
+    score: p => p.valenceStd * 1.0 + (1 - p.instrumentalness) * 0.5 + p.energyStd * 0.3 },
+  { id: 521,   name: 'jrpg',
+    score: p => p.energyStd * 1.0 + p.valenceStd * 0.8 + (1 - p.speechiness) * 0.5 },
+  { id: 1635,  name: 'local co-op',
     score: p => p.valence * 1.5 + p.danceability * 0.5 },
+  { id: 1103,  name: 'farming',
+    score: p => p.valence * 1.2 + p.acousticness * 0.8 + (1 - p.tempo) * 0.5 },
+
+  // Setting / aesthetic
+  { id: 103,   name: 'cyberpunk',
+    score: p => (1 - p.acousticness) * 1.5 + p.energy * 0.8 + (1 - p.mode) * 0.3 },
+  { id: 69,    name: 'post-apocalyptic',
+    score: p => (1 - p.valence) * 1.0 + p.instrumentalness * 0.8 + (1 - p.mode) * 0.5 },
+
+  // Strategic / calm subgenres
+  { id: 415,   name: 'turn-based',
+    score: p => (1 - p.tempo) * 1.0 + (1 - p.energy) * 0.8 + p.instrumentalness * 0.5 },
+  { id: 77,    name: 'tower defense',
+    score: p => (1 - p.energy) * 0.8 + (1 - p.tempo) * 0.8 + p.instrumentalness * 0.8 },
+  { id: 3533,  name: 'city builder',
+    score: p => p.valence * 0.8 + p.instrumentalness * 0.5 + (1 - p.energyStd) * 0.5 + (1 - p.tempo) * 0.3 },
 ];
 
 const SENSITIVITY_FEATURES = [
@@ -142,11 +210,21 @@ function topIds(scorers: IdScorer[], profile: TasteProfile, n: number): number[]
   return allScored(scorers, profile).slice(0, n).map(e => e.id);
 }
 
+function topNames(scorers: IdScorer[], profile: TasteProfile, n: number): string[] {
+  return allScored(scorers, profile).slice(0, n).map(e => e.name);
+}
+
+export function selectedNames(profile: TasteProfile) {
+  return {
+    themes: topNames(THEME_SCORERS, profile, 3),
+    keywords: topNames(KEYWORD_SCORERS, profile, 3),
+  };
+}
+
 export function mapToIgdbParams(profile: TasteProfile) {
   return {
-    genreIds: topIds(GENRE_SCORERS, profile, 2),
-    themeIds: topIds(THEME_SCORERS, profile, 1),
-    keywordIds: topIds(KEYWORD_SCORERS, profile, 2),
+    themeIds: topIds(THEME_SCORERS, profile, 3),
+    keywordIds: topIds(KEYWORD_SCORERS, profile, 3),
   };
 }
 
@@ -217,62 +295,120 @@ export interface IgdbSearchOptions {
   count?: number;
 }
 
-export async function searchGames(options: IgdbSearchOptions): Promise<GameResult[]> {
-  const { profile, platforms = [], releasedAfter, releasedBefore, count = 10 } = options;
-  const { genreIds, themeIds, keywordIds } = mapToIgdbParams(profile);
+// IMDb-style Bayesian weighted rating, normalized to 0–10.
+// m = prior vote count; C = assumed mean quality. Penalizes low-sample outliers.
+const BAYES_M = 50;
+const BAYES_C = 6.5;
+function bayesianScore(rawRating: number, ratingCount: number, rawScale: 10 | 5): number {
+  const rating = rawScale === 5 ? rawRating * 2 : rawRating;
+  return (rating * ratingCount + BAYES_C * BAYES_M) / (ratingCount + BAYES_M);
+}
 
-  const conditions: string[] = [];
+// Returns all k-length combinations of arr.
+function combinations<T>(arr: T[], k: number): T[][] {
+  if (k === 0) return [[]]
+  if (k > arr.length) return []
+  const [first, ...rest] = arr
+  return [
+    ...combinations(rest, k - 1).map(c => [first, ...c]),
+    ...combinations(rest, k),
+  ]
+}
 
-  // OR keywords with genres so they expand rather than narrow results
-  const genreOrKeyword: string[] = [];
-  if (genreIds.length) genreOrKeyword.push(`genres = (${genreIds.join(',')})`);
-  if (keywordIds.length) genreOrKeyword.push(`keywords = (${keywordIds.join(',')})`);
-  if (genreOrKeyword.length === 1) conditions.push(genreOrKeyword[0]);
-  if (genreOrKeyword.length === 2) conditions.push(`(${genreOrKeyword.join(' | ')})`);
-
-  if (themeIds.length) conditions.push(`themes = (${themeIds.join(',')})`);
-
-  const platformIds = platforms
-    .map(p => IGDB_PLATFORMS[p.toLowerCase()])
-    .filter(Boolean);
-  if (platformIds.length) conditions.push(`platforms = (${platformIds.join(',')})`);
-
-  if (releasedAfter) {
-    conditions.push(`first_release_date >= ${Math.floor(new Date(releasedAfter).getTime() / 1000)}`);
+// Builds apicalypse WHERE theme conditions from most-specific (all themes AND'd) to
+// least-specific (any one theme). Each tier is a single apicalypse expression.
+function themeTierConditions(ids: number[]): string[] {
+  if (ids.length === 0) return []
+  const tiers: string[] = []
+  for (let k = ids.length; k >= 1; k--) {
+    if (k === 1) {
+      // Simplest form: OR all theme IDs in one expression
+      tiers.push(`themes = (${ids.join(',')})`)
+    } else {
+      const parts = combinations(ids, k).map(combo =>
+        combo.map(id => `themes = (${id})`).join(' & ')
+      )
+      tiers.push(parts.length === 1 ? parts[0] : `(${parts.join(' | ')})`)
+    }
   }
-  if (releasedBefore) {
-    conditions.push(`first_release_date <= ${Math.floor(new Date(releasedBefore).getTime() / 1000)}`);
-  }
+  return tiers
+}
 
-  conditions.push('aggregated_rating != null');
-  conditions.push(`game_type = (${IGDB_MAIN_GAME_TYPES.join(',')})`);
-
-  const where = conditions.length ? `where ${conditions.join(' & ')};` : '';
-  const query = `
-    fields name, cover.url, first_release_date, aggregated_rating, aggregated_rating_count, genres.name, themes.name, keywords.name;
-    ${where}
-    sort aggregated_rating desc;
-    limit ${count};
-  `;
-
-  const results = await igdbFetch('/games', query);
-
-  return results.map((g: any): GameResult => ({
+function mapIgdbGame(g: any): GameResult {
+  const totalRating = g.total_rating ?? g.aggregated_rating ?? g.rating ?? 0;
+  const totalCount  = g.total_rating_count ?? g.aggregated_rating_count ?? g.rating_count ?? 0;
+  const displayRating = g.aggregated_rating ?? g.rating ?? 0;
+  return {
     id: g.id,
     name: g.name,
     released: g.first_release_date
       ? new Date(g.first_release_date * 1000).toISOString().slice(0, 10)
       : '',
-    rating: g.aggregated_rating ? Math.round(g.aggregated_rating) / 10 : 0,
-    ratingCount: g.aggregated_rating_count ?? 0,
+    rating: Math.round(displayRating) / 10,
+    ratingCount: totalCount,
+    popularityScore: bayesianScore(totalRating, totalCount, 10),
     genres: (g.genres ?? []).map((x: any) => x.name),
-    tags: [
-      ...(g.themes ?? []).map((x: any) => x.name),
-      ...(g.keywords ?? []).slice(0, 3).map((x: any) => x.name),
-    ],
+    themeTags: (g.themes ?? []).map((x: any) => x.name),
+    keywordTags: (g.keywords ?? []).slice(0, 5).map((x: any) => x.name),
     image: g.cover?.url ? `https:${g.cover.url.replace('t_thumb', 't_cover_big')}` : null,
-    source: 'igdb',
-  }));
+    source: 'igdb' as const,
+  }
+}
+
+export async function searchGames(options: IgdbSearchOptions): Promise<GameResult[]> {
+  const { profile, platforms = [], releasedAfter, releasedBefore, count = 10 } = options;
+  const { themeIds } = mapToIgdbParams(profile);
+
+  // Base conditions that apply to every tier query
+  const baseConditions: string[] = [];
+  const platformIds = platforms
+    .map(p => IGDB_PLATFORMS[p.toLowerCase()])
+    .filter(Boolean);
+  if (platformIds.length) baseConditions.push(`platforms = (${platformIds.join(',')})`);
+  if (releasedAfter) {
+    baseConditions.push(`first_release_date >= ${Math.floor(new Date(releasedAfter).getTime() / 1000)}`);
+  }
+  if (releasedBefore) {
+    baseConditions.push(`first_release_date <= ${Math.floor(new Date(releasedBefore).getTime() / 1000)}`);
+  }
+  baseConditions.push('total_rating_count >= 10');
+  baseConditions.push(`game_type = (${IGDB_MAIN_GAME_TYPES.join(',')})`);
+  const baseSuffix = baseConditions.length ? ` & ${baseConditions.join(' & ')}` : '';
+
+  const FIELDS = `
+    fields name, cover.url, first_release_date,
+           aggregated_rating, aggregated_rating_count,
+           rating, rating_count,
+           total_rating, total_rating_count,
+           genres.name, themes.name, keywords.name;
+  `;
+
+  async function fetchTier(themeCondition: string, limit: number): Promise<GameResult[]> {
+    const query = `${FIELDS} where ${themeCondition}${baseSuffix}; sort total_rating_count desc; limit ${limit};`;
+    const results = await igdbFetch('/games', query);
+    return results.map(mapIgdbGame);
+  }
+
+  // Run tiered queries: all themes → any n-1 → … → any 1, deduplicating across tiers.
+  const tiers = themeTierConditions(themeIds);
+  const seen = new Set<number>();
+  const games: GameResult[] = [];
+
+  for (const tierCondition of tiers) {
+    if (games.length >= count) break;
+    // Fetch a little extra to absorb cross-tier duplicates
+    const needed = count - games.length;
+    const batch = await fetchTier(tierCondition, needed + 5);
+    for (const g of batch) {
+      if (!seen.has(g.id)) {
+        seen.add(g.id);
+        games.push(g);
+        if (games.length >= count) break;
+      }
+    }
+  }
+
+  return games.slice(0, count);
 }
 
 // -------------------------------------------------------------------

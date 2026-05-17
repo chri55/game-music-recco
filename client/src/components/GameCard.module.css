@@ -38,12 +38,15 @@
   border-radius: var(--radius-sm);
 }
 
-.tagGenre {
-  background: var(--color-tag-genre-bg);
+/* Solid filled — used for theme tags */
+.tagTheme {
+  background: #555;
   color: #fff;
 }
 
+/* Outline — used for keyword tags */
 .tagKeyword {
-  background: var(--color-tag-keyword-bg);
-  color: #fff;
+  background: transparent;
+  color: #888;
+  border: 1px solid #ccc;
 }

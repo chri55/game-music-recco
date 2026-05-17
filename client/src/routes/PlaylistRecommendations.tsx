@@ -3,6 +3,7 @@ import { useLazyGetGameRecommendationsQuery } from '../store/api'
 import GameFilters, { DEFAULT_FILTERS, type GameFilterState } from '../components/GameFilters'
 import GameCard from '../components/GameCard'
 import { parseSpotifyUrl } from '../utils/spotify'
+import { buildMatchColors, buildMatchOrder } from '../utils/tagColors'
 import layout from './recommendationLayout.module.css'
 import styles from './PlaylistRecommendations.module.css'
 
@@ -38,7 +39,6 @@ export default function PlaylistRecommendations() {
 
       <aside className={layout.sidebar}>
         <h2 className={layout.sidebarHeading}>Filters</h2>
-        <GameFilters filters={filters} onChange={setFilters} dateError={dateError} hideTimeRange />
         <button
           className={layout.searchButton}
           onClick={handleSearch}
@@ -46,6 +46,7 @@ export default function PlaylistRecommendations() {
         >
           {isLoading ? 'Finding games…' : 'Find games'}
         </button>
+        <GameFilters filters={filters} onChange={setFilters} dateError={dateError} hideTimeRange />
       </aside>
 
       <main className={layout.main}>
@@ -75,21 +76,29 @@ export default function PlaylistRecommendations() {
           </p>
         )}
 
-        {data && (
-          <>
-            <p className={layout.matchSummary}>
-              Matched{' '}
-              <strong>{data.profile.trackCount} track{data.profile.trackCount !== 1 ? 's' : ''}</strong>{' '}
-              to <strong>{data.genres.join(', ')}</strong> with tags{' '}
-              <strong>{data.tags.join(', ')}</strong>
-            </p>
-            <div className={layout.grid}>
-              {data.games.map(game => (
-                <GameCard key={game.id} game={game} />
-              ))}
-            </div>
-          </>
-        )}
+        {data && (() => {
+          const matchColors = buildMatchColors(data.themes, data.keywords)
+          const matchOrder = buildMatchOrder(data.themes, data.keywords)
+          return (
+            <>
+              <div className={layout.matchSummary}>
+                <span className={layout.matchLabel}>
+                  {data.profile.trackCount} track{data.profile.trackCount !== 1 ? 's' : ''} · Matched:
+                </span>
+                {[...data.themes, ...data.keywords].map(name => (
+                  <span key={name} className={layout.matchPill} style={{ backgroundColor: matchColors[name.toLowerCase()] }}>
+                    {name}
+                  </span>
+                ))}
+              </div>
+              <div className={layout.grid}>
+                {data.games.map(game => (
+                  <GameCard key={game.id} game={game} matchColors={matchColors} matchOrder={matchOrder} />
+                ))}
+              </div>
+            </>
+          )
+        })()}
       </main>
 
     </div>
