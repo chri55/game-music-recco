@@ -1,32 +1,29 @@
 import { Router } from 'express';
-import { getTopTracks, getPlaylistTracks, getAlbumTracks, parseSpotifyUrl } from '../services/spotify.ts';
+import { getTopTracks, getPlaylistTracks, getAlbumTracks, searchSpotify } from '../services/spotify.ts';
 import { getAudioFeatures, getAudioFeaturesInBatches } from '../services/reccobeats.ts';
 import { buildTasteProfile, describeProfile } from '../services/tasteProfile.ts';
 import { allIgdbScores, mapToIgdbParams, searchKeywords, searchGameInfo as searchIgdbGameInfo } from '../services/igdb.ts';
 import { searchGameInfo as searchRawgGameInfo } from '../services/rawg.ts';
 import middleware from '../middleware/index.ts';
 import { RECCOBEATS_LIMIT } from '../types/index.ts';
-import type { DevAnalysisResponse } from '../../../shared/types.ts';
+import type { DevAnalysisResponse, DevScoreResponse } from '../../../shared/types.ts';
 
 const router = Router();
 
-// GET /dev/analyze?playlistUrl=... OR ?timeRange=...
+// GET /dev/analyze?spotifyType=playlist&spotifyId=... OR ?timeRange=...
 // Returns full taste profile + all genre/theme/keyword scorer rankings.
 // Useful for tuning scorer weights - paste a game's OST and see what ranks.
 router.get('/analyze', ...middleware, async (req, res) => {
   try {
-    const rawPlaylistUrl = req.query.playlistUrl as string | undefined;
+    const spotifyType = req.query.spotifyType as 'playlist' | 'album' | undefined;
+    const spotifyId = req.query.spotifyId as string | undefined;
     const timeRange = (req.query.timeRange as string) || 'medium_term';
     let audioFeatures: any[];
 
-    if (rawPlaylistUrl) {
-      const parsed = parseSpotifyUrl(rawPlaylistUrl);
-      if (!parsed) {
-        return res.status(400).json({ error: 'Invalid Spotify playlist or album URL' });
-      }
-      const tracks = parsed.type === 'playlist'
-        ? await getPlaylistTracks(req.session, parsed.id)
-        : await getAlbumTracks(req.session, parsed.id);
+    if (spotifyType && spotifyId) {
+      const tracks = spotifyType === 'playlist'
+        ? await getPlaylistTracks(req.session, spotifyId)
+        : await getAlbumTracks(req.session, spotifyId);
       if (!tracks.length) {
         return res.status(404).json({ error: 'No tracks found in this playlist or album' });
       }
@@ -56,9 +53,13 @@ router.get('/analyze', ...middleware, async (req, res) => {
     };
 
     res.json(response);
-  } catch (err) {
+  } catch (err: any) {
     console.error(err);
-    res.status(500).json({ error: (err as Error).message });
+    const status = err.spotifyStatus ?? 500;
+    const message = status === 403 && err.spotifyPath?.includes('/playlists/')
+      ? 'Spotify returned 403 for this playlist. You can only analyze playlists you own or are a collaborator on — try one of your own playlists.'
+      : (err as Error).message;
+    res.status(status).json({ error: message });
   }
 });
 
@@ -73,9 +74,23 @@ router.get('/game', ...middleware, async (req, res) => {
       ? await searchRawgGameInfo(search)
       : await searchIgdbGameInfo(search);
     res.json(results);
-  } catch (err) {
+  } catch (err: any) {
     console.error(err);
-    res.status(500).json({ error: (err as Error).message });
+    res.status(err.spotifyStatus ?? 500).json({ error: (err as Error).message });
+  }
+});
+
+// GET /dev/spotify-search?q=persona+3
+// Searches Spotify for playlists and albums matching a game name OST query.
+router.get('/spotify-search', ...middleware, async (req, res) => {
+  const q = req.query.q as string;
+  if (!q) return res.status(400).json({ error: 'q param required' });
+  try {
+    const results = await searchSpotify(req.session, q);
+    res.json(results);
+  } catch (err: any) {
+    console.error(err);
+    res.status(err.spotifyStatus ?? 500).json({ error: (err as Error).message });
   }
 });
 
@@ -87,10 +102,39 @@ router.get('/keywords', ...middleware, async (req, res) => {
   try {
     const results = await searchKeywords(term);
     res.json(results);
-  } catch (err) {
+  } catch (err: any) {
     console.error(err);
-    res.status(500).json({ error: (err as Error).message });
+    res.status(err.spotifyStatus ?? 500).json({ error: (err as Error).message });
   }
+});
+
+// GET /dev/score?energy=0.7&valence=0.5&...
+// Pure computation — accepts any TasteProfile values as query params and returns scorer rankings.
+// Used by the tuning tool to show live updates as sliders change.
+router.get('/score', ...middleware, (req, res) => {
+  function qf(key: string, fallback = 0.5) {
+    const v = parseFloat(req.query[key] as string)
+    return isNaN(v) ? fallback : Math.min(1, Math.max(0, v))
+  }
+  const profile = {
+    energy: qf('energy'), valence: qf('valence'), danceability: qf('danceability'),
+    acousticness: qf('acousticness'), instrumentalness: qf('instrumentalness'),
+    tempo: qf('tempo'), liveness: qf('liveness'), speechiness: qf('speechiness'),
+    mode: qf('mode'), loudness: qf('loudness'),
+    energyStd: qf('energyStd', 0.15), valenceStd: qf('valenceStd', 0.15),
+    tempoStd: qf('tempoStd', 0.1), danceabilityStd: qf('danceabilityStd', 0.15),
+    instrumentalnessStd: qf('instrumentalnessStd', 0.15),
+    tempoRaw: 120, loudnessRaw: -10, trackCount: 0, key: 0,
+  }
+  const { genreScores, themeScores, keywordScores } = allIgdbScores(profile)
+  const { genreIds, themeIds, keywordIds } = mapToIgdbParams(profile)
+  const response: DevScoreResponse = {
+    genreScores, themeScores, keywordScores,
+    selectedGenreIds: genreIds,
+    selectedThemeIds: themeIds,
+    selectedKeywordIds: keywordIds,
+  }
+  res.json(response)
 });
 
 export default router;

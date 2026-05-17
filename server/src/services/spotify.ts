@@ -21,8 +21,11 @@ async function spotifyFetch(session: SpotifySession, path: string, options: Requ
   });
 
   if (!res.ok) {
-    const err = await res.json().catch(() => ({}));
-    throw new Error(`Spotify API error ${res.status}: ${err?.error?.message ?? path}`);
+    const body = await res.json().catch(() => ({}));
+    const e: any = new Error(`Spotify API error ${res.status}: ${body?.error?.message ?? path}`)
+    e.spotifyStatus = res.status
+    e.spotifyPath = path
+    throw e
   }
 
   return res.json();
@@ -95,7 +98,7 @@ export async function getPlaylistTracks(session: SpotifySession, playlistId: str
   let offset = 0
   while (tracks.length < limit) {
     const params = new URLSearchParams({ limit: String(pageSize), offset: String(offset), fields: 'items(track(id,name))' })
-    const data = await spotifyFetch(session, `/playlists/${playlistId}/tracks?${params}`)
+    const data = await spotifyFetch(session, `/playlists/${playlistId}/items?${params}`)
     const items: any[] = data.items ?? []
     const valid = items.map((i: any) => i.track).filter(Boolean)
     tracks.push(...valid)
@@ -118,4 +121,26 @@ export async function getAlbumTracks(session: SpotifySession, albumId: string, l
     offset += pageSize
   }
   return tracks.slice(0, limit)
+}
+
+export async function searchSpotify(session: SpotifySession, query: string) {
+  const params = new URLSearchParams({ q: `${query} OST`, type: 'playlist,album', limit: '6' })
+  const data = await spotifyFetch(session, `/search?${params}`)
+  const playlists = (data.playlists?.items ?? []).map((p: any) => ({
+    id: p.id,
+    name: p.name,
+    type: 'playlist' as const,
+    url: p.external_urls?.spotify ?? '',
+    image: p.images?.[0]?.url ?? null,
+    owner: p.owner?.display_name ?? '',
+  }))
+  const albums = (data.albums?.items ?? []).map((a: any) => ({
+    id: a.id,
+    name: a.name,
+    type: 'album' as const,
+    url: a.external_urls?.spotify ?? '',
+    image: a.images?.[0]?.url ?? null,
+    owner: (a.artists ?? []).map((x: any) => x.name).join(', '),
+  }))
+  return [...playlists, ...albums]
 }

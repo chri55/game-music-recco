@@ -7,8 +7,10 @@ const SPOTIFY_AUTH_URL = 'https://accounts.spotify.com/authorize';
 const SPOTIFY_TOKEN_URL = 'https://accounts.spotify.com/api/token';
 
 const SCOPES = [
-  'user-top-read',        // read top tracks/artists
-  'user-read-recently-played', // read listening history
+  'user-top-read',
+  'user-read-recently-played',
+  'playlist-read-private',
+  'playlist-read-collaborative',
 ].join(' ');
 
 // Step 1: redirect user to Spotify login

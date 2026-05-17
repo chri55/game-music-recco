@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { getTopTracks, getPlaylistTracks, getAlbumTracks, parseSpotifyUrl } from '../services/spotify.ts';
+import { getTopTracks, getPlaylistTracks, getAlbumTracks } from '../services/spotify.ts';
 import { getAudioFeatures, getAudioFeaturesInBatches } from '../services/reccobeats.ts';
 import { buildTasteProfile } from '../services/tasteProfile.ts';
 import { mapToRawgParams } from '../services/featureMap.ts';
@@ -63,18 +63,15 @@ router.get('/games', ...middleware, async (req, res) => {
       releasedBefore = new Date().toISOString().slice(0, 10);
     }
 
-    // Build taste profile - from a playlist/album URL or from the user's top tracks
-    const rawPlaylistUrl = req.query.playlistUrl as string | undefined;
+    // Build taste profile - from a Spotify playlist/album or from the user's top tracks
+    const spotifyType = req.query.spotifyType as 'playlist' | 'album' | undefined;
+    const spotifyId = req.query.spotifyId as string | undefined;
     let audioFeatures: any[];
 
-    if (rawPlaylistUrl) {
-      const parsed = parseSpotifyUrl(rawPlaylistUrl);
-      if (!parsed) {
-        return res.status(400).json({ error: 'Invalid Spotify playlist or album URL' });
-      }
-      const tracks = parsed.type === 'playlist'
-        ? await getPlaylistTracks(req.session, parsed.id)
-        : await getAlbumTracks(req.session, parsed.id);
+    if (spotifyType && spotifyId) {
+      const tracks = spotifyType === 'playlist'
+        ? await getPlaylistTracks(req.session, spotifyId)
+        : await getAlbumTracks(req.session, spotifyId);
       if (!tracks.length) {
         return res.status(404).json({ error: 'No tracks found in this playlist or album' });
       }
@@ -103,6 +100,7 @@ router.get('/games', ...middleware, async (req, res) => {
               name: g.name,
               released: g.released ?? '',
               rating: g.rating ?? 0,
+              ratingCount: g.ratings_count ?? 0,
               genres: g.genres.map((x: any) => x.name),
               tags: g.tags.slice(0, 5).map((x: any) => x.name),
               image: g.background_image,
@@ -126,9 +124,13 @@ router.get('/games', ...middleware, async (req, res) => {
     });
 
     res.json({ profile, genres, tags, games });
-  } catch (err) {
+  } catch (err: any) {
     console.error(err);
-    res.status(500).json({ error: (err as Error).message });
+    const status = err.spotifyStatus ?? 500;
+    const message = status === 403 && err.spotifyPath?.includes('/playlists/')
+      ? 'You can only analyze playlists you own or are a collaborator on — try one of your own playlists.'
+      : (err as Error).message;
+    res.status(status).json({ error: message });
   }
 });
 

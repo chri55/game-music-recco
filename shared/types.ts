@@ -14,10 +14,15 @@ export interface TasteProfile {
   trackCount: number
   key: number
   liveness: number
-  mode: 1 | 0
+  mode: number
   speechiness: number
   loudness: number
   loudnessRaw: number
+  energyStd: number
+  valenceStd: number
+  tempoStd: number
+  danceabilityStd: number
+  instrumentalnessStd: number
 }
 
 export interface RawgCategory {
@@ -32,6 +37,7 @@ export interface GameResult {
   name: string
   released: string
   rating: number
+  ratingCount: number
   genres: string[]
   tags: string[]
   image: string | null
@@ -60,6 +66,24 @@ export interface GameInfo {
   genres: Array<{ id?: number; name: string; slug?: string }>
   themes: Array<{ id?: number; name: string }>
   keywords: Array<{ id?: number; name: string; slug?: string }>
+}
+
+export interface SpotifySearchResult {
+  id: string
+  name: string
+  type: 'playlist' | 'album'
+  url: string
+  image: string | null
+  owner: string
+}
+
+export interface DevScoreResponse {
+  genreScores: ScorerEntry[]
+  themeScores: ScorerEntry[]
+  keywordScores: ScorerEntry[]
+  selectedGenreIds: number[]
+  selectedThemeIds: number[]
+  selectedKeywordIds: number[]
 }
 
 export interface DevAnalysisResponse {

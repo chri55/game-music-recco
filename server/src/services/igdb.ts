@@ -39,47 +39,76 @@ async function igdbFetch(endpoint: string, query: string): Promise<any[]> {
 type IdScorer = { id: number; name: string; score: (p: TasteProfile) => number };
 
 const GENRE_SCORERS: IdScorer[] = [
-  { id: 5,  name: 'Shooter',        score: p => p.energy * 1.2 + p.tempo * 0.8 },
-  { id: 10, name: 'Racing',         score: p => p.tempo * 1.5 + p.energy * 0.5 },
-  { id: 7,  name: 'Music / Rhythm', score: p => p.danceability * 2.0 },
-  { id: 32, name: 'Indie',          score: p => p.acousticness * 1.5 },
-  { id: 31, name: 'Adventure',      score: p => p.valence * 0.5 + p.instrumentalness * 0.5 },
-  { id: 25, name: 'Hack and slash', score: p => p.energy * 1.5 + p.danceability * 0.5 },
-  { id: 4,  name: 'Fighting',       score: p => p.energy * 1.3 + p.tempo * 0.7 },
-  { id: 9,  name: 'Puzzle',         score: p => (1 - p.energy) * 1.5 + (1 - p.tempo) * 0.5 },
-  { id: 15, name: 'Strategy',       score: p => (1 - p.energy) * 0.8 + (1 - p.tempo) * 1.2 },
-  { id: 12, name: 'RPG',            score: p => (1 - p.tempo) * 1.5 + (1 - p.energy) * 0.5 },
-  { id: 13, name: 'Simulator',      score: p => (1 - p.tempo) * 0.8 + (1 - p.danceability) * 0.8 },
-  { id: 11, name: 'Real Time Strategy', score: p => (1 - p.tempo) * 0.5 + (1 - p.valence) * 0.5 + p.instrumentalness * 0.5 },
+  { id: 12, name: 'RPG',
+    score: p => p.energyStd * 1.5 + p.valenceStd * 1.0 + p.instrumentalness * 0.5 + (1 - p.speechiness) * 0.5 },
+  { id: 31, name: 'Adventure',
+    score: p => p.valenceStd * 1.0 + p.energyStd * 0.8 + p.valence * 0.5 + p.instrumentalness * 0.3 },
+  { id: 25, name: 'Hack and slash',
+    score: p => p.energy * 1.0 + p.instrumentalness * 1.0 - p.energyStd * 0.8 },
+  { id: 7,  name: 'Music / Rhythm',
+    score: p => p.danceability * 1.2 + p.tempo * 0.5 - p.energyStd * 0.8 - p.danceabilityStd * 0.5 },
+  { id: 5,  name: 'Shooter',
+    score: p => p.energy * 1.2 + p.tempo * 0.8 - p.energyStd * 0.3 },
+  { id: 10, name: 'Racing',
+    score: p => p.tempo * 1.5 + p.energy * 0.5 - p.energyStd * 0.3 },
+  { id: 4,  name: 'Fighting',
+    score: p => p.energy * 1.3 + p.tempo * 0.5 + p.instrumentalness * 0.2 },
+  { id: 32, name: 'Indie',
+    score: p => p.acousticness * 1.2 + p.valenceStd * 0.5 + (1 - p.instrumentalness) * 0.3 },
+  { id: 9,  name: 'Puzzle',
+    score: p => (1 - p.energy) * 1.5 + (1 - p.tempo) * 0.5 + p.instrumentalness * 0.3 },
+  { id: 15, name: 'Strategy',
+    score: p => (1 - p.energy) * 0.8 + (1 - p.tempo) * 1.2 + p.instrumentalness * 0.5 },
+  { id: 13, name: 'Simulator',
+    score: p => (1 - p.tempo) * 0.8 + (1 - p.danceability) * 0.8 + p.instrumentalness * 0.4 },
+  { id: 11, name: 'Real Time Strategy',
+    score: p => (1 - p.tempo) * 0.5 + (1 - p.valence) * 0.5 + p.instrumentalness * 0.5 + p.energyStd * 0.3 },
 ];
 
 const THEME_SCORERS: IdScorer[] = [
-  { id: 1,  name: 'Action',     score: p => p.energy * 1.5 + p.tempo * 0.5 },
-  { id: 19, name: 'Horror',     score: p => (1 - p.valence) * 2.0 },
-  { id: 20, name: 'Thriller',   score: p => (1 - p.valence) * 1.5 + p.energy * 0.3 },
-  { id: 21, name: 'Survival',   score: p => (1 - p.valence) * 0.8 + p.energy * 0.8 },
-  { id: 38, name: 'Open world', score: p => (1 - p.danceability) * 1.0 + p.instrumentalness * 0.5 },
-  { id: 40, name: 'Party',      score: p => p.danceability * 1.5 + p.valence * 1.0 },
-  { id: 23, name: 'Stealth',    score: p => (1 - p.energy) * 1.5 + p.instrumentalness * 0.8 },
-  { id: 17, name: 'Fantasy',    score: p => p.instrumentalness * 1.0 + (1 - p.speechiness) * 0.8 },
-  { id: 18, name: 'Science Fiction', score: p => (1 - p.acousticness) * 1.5 + p.energy * 0.5 },
+  { id: 1,  name: 'Action',
+    score: p => p.energy * 1.5 + p.tempo * 0.5 - p.energyStd * 0.3 },
+  { id: 19, name: 'Horror',
+    score: p => (1 - p.valence) * 1.5 + (1 - p.mode) * 0.5 + p.instrumentalness * 0.3 },
+  { id: 20, name: 'Thriller',
+    score: p => (1 - p.valence) * 1.2 + p.energy * 0.5 + (1 - p.mode) * 0.3 },
+  { id: 21, name: 'Survival',
+    score: p => (1 - p.valence) * 0.8 + p.energy * 0.8 + p.energyStd * 0.3 },
+  { id: 38, name: 'Open world',
+    score: p => p.energyStd * 1.0 + p.valenceStd * 0.5 + p.instrumentalness * 0.8 + (1 - p.danceability) * 0.3 },
+  { id: 40, name: 'Party',
+    score: p => p.danceability * 1.5 + p.valence * 1.0 },
+  { id: 23, name: 'Stealth',
+    score: p => (1 - p.energy) * 1.5 + p.instrumentalness * 0.8 },
+  { id: 17, name: 'Fantasy',
+    score: p => p.instrumentalness * 1.2 + p.energyStd * 0.5 + (1 - p.speechiness) * 0.5 + p.mode * 0.3 },
+  { id: 18, name: 'Science Fiction',
+    score: p => (1 - p.acousticness) * 1.5 + p.energy * 0.5 },
 ];
 
 // Keyword IDs - verify with: GET /api/v1/dev/keywords?search=<term>
 // Listed IDs are best-effort; use the dev tool to confirm and correct them.
 const KEYWORD_SCORERS: IdScorer[] = [
-  { id: 4004, name: 'soulslike',      score: p => (1 - p.valence) * 1.5 + p.instrumentalness * 0.5 },
-  { id: 493,  name: 'roguelike',      score: p => p.energy * 1.0 + p.tempo * 1.0 },
-  { id: 4171, name: 'roguelite',      score: p => p.energy * 1.0 + p.tempo * 1.0 },
-  { id: 2755, name: 'metroidvania',   score: p => p.instrumentalness * 1.5 + (1 - p.tempo) * 0.5 },
-  { id: 1372, name: 'dungeon crawler',score: p => (1 - p.valence) * 1.0 + p.energy * 1.0 },
-  { id: 5,    name: 'beat-em-up',     score: p => p.energy * 1.5 + p.tempo * 0.5 },
-  { id: 858,  name: 'co-op',          score: p => p.valence * 1.5 + p.danceability * 0.5 },
+  { id: 4004, name: 'soulslike',
+    score: p => (1 - p.valence) * 1.2 + p.instrumentalness * 0.8 + p.energyStd * 0.5 },
+  { id: 493,  name: 'roguelike',
+    score: p => p.energy * 1.0 + p.tempo * 1.0 },
+  { id: 4171, name: 'roguelite',
+    score: p => p.energy * 1.0 + p.tempo * 1.0 },
+  { id: 2755, name: 'metroidvania',
+    score: p => p.instrumentalness * 1.2 + (1 - p.tempo) * 0.5 + p.energyStd * 0.5 },
+  { id: 1372, name: 'dungeon crawler',
+    score: p => (1 - p.valence) * 1.0 + p.energy * 0.8 + p.instrumentalness * 0.3 },
+  { id: 5,    name: 'beat-em-up',
+    score: p => p.energy * 1.5 + p.tempo * 0.5 - p.energyStd * 0.3 },
+  { id: 858,  name: 'co-op',
+    score: p => p.valence * 1.5 + p.danceability * 0.5 },
 ];
 
 const SENSITIVITY_FEATURES = [
   'energy', 'valence', 'danceability', 'acousticness',
   'instrumentalness', 'tempo', 'liveness', 'speechiness',
+  'energyStd', 'valenceStd', 'tempoStd', 'danceabilityStd', 'instrumentalnessStd', 'mode',
 ] as const
 
 function computeSensitivities(
@@ -216,6 +245,7 @@ export async function searchGames(options: IgdbSearchOptions): Promise<GameResul
   }
 
   conditions.push('aggregated_rating != null');
+  conditions.push(`game_type = (${IGDB_MAIN_GAME_TYPES.join(',')})`);
 
   const where = conditions.length ? `where ${conditions.join(' & ')};` : '';
   const query = `
@@ -251,10 +281,15 @@ export async function searchGames(options: IgdbSearchOptions): Promise<GameResul
 
 import type { GameInfo } from '../../../shared/types.ts';
 
+// IGDB game_type values: 0=main_game, 1=dlc, 2=expansion, 3=bundle, 4=standalone_expansion,
+// 5=mod, 6=episode, 7=season, 8=remake, 9=remaster, 10=expanded_game, 11=port, 12=fork, 13=pack, 14=update
+const IGDB_MAIN_GAME_TYPES = [0, 2, 4, 8, 9, 10, 11];
+
 export async function searchGameInfo(name: string): Promise<GameInfo[]> {
   const query = `
     search "${name.replace(/"/g, '')}";
     fields name, cover.url, genres.id, genres.name, themes.id, themes.name, keywords.id, keywords.name;
+    where game_type = (${IGDB_MAIN_GAME_TYPES.join(',')});
     limit 5;
   `;
   const results = await igdbFetch('/games', query);
