@@ -1,5 +1,5 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
-import type { ProfileTasteResponse, RecommendGamesResponse, DevAnalysisResponse, GameInfo } from '@game-music-rec/shared';
+import type { ProfileTasteResponse, RecommendGamesResponse, DevAnalysisResponse, DevScoreResponse, GameInfo, SpotifySearchResult, TasteProfile } from '@game-music-rec/shared';
 
 export interface RecommendGamesParams {
   timeRange?: 'short_term' | 'medium_term' | 'long_term';
@@ -8,7 +8,8 @@ export interface RecommendGamesParams {
   platforms?: string;
   releasedAfter?: string;
   releasedBefore?: string;
-  playlistUrl?: string;
+  spotifyType?: 'playlist' | 'album';
+  spotifyId?: string;
 }
 
 export const api = createApi({
@@ -25,10 +26,11 @@ export const api = createApi({
       query: ({ timeRange = 'medium_term', limit = 50 } = {}) =>
         `/profile/taste?timeRange=${timeRange}&limit=${limit}`,
     }),
-    getDevAnalysis: builder.query<DevAnalysisResponse, { playlistUrl?: string; timeRange?: string }>({
+    getDevAnalysis: builder.query<DevAnalysisResponse, { spotifyType?: 'playlist' | 'album'; spotifyId?: string; timeRange?: string }>({
       query: (params = {}) => {
         const q = new URLSearchParams();
-        if (params.playlistUrl) q.set('playlistUrl', params.playlistUrl);
+        if (params.spotifyType) q.set('spotifyType', params.spotifyType);
+        if (params.spotifyId) q.set('spotifyId', params.spotifyId);
         if (params.timeRange) q.set('timeRange', params.timeRange);
         return `/dev/analyze?${q}`;
       },
@@ -36,6 +38,16 @@ export const api = createApi({
     getDevGame: builder.query<GameInfo[], { search: string; source?: 'igdb' | 'rawg' }>({
       query: ({ search, source = 'igdb' }) =>
         `/dev/game?search=${encodeURIComponent(search)}&source=${source}`,
+    }),
+    getSpotifySearch: builder.query<SpotifySearchResult[], string>({
+      query: q => `/dev/spotify-search?q=${encodeURIComponent(q)}`,
+    }),
+    getDevScore: builder.query<DevScoreResponse, Partial<TasteProfile>>({
+      query: (profile) => {
+        const q = new URLSearchParams()
+        Object.entries(profile).forEach(([k, v]) => q.set(k, String(v)))
+        return `/dev/score?${q}`
+      },
     }),
     getGameRecommendations: builder.query<RecommendGamesResponse, RecommendGamesParams>({
       query: (params = {}) => {
@@ -46,7 +58,8 @@ export const api = createApi({
         if (params.platforms) q.set('platforms', params.platforms);
         if (params.releasedAfter) q.set('releasedAfter', params.releasedAfter);
         if (params.releasedBefore) q.set('releasedBefore', params.releasedBefore);
-        if (params.playlistUrl) q.set('playlistUrl', params.playlistUrl);
+        if (params.spotifyType) q.set('spotifyType', params.spotifyType);
+        if (params.spotifyId) q.set('spotifyId', params.spotifyId);
         return `/recommend/games?${q}`;
       },
     }),
@@ -61,4 +74,6 @@ export const {
   useLazyGetHealthQuery,
   useLazyGetDevAnalysisQuery,
   useLazyGetDevGameQuery,
+  useLazyGetSpotifySearchQuery,
+  useGetDevScoreQuery,
 } = api;

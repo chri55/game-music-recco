@@ -3,6 +3,5 @@
   "references": [
     { "path": "./server" },
     { "path": "./client" },
-    { "path": "./shared" }
   ]
 }

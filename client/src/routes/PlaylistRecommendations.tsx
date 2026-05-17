@@ -2,31 +2,27 @@ import { useState } from 'react'
 import { useLazyGetGameRecommendationsQuery } from '../store/api'
 import GameFilters, { DEFAULT_FILTERS, type GameFilterState } from '../components/GameFilters'
 import GameCard from '../components/GameCard'
+import { parseSpotifyUrl } from '../utils/spotify'
 import layout from './recommendationLayout.module.css'
 import styles from './PlaylistRecommendations.module.css'
-
-function isValidSpotifyUrl(url: string): boolean {
-  return (
-    /open\.spotify\.com\/(playlist|album)\/[A-Za-z0-9]+/.test(url) ||
-    /^spotify:(playlist|album):[A-Za-z0-9]+$/.test(url)
-  )
-}
 
 export default function PlaylistRecommendations() {
   const [url, setUrl] = useState('')
   const [filters, setFilters] = useState<GameFilterState>(DEFAULT_FILTERS)
   const [search, { data, isLoading, isError, error }] = useLazyGetGameRecommendationsQuery()
 
-  const urlError = url && !isValidSpotifyUrl(url) ? 'Enter a valid Spotify playlist or album URL' : null
+  const parsed = parseSpotifyUrl(url)
+  const urlError = url && !parsed ? 'Enter a valid Spotify playlist or album URL' : null
   const dateError = filters.releasedBefore && !filters.releasedAfter
     ? '"From" date is required when a "To" date is set'
     : null
   const canSearch = url && !urlError && !dateError
 
   function handleSearch() {
-    if (!canSearch) return
+    if (!canSearch || !parsed) return
     search({
-      playlistUrl: url,
+      spotifyType: parsed.type,
+      spotifyId: parsed.id,
       count: filters.count,
       sources: filters.sources.join(','),
       platforms: filters.platforms.length ? filters.platforms.join(',') : undefined,

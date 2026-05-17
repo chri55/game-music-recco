@@ -17,6 +17,14 @@
   border-color: var(--color-border);
 }
 
+.logoutButton {
+  font-size: var(--text-sm);
+  padding: var(--space-xs) var(--space-sm);
+  color: var(--color-error);
+  border-color: var(--color-error);
+  background: transparent;
+}
+
 .navLink {
   padding: var(--space-sm) var(--space-lg);
   border-radius: var(--radius-md);

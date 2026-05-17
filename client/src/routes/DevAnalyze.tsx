@@ -1,7 +1,29 @@
-import { useState } from 'react'
-import { useLazyGetDevAnalysisQuery, useLazyGetDevGameQuery } from '../store/api'
-import type { DevAnalysisResponse, GameInfo, ScorerEntry } from '@game-music-rec/shared'
+import { useState, useEffect } from 'react'
+import { useLazyGetDevAnalysisQuery, useLazyGetDevGameQuery, useLazyGetSpotifySearchQuery } from '../store/api'
+import type { DevAnalysisResponse, GameInfo, ScorerEntry, SpotifySearchResult } from '@game-music-rec/shared'
+import { parseSpotifyUrl } from '../utils/spotify'
 import styles from './DevAnalyze.module.css'
+
+const CACHE_KEY = 'dev-analyze-cache'
+
+interface CachedAnalysis {
+  data: DevAnalysisResponse
+  label: string
+  cachedAt: string
+}
+
+function readCache(): CachedAnalysis | null {
+  try {
+    const raw = localStorage.getItem(CACHE_KEY)
+    return raw ? JSON.parse(raw) : null
+  } catch { return null }
+}
+
+function writeCache(data: DevAnalysisResponse, label: string) {
+  const entry: CachedAnalysis = { data, label, cachedAt: new Date().toISOString() }
+  localStorage.setItem(CACHE_KEY, JSON.stringify(entry))
+  return entry
+}
 
 const TIME_RANGES = [
   { value: 'short_term',  label: 'Last 4 weeks' },
@@ -9,15 +31,18 @@ const TIME_RANGES = [
   { value: 'long_term',   label: 'All time' },
 ] as const
 
-function FeatureBar({ label, value, raw }: { label: string; value: number; raw?: string }) {
+function FeatureBar({ label, value, raw, dim }: { label: string; value: number; raw?: string; dim?: boolean }) {
   return (
     <div className={styles.featureBar}>
       <div className={styles.featureBarHeader}>
         <span className={styles.featureBarLabel}>{label}</span>
-        <span className={styles.featureBarValue}>{raw ?? value.toFixed(3)}</span>
+        <span className={styles.featureBarValue}>{raw ?? (value || 0).toFixed(3)}</span>
       </div>
       <div className={styles.featureBarTrack}>
-        <div className={styles.featureBarFill} style={{ width: `${value * 100}%` }} />
+        <div
+          className={dim ? styles.featureBarFillDim : styles.featureBarFill}
+          style={{ width: `${value * 100}%` }}
+        />
       </div>
     </div>
   )
@@ -98,18 +123,11 @@ const TAG_CLASS: Record<'hit' | 'gap' | 'extra', string> = {
   extra: styles.tagExtra,
 }
 
-function GameComparison({ analysis }: { analysis: DevAnalysisResponse }) {
-  const [gameSearch, setGameSearch] = useState('')
-  const [gameSource, setGameSource] = useState<'igdb' | 'rawg'>('igdb')
-  const [selectedGame, setSelectedGame] = useState<GameInfo | null>(null)
-  const [fetchGame, { data: gameResults, isLoading: gameLoading, isError: gameError }] = useLazyGetDevGameQuery()
-
-  function handleSearch() {
-    if (!gameSearch.trim()) return
-    setSelectedGame(null)
-    fetchGame({ search: gameSearch.trim(), source: gameSource })
-  }
-
+function GameComparison({ analysis, selectedGame, onChangeGame }: {
+  analysis: DevAnalysisResponse
+  selectedGame: GameInfo | null
+  onChangeGame: () => void
+}) {
   function annotate(
     items: Array<{ id?: number; name: string; slug?: string }>,
     selectedIds: number[]
@@ -147,7 +165,9 @@ function GameComparison({ analysis }: { analysis: DevAnalysisResponse }) {
     <div className={styles.comparison}>
       <h2 className={styles.comparisonTitle}>Ground-truth comparison</h2>
       <p className={styles.comparisonHint}>
-        Search for a game to see its real genres/themes/keywords vs what the mapper selected for this soundtrack.
+        {!selectedGame
+          ? 'Search for a game above to compare its real genres/themes/keywords against what the mapper selected.'
+          : 'Showing how the mapper\'s selections match the game\'s actual categories.'}
         <br />
         <span className={styles.legend}>
           <span className={`${styles.legendTag} ${styles.legendTagHit}`}>hit</span>
@@ -155,52 +175,6 @@ function GameComparison({ analysis }: { analysis: DevAnalysisResponse }) {
           <span className={`${styles.legendTag} ${styles.legendTagNeutral}`}>extra — selected, not in game</span>
         </span>
       </p>
-
-      <div className={styles.searchRow}>
-        <div>
-          <label className={styles.searchLabel}>Source</label>
-          <div className={styles.radioGroup}>
-            {(['igdb', 'rawg'] as const).map(src => (
-              <label key={src} className={styles.radioLabel}>
-                <input type="radio" checked={gameSource === src} onChange={() => setGameSource(src)} />
-                {src.toUpperCase()}
-              </label>
-            ))}
-          </div>
-        </div>
-        <div className={styles.controlGroup}>
-          <label className={styles.searchLabel}>Game name</label>
-          <input
-            type="text"
-            className={styles.searchInput}
-            value={gameSearch}
-            onChange={e => setGameSearch(e.target.value)}
-            onKeyDown={e => e.key === 'Enter' && handleSearch()}
-            placeholder="e.g. Elden Ring"
-          />
-        </div>
-        <button className={styles.searchButton} onClick={handleSearch} disabled={gameLoading || !gameSearch.trim()}>
-          {gameLoading ? 'Searching…' : 'Search'}
-        </button>
-      </div>
-
-      {gameError && <p className={styles.errorText}>Error searching for game.</p>}
-
-      {gameResults && !selectedGame && (
-        <div className={styles.resultsList}>
-          <div className={styles.resultsLabel}>Click a result to compare:</div>
-          {gameResults.length === 0 && <span className={styles.tagNone}>No results found.</span>}
-          {gameResults.map(g => (
-            <button key={g.id} className={styles.resultItem} onClick={() => setSelectedGame(g)}>
-              {g.cover && <img src={g.cover} alt="" className={styles.resultCover} />}
-              <div>
-                <div className={styles.resultName}>{g.name}</div>
-                <div className={styles.resultMeta}>{g.source.toUpperCase()} · {g.genres.map(x => x.name).join(', ') || '—'}</div>
-              </div>
-            </button>
-          ))}
-        </div>
-      )}
 
       {selectedGame && (
         <div>
@@ -212,7 +186,7 @@ function GameComparison({ analysis }: { analysis: DevAnalysisResponse }) {
               <div className={styles.gameNameRow}>
                 <strong className={styles.gameName}>{selectedGame.name}</strong>
                 <span className={styles.gameSourceBadge}>{selectedGame.source.toUpperCase()}</span>
-                <button className={styles.changeButton} onClick={() => setSelectedGame(null)}>
+                <button className={styles.changeButton} onClick={onChangeGame}>
                   ✕ change
                 </button>
               </div>
@@ -304,70 +278,205 @@ function GameComparison({ analysis }: { analysis: DevAnalysisResponse }) {
 }
 
 export default function DevAnalyze() {
-  const [mode, setMode] = useState<'history' | 'url'>('history')
+  const [searchQuery, setSearchQuery] = useState('')
+  const [pasteMode, setPasteMode] = useState(false)
+  const [historyMode, setHistoryMode] = useState(false)
   const [timeRange, setTimeRange] = useState<'short_term' | 'medium_term' | 'long_term'>('medium_term')
-  const [url, setUrl] = useState('')
-  const [analyze, { data, isLoading, isError, error }] = useLazyGetDevAnalysisQuery()
+  const [pasteUrl, setPasteUrl] = useState('')
+  const [selectedOst, setSelectedOst] = useState<SpotifySearchResult | null>(null)
+  const [selectedGame, setSelectedGame] = useState<GameInfo | null>(null)
+  const [cache, setCache] = useState<CachedAnalysis | null>(() => readCache())
 
-  function handleAnalyze() {
-    if (mode === 'url' && url) {
-      analyze({ playlistUrl: url })
-    } else {
-      analyze({ timeRange })
-    }
+  const [analyze, { data: freshData, isLoading: analyzing, isError: analyzeError, error }] = useLazyGetDevAnalysisQuery()
+  const [searchSpotify, { data: ostResults, isLoading: spotifyLoading }] = useLazyGetSpotifySearchQuery()
+  const [searchGame, { data: gameResults, isLoading: gameLoading }] = useLazyGetDevGameQuery()
+
+  const data = freshData ?? cache?.data ?? null
+
+  useEffect(() => {
+    if (!freshData) return
+    const label = selectedOst?.name ?? pasteUrl ?? TIME_RANGES.find(r => r.value === timeRange)?.label ?? timeRange
+    setCache(writeCache(freshData, label))
+  }, [freshData])
+
+  function handleSearch() {
+    const q = searchQuery.trim()
+    if (!q) return
+    setSelectedOst(null)
+    setSelectedGame(null)
+    searchSpotify(q)
+    searchGame({ search: q, source: 'igdb' })
   }
 
-  const serverError = isError && ((error as any)?.data?.error ?? 'Something went wrong')
+  function handleSelectOst(ost: SpotifySearchResult) {
+    setSelectedOst(ost)
+    analyze({ spotifyType: ost.type, spotifyId: ost.id })
+  }
+
+  function handlePasteAnalyze() {
+    if (!pasteUrl) return
+    const parsed = parseSpotifyUrl(pasteUrl)
+    if (!parsed) return
+    setSelectedOst(null)
+    analyze({ spotifyType: parsed.type, spotifyId: parsed.id })
+  }
+
+  function handleHistoryAnalyze() {
+    setSelectedOst(null)
+    analyze({ timeRange })
+  }
+
+  function clearCache() {
+    localStorage.removeItem(CACHE_KEY)
+    setCache(null)
+  }
+
+  const serverError = analyzeError && ((error as any)?.data?.error ?? 'Something went wrong')
+  const isCached = !freshData && !!cache
 
   return (
     <div className={styles.page}>
       <h1 className={styles.pageTitle}>Dev: Taste Profile Analyzer</h1>
       <p className={styles.hint}>
-        Analyze any game soundtrack or your own Spotify history to see how scorer weights fire.
+        Search for a game to find its OST on Spotify and compare scorer predictions.
         Use <code>/api/v1/dev/keywords?search=&lt;term&gt;</code> to look up IGDB keyword IDs.
       </p>
 
-      <div className={styles.controls}>
-        <div>
-          <label className={styles.controlLabel}>Source</label>
-          <div className={styles.radioGroup}>
-            <label className={styles.radioLabel}>
-              <input type="radio" checked={mode === 'history'} onChange={() => setMode('history')} />
-              My history
-            </label>
-            <label className={styles.radioLabel}>
-              <input type="radio" checked={mode === 'url'} onChange={() => setMode('url')} />
-              Playlist / Album URL
-            </label>
-          </div>
+      {/* Unified game name search */}
+      <div className={styles.searchRow}>
+        <div className={styles.controlGroup}>
+          <label className={styles.searchLabel}>Game name</label>
+          <input
+            type="text"
+            className={styles.searchInput}
+            value={searchQuery}
+            onChange={e => setSearchQuery(e.target.value)}
+            onKeyDown={e => e.key === 'Enter' && handleSearch()}
+            placeholder="e.g. Persona 3 Reload"
+          />
         </div>
+        <button
+          className={styles.searchButton}
+          onClick={handleSearch}
+          disabled={spotifyLoading || gameLoading || !searchQuery.trim()}
+        >
+          {spotifyLoading || gameLoading ? 'Searching…' : 'Search'}
+        </button>
+      </div>
 
-        {mode === 'history' ? (
+      {/* Alternate modes */}
+      <div className={styles.altModes}>
+        <button className={styles.altModeLink} onClick={() => { setPasteMode(m => !m); setHistoryMode(false) }}>
+          {pasteMode ? '▲ hide URL input' : '▼ or paste a Spotify URL directly'}
+        </button>
+        <button className={styles.altModeLink} onClick={() => { setHistoryMode(m => !m); setPasteMode(false) }}>
+          {historyMode ? '▲ hide history mode' : '▼ or use my Spotify history'}
+        </button>
+      </div>
+
+      {pasteMode && (
+        <div className={styles.controls}>
+          <div className={styles.controlGroup}>
+            <label className={styles.controlLabel}>Spotify URL</label>
+            <input
+              type="url"
+              className={styles.urlInput}
+              value={pasteUrl}
+              onChange={e => setPasteUrl(e.target.value)}
+              placeholder="https://open.spotify.com/playlist/…"
+            />
+          </div>
+          <button className={styles.analyzeButton} onClick={handlePasteAnalyze} disabled={analyzing || !pasteUrl}>
+            {analyzing ? 'Analyzing…' : 'Analyze'}
+          </button>
+        </div>
+      )}
+
+      {historyMode && (
+        <div className={styles.controls}>
           <div>
             <label className={styles.controlLabel}>Time range</label>
             <select value={timeRange} onChange={e => setTimeRange(e.target.value as typeof timeRange)}>
               {TIME_RANGES.map(r => <option key={r.value} value={r.value}>{r.label}</option>)}
             </select>
           </div>
-        ) : (
-          <div className={styles.controlGroup}>
-            <label className={styles.controlLabel}>Spotify URL</label>
-            <input
-              type="url"
-              className={styles.urlInput}
-              value={url}
-              onChange={e => setUrl(e.target.value)}
-              placeholder="https://open.spotify.com/playlist/…"
-            />
-          </div>
-        )}
+          <button className={styles.analyzeButton} onClick={handleHistoryAnalyze} disabled={analyzing}>
+            {analyzing ? 'Analyzing…' : 'Analyze'}
+          </button>
+        </div>
+      )}
 
-        <button className={styles.analyzeButton} onClick={handleAnalyze} disabled={isLoading || (mode === 'url' && !url)}>
-          {isLoading ? 'Analyzing…' : 'Analyze'}
-        </button>
-      </div>
+      {/* Side-by-side search results */}
+      {(ostResults || gameResults) && !selectedOst && (
+        <div className={styles.searchColumns}>
+          <div>
+            <div className={styles.resultsLabel}>OST / soundtrack (Spotify)</div>
+            {spotifyLoading && <div className={styles.tagNone}>Searching Spotify…</div>}
+            {ostResults && ostResults.length === 0 && <div className={styles.tagNone}>No results.</div>}
+            {ostResults && (
+              <div className={styles.resultsList}>
+                {ostResults.map(ost => (
+                  <button
+                    key={ost.id}
+                    className={styles.resultItem}
+                    onClick={() => handleSelectOst(ost)}
+                    disabled={analyzing}
+                  >
+                    {ost.image && <img src={ost.image} alt="" className={styles.resultCover} />}
+                    <div>
+                      <div className={styles.resultName}>{ost.name}</div>
+                      <div className={styles.resultMeta}>
+                        <span className={styles.gameSourceBadge}>{ost.type}</span>
+                        {' '}{ost.owner}
+                      </div>
+                    </div>
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+
+          <div>
+            <div className={styles.resultsLabel}>Game (IGDB)</div>
+            {gameLoading && <div className={styles.tagNone}>Searching IGDB…</div>}
+            {gameResults && gameResults.length === 0 && <div className={styles.tagNone}>No results.</div>}
+            {gameResults && (
+              <div className={styles.resultsList}>
+                {gameResults.map(g => (
+                  <button key={g.id} className={styles.resultItem} onClick={() => setSelectedGame(g)}>
+                    {g.cover && <img src={g.cover} alt="" className={styles.resultCover} />}
+                    <div>
+                      <div className={styles.resultName}>{g.name}</div>
+                      <div className={styles.resultMeta}>{g.genres.map(x => x.name).join(', ') || '—'}</div>
+                    </div>
+                    {selectedGame?.id === g.id && <span className={styles.selectedMark}>✓</span>}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
+      {selectedOst && (
+        <div className={styles.cacheBar}>
+          <span className={styles.cacheBadge}>analyzing</span>
+          <span className={styles.cacheLabel}>{selectedOst.name}</span>
+          <span className={styles.cacheTime}>{selectedOst.type} · {selectedOst.owner}</span>
+          <button className={styles.cacheClear} onClick={() => { setSelectedOst(null) }}>✕</button>
+        </div>
+      )}
 
       {serverError && <p className={styles.errorText}>{String(serverError)}</p>}
+
+      {isCached && cache && !selectedOst && (
+        <div className={styles.cacheBar}>
+          <span className={styles.cacheBadge}>cached</span>
+          <span className={styles.cacheLabel}>{cache.label}</span>
+          <span className={styles.cacheTime}>{new Date(cache.cachedAt).toLocaleString()}</span>
+          <button className={styles.cacheClear} onClick={clearCache}>Clear</button>
+        </div>
+      )}
 
       {data && (
         <>
@@ -383,6 +492,17 @@ export default function DevAnalyze() {
               <FeatureBar label="loudness"         value={data.profile.loudness} raw={`${data.profile.loudnessRaw.toFixed(1)} dB`} />
               <FeatureBar label="liveness"         value={data.profile.liveness} />
               <FeatureBar label="speechiness"      value={data.profile.speechiness} />
+              <FeatureBar label="mode"             value={data.profile.mode} raw={`${Math.round(data.profile.mode * 100)}% major`} />
+
+              <div className={styles.varianceSection}>
+                <div className={styles.varianceHeading}>Variance</div>
+                <FeatureBar label="energy σ"          value={data.profile.energyStd} dim />
+                <FeatureBar label="valence σ"         value={data.profile.valenceStd} dim />
+                <FeatureBar label="tempo σ"           value={data.profile.tempoStd} dim />
+                <FeatureBar label="danceability σ"    value={data.profile.danceabilityStd} dim />
+                <FeatureBar label="instrumentalness σ" value={data.profile.instrumentalnessStd} dim />
+              </div>
+
               <div className={styles.profileDescription}>
                 {Object.entries(data.description).map(([k, v]) => (
                   <div key={k}><strong>{k}:</strong> {v}</div>
@@ -397,7 +517,11 @@ export default function DevAnalyze() {
             </div>
           </div>
 
-          <GameComparison analysis={data} />
+          <GameComparison
+            analysis={data}
+            selectedGame={selectedGame}
+            onChangeGame={() => setSelectedGame(null)}
+          />
         </>
       )}
     </div>

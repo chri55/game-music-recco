@@ -63,6 +63,50 @@
   font-size: var(--text-base);
 }
 
+/* Cache status bar */
+.cacheBar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-xs) var(--space-md);
+  background: var(--color-bg-subtle);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  margin-bottom: var(--space-lg);
+}
+
+.cacheBadge {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  background: var(--color-border);
+  color: var(--color-text-muted);
+  padding: 1px 6px;
+  border-radius: var(--radius-sm);
+}
+
+.cacheLabel {
+  font-weight: 500;
+  color: var(--color-text);
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cacheTime {
+  color: var(--color-text-muted);
+}
+
+.cacheClear {
+  font-size: var(--text-xs);
+  padding: 2px 8px;
+  color: var(--color-text-muted);
+  border-color: var(--color-border);
+}
+
 /* Two-column results layout */
 .results {
   display: grid;
@@ -102,6 +146,27 @@
   height: 100%;
   background: var(--color-primary);
   border-radius: var(--radius-sm);
+}
+
+.featureBarFillDim {
+  height: 100%;
+  background: var(--color-text-muted);
+  border-radius: var(--radius-sm);
+}
+
+.varianceSection {
+  margin-top: var(--space-lg);
+  border-top: 1px solid var(--color-border-light);
+  padding-top: var(--space-md);
+}
+
+.varianceHeading {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-sm);
 }
 
 .profileHeading {
@@ -231,11 +296,45 @@
 .legendTagGap { background: var(--color-error); }
 .legendTagNeutral { background: var(--color-tag-neutral-bg); }
 
+.altModes {
+  display: flex;
+  gap: var(--space-lg);
+  margin-top: calc(-1 * var(--space-sm));
+  margin-bottom: var(--space-md);
+}
+
+.altModeLink {
+  background: none;
+  border: none;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  cursor: pointer;
+  padding: 0;
+  font-family: monospace;
+}
+
+.altModeLink:hover {
+  color: var(--color-text);
+}
+
+.searchColumns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-xl);
+  margin-bottom: var(--space-xl);
+}
+
+.selectedMark {
+  margin-left: auto;
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
 .searchRow {
   display: flex;
   gap: var(--space-sm);
   align-items: flex-end;
-  margin-bottom: var(--space-lg);
+  margin-bottom: var(--space-md);
 }
 
 .searchLabel {

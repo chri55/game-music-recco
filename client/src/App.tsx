@@ -5,12 +5,19 @@ import Login from './routes/Login'
 import GameRecommendations from './routes/GameRecommendations'
 import PlaylistRecommendations from './routes/PlaylistRecommendations'
 import DevAnalyze from './routes/DevAnalyze'
+import DevTune from './routes/DevTune'
 import styles from './App.module.css'
 
 function Nav() {
   const [onGames] = useRoute('/games')
   const [onPlaylist] = useRoute('/playlist')
   const { theme, toggle } = useTheme()
+
+  async function logout() {
+    await fetch('/api/v1/auth/logout')
+    window.location.href = '/'
+  }
+
   return (
     <nav className={styles.nav}>
       <Link href="/games" className={[styles.navLink, onGames ? styles.active : ''].filter(Boolean).join(' ')}>
@@ -22,6 +29,9 @@ function Nav() {
       <span className={styles.navSpacer} />
       <button className={styles.themeToggle} onClick={toggle}>
         {theme === 'dark' ? 'Light mode' : 'Dark mode'}
+      </button>
+      <button className={styles.logoutButton} onClick={logout}>
+        Log out
       </button>
     </nav>
   )
@@ -40,6 +50,7 @@ export default function App() {
         <Route path="/games" component={GameRecommendations} />
         <Route path="/playlist" component={PlaylistRecommendations} />
         <Route path="/dev/analyze" component={DevAnalyze} />
+        <Route path="/dev/tune" component={DevTune} />
         <Route path="/">
           <Redirect to="/games" />
         </Route>
