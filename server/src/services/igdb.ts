@@ -45,7 +45,7 @@ const GENRE_SCORERS: IdScorer[] = [
     score: p => p.valenceStd * 1.0 + p.energyStd * 0.8 + p.valence * 0.5 + p.instrumentalness * 0.3 },
   { id: 25, name: 'Hack and slash',
     score: p => p.energy * 1.0 + p.instrumentalness * 1.0 - p.energyStd * 0.8 },
-  { id: 7,  name: 'Music / Rhythm',
+  { id: 7,  name: 'Music',
     score: p => p.danceability * 1.2 + p.tempo * 0.5 - p.energyStd * 0.8 - p.danceabilityStd * 0.5 },
   { id: 5,  name: 'Shooter',
     score: p => p.energy * 1.2 + p.tempo * 0.8 - p.energyStd * 0.3 },
@@ -63,6 +63,13 @@ const GENRE_SCORERS: IdScorer[] = [
     score: p => (1 - p.tempo) * 0.8 + (1 - p.danceability) * 0.8 + p.instrumentalness * 0.4 },
   { id: 11, name: 'Real Time Strategy',
     score: p => (1 - p.tempo) * 0.5 + (1 - p.valence) * 0.5 + p.instrumentalness * 0.5 + p.energyStd * 0.3 },
+  // Targeted genres — specific enough to have musical signal; also used for IGDB search filtering
+  { id: 35, name: 'Card & Board Game',
+    score: p => (1 - p.energy) * 1.0 + (1 - p.tempo) * 0.8 + (1 - p.energyStd) * 0.6 + p.instrumentalness * 0.3 },
+  { id: 34, name: 'Visual Novel',
+    score: p => (1 - p.instrumentalness) * 1.0 + p.valenceStd * 0.8 + (1 - p.energy) * 0.4 },
+  { id: 24, name: 'Tactical',
+    score: p => (1 - p.tempo) * 1.0 + (1 - p.energy) * 0.8 + p.instrumentalness * 0.8 },
 ];
 
 const THEME_SCORERS: IdScorer[] = [
@@ -86,10 +93,10 @@ const THEME_SCORERS: IdScorer[] = [
 
   // Bright / social themes
   { id: 40, name: 'Party',
-    score: p => p.danceability * 1.5 + p.valence * 1.0 + p.energy * 0.3 },
+    score: p => p.danceability * 1.0 + p.valence * 0.7 + p.energy * 0.3 - p.instrumentalness * 0.5 },
   { id: 27, name: 'Comedy',
     score: p => p.valence * 1.5 + p.danceability * 0.5 + p.mode * 0.3 - p.instrumentalness * 0.3 },
-  { id: 32, name: 'Kids',
+  { id: 35, name: 'Kids',
     score: p => p.valence * 0.8 + p.mode * 0.4 + p.danceability * 0.2 - p.instrumentalness * 0.5 },
 
   // Atmospheric / world-building themes
@@ -102,12 +109,14 @@ const THEME_SCORERS: IdScorer[] = [
   { id: 22, name: 'Historical',
     score: p => p.acousticness * 1.0 + p.instrumentalness * 0.8 + (1 - p.tempo) * 0.5 + (1 - p.energyStd) * 0.3 },
 
-  // Calm / strategic themes
-  { id: 33, name: 'Card & Board Game',
-    score: p => (1 - p.energy) * 0.8 + (1 - p.tempo) * 0.8 + p.instrumentalness * 0.8 + (1 - p.energyStd) * 0.3 },
+  // Calm / strategic / narrative themes
+  { id: 33, name: 'Sandbox',
+    score: p => p.instrumentalness * 0.8 + p.energyStd * 0.5 + (1 - p.tempo) * 0.5 + p.valence * 0.3 },
   { id: 28, name: 'Business',
     score: p => (1 - p.energyStd) * 0.4 + (1 - p.valenceStd) * 0.4 + (1 - p.tempo) * 0.3 + p.instrumentalness * 0.2 },
-  { id: 31, name: 'Educational',
+  { id: 31, name: 'Drama',
+    score: p => p.valenceStd * 1.2 + p.energyStd * 0.6 + (1 - p.instrumentalness) * 0.4 },
+  { id: 34, name: 'Educational',
     score: p => (1 - p.energy) * 1.0 + p.instrumentalness * 0.8 + (1 - p.tempo) * 0.5 + (1 - p.speechiness) * 0.3 },
 ];
 
@@ -214,16 +223,35 @@ function topNames(scorers: IdScorer[], profile: TasteProfile, n: number): string
   return allScored(scorers, profile).slice(0, n).map(e => e.name);
 }
 
+// Genres specific enough to carry musical signal — compete directly with THEME_SCORERS
+// in one ranked pool. Searched via `genres = (id)` in IGDB queries.
+const TARGETED_GENRE_SCORERS = GENRE_SCORERS.filter(s => [7, 24, 34, 35, 10, 4].includes(s.id));
+
+type FieldedId = { id: number; field: 'themes' | 'genres' };
+
+// Top N from the unified theme + targeted-genre pool, sorted by score.
+function topCombined(profile: TasteProfile, n: number): Array<IdScorer & FieldedId & { scoreValue: number }> {
+  return [
+    ...THEME_SCORERS.map(s => ({ ...s, field: 'themes' as const })),
+    ...TARGETED_GENRE_SCORERS.map(s => ({ ...s, field: 'genres' as const })),
+  ]
+    .map(s => ({ ...s, scoreValue: s.score(profile) }))
+    .sort((a, b) => b.scoreValue - a.scoreValue)
+    .slice(0, n);
+}
+
 export function selectedNames(profile: TasteProfile) {
   return {
-    themes: topNames(THEME_SCORERS, profile, 3),
+    themes: topCombined(profile, 3).map(e => e.name),
     keywords: topNames(KEYWORD_SCORERS, profile, 3),
   };
 }
 
 export function mapToIgdbParams(profile: TasteProfile) {
+  const top = topCombined(profile, 3);
   return {
-    themeIds: topIds(THEME_SCORERS, profile, 3),
+    themeIds:   top.filter(e => e.field === 'themes').map(e => e.id),
+    genreIds:   top.filter(e => e.field === 'genres').map(e => e.id),
     keywordIds: topIds(KEYWORD_SCORERS, profile, 3),
   };
 }
@@ -315,22 +343,30 @@ function combinations<T>(arr: T[], k: number): T[][] {
   ]
 }
 
-// Builds apicalypse WHERE theme conditions from most-specific (all themes AND'd) to
-// least-specific (any one theme). Each tier is a single apicalypse expression.
-function themeTierConditions(ids: number[]): string[] {
-  if (ids.length === 0) return []
+// Builds tiered apicalypse WHERE expressions from most- to least-specific.
+// Each item knows its own IGDB field (themes vs genres), so combinations work
+// across both field types naturally.
+function tierConditions(items: FieldedId[]): string[] {
   const tiers: string[] = []
-  for (let k = ids.length; k >= 1; k--) {
-    if (k === 1) {
-      // Simplest form: OR all theme IDs in one expression
-      tiers.push(`themes = (${ids.join(',')})`)
-    } else {
-      const parts = combinations(ids, k).map(combo =>
-        combo.map(id => `themes = (${id})`).join(' & ')
-      )
-      tiers.push(parts.length === 1 ? parts[0] : `(${parts.join(' | ')})`)
-    }
+
+  // Tiers n → 2: all k-of-n combinations, each combo AND'd together
+  for (let k = items.length; k >= 2; k--) {
+    const parts = combinations(items, k).map(combo =>
+      combo.map(item => `${item.field} = (${item.id})`).join(' & ')
+    )
+    tiers.push(parts.length === 1 ? parts[0] : `(${parts.join(' | ')})`)
   }
+
+  // Broadest tier: any one match, grouped by field for a compact OR expression
+  const byField = new Map<string, number[]>()
+  for (const item of items) {
+    byField.set(item.field, [...(byField.get(item.field) ?? []), item.id])
+  }
+  const broadParts = [...byField.entries()].map(([field, ids]) => `${field} = (${ids.join(',')})`)
+  if (broadParts.length) {
+    tiers.push(broadParts.length === 1 ? broadParts[0] : `(${broadParts.join(' | ')})`)
+  }
+
   return tiers
 }
 
@@ -357,14 +393,14 @@ function mapIgdbGame(g: any): GameResult {
 
 export async function searchGames(options: IgdbSearchOptions): Promise<GameResult[]> {
   const { profile, platforms = [], releasedAfter, releasedBefore, count = 10 } = options;
-  const { themeIds } = mapToIgdbParams(profile);
+  const items: FieldedId[] = topCombined(profile, 3).map(({ id, field }) => ({ id, field }));
 
   // Base conditions that apply to every tier query
   const baseConditions: string[] = [];
-  const platformIds = platforms
-    .map(p => IGDB_PLATFORMS[p.toLowerCase()])
-    .filter(Boolean);
-  if (platformIds.length) baseConditions.push(`platforms = (${platformIds.join(',')})`);
+  const platformIds = platforms.length
+    ? platforms.map(p => IGDB_PLATFORMS[p.toLowerCase()]).filter(Boolean)
+    : Object.values(IGDB_PLATFORMS);
+  baseConditions.push(`platforms = (${platformIds.join(',')})`);
   if (releasedAfter) {
     baseConditions.push(`first_release_date >= ${Math.floor(new Date(releasedAfter).getTime() / 1000)}`);
   }
@@ -389,8 +425,8 @@ export async function searchGames(options: IgdbSearchOptions): Promise<GameResul
     return results.map(mapIgdbGame);
   }
 
-  // Run tiered queries: all themes → any n-1 → … → any 1, deduplicating across tiers.
-  const tiers = themeTierConditions(themeIds);
+  // Run tiered queries: all top picks → any n-1 → … → any 1, deduplicating across tiers.
+  const tiers = tierConditions(items);
   const seen = new Set<number>();
   const games: GameResult[] = [];
 
@@ -408,7 +444,19 @@ export async function searchGames(options: IgdbSearchOptions): Promise<GameResul
     }
   }
 
-  return games.slice(0, count);
+  const result = games.slice(0, count);
+
+  // Inject matched targeted-genre names into themeTags — they're treated as themes
+  // in display and scoring, just queried via genres= in IGDB.
+  const targetedGenreNames = new Set(TARGETED_GENRE_SCORERS.map(e => e.name));
+  for (const game of result) {
+    const matched = game.genres.filter(g => targetedGenreNames.has(g));
+    if (matched.length) {
+      game.themeTags = [...matched, ...game.themeTags];
+    }
+  }
+
+  return result;
 }
 
 // -------------------------------------------------------------------

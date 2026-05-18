@@ -50,7 +50,7 @@ export default function PlaylistRecommendations() {
       </aside>
 
       <main className={layout.main}>
-        <h1 className={layout.pageTitle}>Playlist / album recommendations</h1>
+        <h1 className={layout.pageTitle}>Game recommendations</h1>
 
         <div className={styles.urlSection}>
           <label className={styles.urlLabel}>Spotify playlist or album URL</label>

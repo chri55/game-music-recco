@@ -12,8 +12,8 @@ export interface GameFilterState {
 
 export const DEFAULT_FILTERS: GameFilterState = {
   timeRange: 'medium_term',
-  count: 10,
-  sources: [...ALL_SOURCES],
+  count: 20,
+  sources: ['igdb'],
   platforms: [],
   releasedAfter: '',
   releasedBefore: '',
