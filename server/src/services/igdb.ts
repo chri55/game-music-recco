@@ -85,11 +85,11 @@ const THEME_SCORERS: IdScorer[] = [
   { id: 20, name: 'Thriller',
     score: p => (1 - p.valence) * 1.2 + p.energy * 0.5 + (1 - p.mode) * 0.3 },
   { id: 43, name: 'Mystery',
-    score: p => (1 - p.valence) * 1.0 + p.instrumentalness * 1.0 + (1 - p.energy) * 0.5 + (1 - p.mode) * 0.3 },
+    score: p => (1 - p.valence) * 1.0 + p.instrumentalness * 1.0 + (1 - p.energy) * 0.5 + (1 - p.mode) * 0.7 - Math.max(0, p.mode - 0.45) * 1.5 - p.danceability * 0.8 },
   { id: 21, name: 'Survival',
     score: p => (1 - p.valence) * 0.8 + p.energy * 0.8 + p.energyStd * 0.5 },
   { id: 23, name: 'Stealth',
-    score: p => (1 - p.energy) * 1.5 + p.instrumentalness * 1.0 + (1 - p.valence) * 0.3 },
+    score: p => (1 - p.energy) * 1.5 + p.instrumentalness * 1.0 + (1 - p.valence) * 0.3 + (1 - p.mode) * 0.6 - Math.max(0, p.mode - 0.45) * 1.5 - p.danceability * 1.0 },
 
   // Bright / social themes
   { id: 40, name: 'Party',

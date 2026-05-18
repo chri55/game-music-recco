@@ -56,6 +56,24 @@ export default function GameRecommendations() {
           const matchOrder = buildMatchOrder(data.themes, data.keywords)
           return (
             <>
+              {data.tracks.filter(t => t.image).length > 0 && (
+                <div className={layout.trackStrip}>
+                  <span className={layout.trackStripLabel}>
+                    Based on {data.profile.trackCount} track{data.profile.trackCount !== 1 ? 's' : ''}
+                  </span>
+                  <div className={layout.trackImages}>
+                    {data.tracks.filter(t => t.image).map(t => (
+                      <img
+                        key={t.id}
+                        src={t.image!}
+                        alt=""
+                        title={`${t.name} – ${t.artist}`}
+                        className={layout.trackThumb}
+                      />
+                    ))}
+                  </div>
+                </div>
+              )}
               <div className={layout.matchSummary}>
                 <span className={layout.matchLabel}>Matched:</span>
                 {[...data.themes, ...data.keywords].map(name => (

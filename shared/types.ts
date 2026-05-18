@@ -47,11 +47,19 @@ export interface GameResult {
   source: GameSource
 }
 
+export interface TrackSummary {
+  id: string
+  name: string
+  artist: string
+  image: string | null
+}
+
 export interface RecommendGamesResponse {
   profile: TasteProfile
   themes: string[]
   keywords: string[]
   games: GameResult[]
+  tracks: TrackSummary[]
 }
 
 export interface ScorerEntry {

@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { getTopTracks, getPlaylistTracks, getAlbumTracks } from '../services/spotify.ts';
+import { getTopTracks, getPlaylistTracks, getAlbumTracks, getAlbumInfo } from '../services/spotify.ts';
 import { getAudioFeatures, getAudioFeaturesInBatches } from '../services/reccobeats.ts';
 import { buildTasteProfile } from '../services/tasteProfile.ts';
 import { mapToRawgParams } from '../services/featureMap.ts';
@@ -25,7 +25,16 @@ function bayesianScore(rawRating: number, ratingCount: number, rawScale: 10 | 5)
   return (rating * v + BAYES_PRIOR_MEAN * m) / (v + m);
 }
 import { ALL_SOURCES } from '../../../shared/types.ts';
-import type { GameSource, GameResult } from '../../../shared/types.ts';
+import type { GameSource, GameResult, TrackSummary } from '../../../shared/types.ts';
+
+function toTrackSummary(t: any, fallbackImage?: string | null): TrackSummary {
+  return {
+    id: t.id,
+    name: t.name,
+    artist: t.artists?.[0]?.name ?? '',
+    image: t.album?.images?.[0]?.url ?? fallbackImage ?? null,
+  }
+}
 
 const router = Router();
 
@@ -84,21 +93,37 @@ router.get('/games', ...middleware, async (req, res) => {
     const spotifyType = req.query.spotifyType as 'playlist' | 'album' | undefined;
     const spotifyId = req.query.spotifyId as string | undefined;
     let audioFeatures: any[];
+    let trackSummaries: TrackSummary[];
 
-    if (spotifyType && spotifyId) {
-      const tracks = spotifyType === 'playlist'
-        ? await getPlaylistTracks(req.session, spotifyId)
-        : await getAlbumTracks(req.session, spotifyId);
-      if (!tracks.length) {
-        return res.status(404).json({ error: 'No tracks found in this playlist or album' });
-      }
-      audioFeatures = await getAudioFeaturesInBatches(tracks.map((t: any) => t.id));
+    const cacheKey = spotifyType && spotifyId
+      ? `${spotifyType}:${spotifyId}`
+      : `top:${timeRange}`;
+
+    if (req.session.spotifyCache?.key === cacheKey) {
+      audioFeatures = req.session.spotifyCache.audioFeatures;
+      trackSummaries = req.session.spotifyCache.trackSummaries;
     } else {
-      const topTracks = await getTopTracks(req.session, { limit, timeRange });
-      if (!topTracks.length) {
-        return res.status(404).json({ error: 'No top tracks found for this time range' });
+      if (spotifyType && spotifyId) {
+        const rawTracks = spotifyType === 'playlist'
+          ? await getPlaylistTracks(req.session, spotifyId)
+          : await getAlbumTracks(req.session, spotifyId);
+        if (!rawTracks.length) {
+          return res.status(404).json({ error: 'No tracks found in this playlist or album' });
+        }
+        audioFeatures = await getAudioFeaturesInBatches(rawTracks.map((t: any) => t.id));
+        const albumImage = spotifyType === 'album'
+          ? (await getAlbumInfo(req.session, spotifyId)).image
+          : null;
+        trackSummaries = rawTracks.map((t: any) => toTrackSummary(t, albumImage));
+      } else {
+        const topTracks = await getTopTracks(req.session, { limit, timeRange });
+        if (!topTracks.length) {
+          return res.status(404).json({ error: 'No top tracks found for this time range' });
+        }
+        audioFeatures = await getAudioFeatures(topTracks.map(t => t.id));
+        trackSummaries = topTracks.map((t: any) => toTrackSummary(t));
       }
-      audioFeatures = await getAudioFeatures(topTracks.map(t => t.id));
+      req.session.spotifyCache = { key: cacheKey, audioFeatures, trackSummaries };
     }
 
     const profile = buildTasteProfile(audioFeatures);
@@ -161,7 +186,7 @@ router.get('/games', ...middleware, async (req, res) => {
       }
     });
 
-    res.json({ profile, themes, keywords, games });
+    res.json({ profile, themes, keywords, games, tracks: trackSummaries.slice(0, 30) });
   } catch (err: any) {
     console.error(err);
     const status = err.spotifyStatus ?? 500;

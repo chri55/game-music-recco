@@ -97,7 +97,7 @@ export async function getPlaylistTracks(session: SpotifySession, playlistId: str
   const pageSize = 50
   let offset = 0
   while (tracks.length < limit) {
-    const params = new URLSearchParams({ limit: String(pageSize), offset: String(offset), fields: 'items(track(id,name))' })
+    const params = new URLSearchParams({ limit: String(pageSize), offset: String(offset), fields: 'items(track(id,name,artists(name),album(images(url))))' })
     const data = await spotifyFetch(session, `/playlists/${playlistId}/items?${params}`)
     const items: any[] = data.items ?? []
     const valid = items.map((i: any) => i.track).filter(Boolean)
@@ -121,6 +121,11 @@ export async function getAlbumTracks(session: SpotifySession, albumId: string, l
     offset += pageSize
   }
   return tracks.slice(0, limit)
+}
+
+export async function getAlbumInfo(session: SpotifySession, albumId: string): Promise<{ image: string | null }> {
+  const data = await spotifyFetch(session, `/albums/${albumId}?fields=images`)
+  return { image: data.images?.[0]?.url ?? null }
 }
 
 export async function searchSpotify(session: SpotifySession, query: string) {

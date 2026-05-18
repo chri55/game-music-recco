@@ -111,3 +111,35 @@
     margin-bottom: var(--space-lg);
   }
 }
+
+.trackStrip {
+  margin-bottom: var(--space-lg);
+}
+
+.trackStripLabel {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  display: block;
+  margin-bottom: var(--space-xs);
+}
+
+.trackImages {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scrollbar-width: none;
+}
+
+.trackImages::-webkit-scrollbar {
+  display: none;
+}
+
+.trackThumb {
+  width: 40px;
+  height: 40px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  flex-shrink: 0;
+  background: var(--color-border-light);
+}

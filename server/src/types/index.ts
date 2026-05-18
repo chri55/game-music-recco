@@ -12,6 +12,11 @@ declare module 'express-session' {
     refreshToken?: string
     oauthState?: string
     tokenExpiresAt?: number
+    spotifyCache?: {
+      key: string
+      audioFeatures: any[]
+      trackSummaries: Array<{ id: string; name: string; artist: string; image: string | null }>
+    }
   }
 }
 

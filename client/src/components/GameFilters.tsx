@@ -115,7 +115,12 @@ function Section({ label, count, summary, children }: {
     <details
       className={styles.section}
       open={open}
-      onToggle={e => setOpen((e.target as HTMLDetailsElement).open)}
+      onToggle={e => {
+        e.stopPropagation();
+        // Bug where closing platformgroup would close the platforms section entirely
+        if (e.currentTarget.classList.contains("section"))
+          setOpen((e.target as HTMLDetailsElement).open)
+      }}
     >
       <summary className={styles.sectionSummary}>
         <span className={styles.sectionLabel}>{label}</span>
@@ -199,7 +204,7 @@ export default function GameFilters({ filters, onChange, dateError, hideTimeRang
           {PLATFORM_GROUPS.map(({ group, platforms }) => {
             const selectedCount = platforms.filter(p => filters.platforms.includes(p.slug)).length
             return (
-              <details key={group} className={styles.platformGroup}>
+              <details key={group} className={styles.platformGroup} onClick={e => e.stopPropagation()}>
                 <summary className={styles.platformGroupSummary}>
                   <span className={styles.platformGroupHeading}>{group}</span>
                   {selectedCount > 0 && <span className={styles.platformGroupCount}>({selectedCount})</span>}
