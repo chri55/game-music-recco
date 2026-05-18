@@ -39,6 +39,17 @@ export default function PlaylistRecommendations() {
 
       <aside className={layout.sidebar}>
         <h2 className={layout.sidebarHeading}>Filters</h2>
+        <div className={styles.urlSection}>
+          <label className={styles.urlLabel}>Spotify playlist or album URL</label>
+          <input
+            type="url"
+            className={styles.urlInput}
+            value={url}
+            onChange={e => setUrl(e.target.value)}
+            placeholder="https://open.spotify.com/playlist/…"
+          />
+          {urlError && <span className={styles.urlError}>{urlError}</span>}
+        </div>
         <button
           className={layout.searchButton}
           onClick={handleSearch}
@@ -51,18 +62,6 @@ export default function PlaylistRecommendations() {
 
       <main className={layout.main}>
         <h1 className={layout.pageTitle}>Game recommendations</h1>
-
-        <div className={styles.urlSection}>
-          <label className={styles.urlLabel}>Spotify playlist or album URL</label>
-          <input
-            type="url"
-            className={styles.urlInput}
-            value={url}
-            onChange={e => setUrl(e.target.value)}
-            placeholder="https://open.spotify.com/playlist/…"
-          />
-          {urlError && <span className={styles.urlError}>{urlError}</span>}
-        </div>
 
         {!data && !isLoading && !isError && (
           <p className={layout.hint}>

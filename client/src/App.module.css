@@ -1,9 +1,17 @@
 .nav {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--space-sm);
   align-items: center;
-  padding: var(--space-md) var(--space-2xl);
+  padding: var(--space-sm) var(--space-lg);
   border-bottom: 1px solid var(--color-border-light);
+}
+
+@media (min-width: 768px) {
+  .nav {
+    padding: var(--space-md) var(--space-2xl);
+    flex-wrap: nowrap;
+  }
 }
 
 .navSpacer {

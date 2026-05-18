@@ -67,7 +67,7 @@ const GENRE_SCORERS: IdScorer[] = [
   { id: 35, name: 'Card & Board Game',
     score: p => (1 - p.energy) * 1.0 + (1 - p.tempo) * 0.8 + (1 - p.energyStd) * 0.6 + p.instrumentalness * 0.3 },
   { id: 34, name: 'Visual Novel',
-    score: p => (1 - p.instrumentalness) * 1.0 + p.valenceStd * 0.8 + (1 - p.energy) * 0.4 },
+    score: p => (1 - p.instrumentalness) * 0.6 + p.valenceStd * 0.8 + (1 - p.energy) * 0.4 - p.danceability * 0.5 },
   { id: 24, name: 'Tactical',
     score: p => (1 - p.tempo) * 1.0 + (1 - p.energy) * 0.8 + p.instrumentalness * 0.8 },
 ];
@@ -387,6 +387,7 @@ function mapIgdbGame(g: any): GameResult {
     themeTags: (g.themes ?? []).map((x: any) => x.name),
     keywordTags: (g.keywords ?? []).slice(0, 5).map((x: any) => x.name),
     image: g.cover?.url ? `https:${g.cover.url.replace('t_thumb', 't_cover_big')}` : null,
+    url: g.slug ? `https://www.igdb.com/games/${g.slug}` : null,
     source: 'igdb' as const,
   }
 }
@@ -412,7 +413,7 @@ export async function searchGames(options: IgdbSearchOptions): Promise<GameResul
   const baseSuffix = baseConditions.length ? ` & ${baseConditions.join(' & ')}` : '';
 
   const FIELDS = `
-    fields name, cover.url, first_release_date,
+    fields name, slug, cover.url, first_release_date,
            aggregated_rating, aggregated_rating_count,
            rating, rating_count,
            total_rating, total_rating_count,

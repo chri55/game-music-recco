@@ -43,6 +43,7 @@ export interface GameResult {
   themeTags: string[]
   keywordTags: string[]
   image: string | null
+  url: string | null
   source: GameSource
 }
 

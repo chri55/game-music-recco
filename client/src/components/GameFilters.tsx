@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { ALL_SOURCES, type GameSource } from '@game-music-rec/shared'
 import styles from './GameFilters.module.css'
 
@@ -103,6 +104,30 @@ const TIME_RANGES = [
   { value: 'long_term',   label: 'All time' },
 ] as const
 
+function Section({ label, count, summary, children }: {
+  label: string
+  count?: number
+  summary?: string
+  children: React.ReactNode
+}) {
+  const [open, setOpen] = useState(() => window.innerWidth >= 768)
+  return (
+    <details
+      className={styles.section}
+      open={open}
+      onToggle={e => setOpen((e.target as HTMLDetailsElement).open)}
+    >
+      <summary className={styles.sectionSummary}>
+        <span className={styles.sectionLabel}>{label}</span>
+        {count !== undefined && <span className={styles.sectionCount}>({count})</span>}
+        {summary && <span className={styles.sectionCount}>{summary}</span>}
+        <span className={styles.sectionChevron} aria-hidden>›</span>
+      </summary>
+      <div className={styles.sectionBody}>{children}</div>
+    </details>
+  )
+}
+
 interface Props {
   filters: GameFilterState
   onChange: (filters: GameFilterState) => void
@@ -134,8 +159,7 @@ export default function GameFilters({ filters, onChange, dateError, hideTimeRang
     <div className={styles.filters}>
 
       {!hideTimeRange && (
-        <div>
-          <label className={styles.label}>Listening history</label>
+        <Section label="Listening history">
           <select
             className={styles.select}
             value={filters.timeRange}
@@ -145,11 +169,10 @@ export default function GameFilters({ filters, onChange, dateError, hideTimeRang
               <option key={r.value} value={r.value}>{r.label}</option>
             ))}
           </select>
-        </div>
+        </Section>
       )}
 
-      <div>
-        <label className={styles.label}>Sources</label>
+      <Section label="Sources" count={filters.sources.length}>
         <div className={styles.checkList}>
           {ALL_SOURCES.map(source => {
             const isLast = filters.sources.includes(source) && filters.sources.length === 1
@@ -169,33 +192,46 @@ export default function GameFilters({ filters, onChange, dateError, hideTimeRang
             )
           })}
         </div>
-      </div>
+      </Section>
 
-      <div>
-        <label className={styles.label}>Platforms</label>
+      <Section label="Platforms" count={filters.platforms.length || undefined}>
         <div className={styles.platformGroups}>
-          {PLATFORM_GROUPS.map(({ group, platforms }) => (
-            <div key={group}>
-              <div className={styles.platformGroupHeading}>{group}</div>
-              <div className={styles.platformList}>
-                {platforms.map(p => (
-                  <label key={p.slug} className={styles.checkLabel}>
-                    <input
-                      type="checkbox"
-                      checked={filters.platforms.includes(p.slug)}
-                      onChange={() => togglePlatform(p.slug)}
-                    />
-                    {p.label}
-                  </label>
-                ))}
-              </div>
-            </div>
-          ))}
+          {PLATFORM_GROUPS.map(({ group, platforms }) => {
+            const selectedCount = platforms.filter(p => filters.platforms.includes(p.slug)).length
+            return (
+              <details key={group} className={styles.platformGroup}>
+                <summary className={styles.platformGroupSummary}>
+                  <span className={styles.platformGroupHeading}>{group}</span>
+                  {selectedCount > 0 && <span className={styles.platformGroupCount}>({selectedCount})</span>}
+                  <span className={styles.platformGroupChevron} aria-hidden>›</span>
+                </summary>
+                <div className={styles.platformList}>
+                  {platforms.map(p => (
+                    <label key={p.slug} className={styles.checkLabel}>
+                      <input
+                        type="checkbox"
+                        checked={filters.platforms.includes(p.slug)}
+                        onChange={() => togglePlatform(p.slug)}
+                      />
+                      {p.label}
+                    </label>
+                  ))}
+                </div>
+              </details>
+            )
+          })}
         </div>
-      </div>
+      </Section>
 
-      <div>
-        <label className={styles.label}>Release window</label>
+      <Section label="Release window" summary={
+        filters.releasedAfter && filters.releasedBefore
+          ? `${filters.releasedAfter.slice(0,4)}–${filters.releasedBefore.slice(0,4)}`
+          : filters.releasedAfter
+          ? `from ${filters.releasedAfter.slice(0,4)}`
+          : filters.releasedBefore
+          ? `to ${filters.releasedBefore.slice(0,4)}`
+          : undefined
+      }>
         <div className={styles.dateInputs}>
           <label className={styles.dateLabel}>
             From
@@ -217,22 +253,21 @@ export default function GameFilters({ filters, onChange, dateError, hideTimeRang
           </label>
           {dateError && <span className={styles.dateError}>{dateError}</span>}
         </div>
-      </div>
+      </Section>
 
-      <div>
-        <label className={styles.label}>
-          Results
-          <span className={styles.labelMuted}>{filters.count}</span>
-        </label>
-        <input
-          type="range"
-          className={styles.rangeInput}
-          min={1}
-          max={40}
-          value={filters.count}
-          onChange={e => set('count', Number(e.target.value))}
-        />
-      </div>
+      <Section label="Results" count={filters.count}>
+        <div className={styles.rangeRow}>
+          <input
+            type="range"
+            className={styles.rangeInput}
+            min={1}
+            max={40}
+            value={filters.count}
+            onChange={e => set('count', Number(e.target.value))}
+          />
+          <span className={styles.rangeValue}>{filters.count}</span>
+        </div>
+      </Section>
 
     </div>
   )

@@ -134,6 +134,7 @@ router.get('/games', ...middleware, async (req, res) => {
                 themeTags: [],
                 keywordTags: g.tags.slice(0, 5).map((x: any) => x.name),
                 image: g.background_image,
+                url: g.slug ? `https://rawg.io/games/${g.slug}` : null,
                 source: 'rawg',
               };
             }))

@@ -18,9 +18,10 @@ function sortByMatch(tags: string[], matchOrder: string[]): string[] {
   })
 }
 
+const SOURCE_LABELS: Record<string, string> = { rawg: 'RAWG', igdb: 'IGDB' }
+
 export default function GameCard({ game, matchColors = {}, matchOrder = [] }: Props) {
   const year = game.released ? game.released.slice(0, 4) : 'TBA'
-
   const sortedThemes = sortByMatch(game.themeTags, matchOrder).slice(0, 5)
   const sortedKeywords = sortByMatch(game.keywordTags, matchOrder).slice(0, 5)
 
@@ -58,6 +59,21 @@ export default function GameCard({ game, matchColors = {}, matchOrder = [] }: Pr
             )
           })}
         </div>
+        {game.url ? (
+          <a
+            href={game.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.sourceLink}
+          >
+            View on {SOURCE_LABELS[game.source] ?? game.source}
+            <svg className={styles.externalIcon} viewBox="0 0 12 12" aria-hidden>
+              <path d="M3.5 1H1v10h10V8.5M7 1h4m0 0v4m0-4L5 7" stroke="currentColor" strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
+            </svg>
+          </a>
+        ) : (
+          <div className={styles.sourceLink} />
+        )}
       </div>
     </div>
   )
