@@ -168,44 +168,44 @@
     {
       "id": 43599,
       "name": "action-rpg",
-      "in_scorer": false,
+      "in_scorer": true,
       "scorer_profile": "energetic but emotionally diverse — high energy, moderate energyStd",
-      "notes": "Candidate for scorer; 'action rpg' (no hyphen) was not found"
+      "notes": "'action rpg' (no hyphen) was not found"
     },
     {
       "id": 43348,
       "name": "action platformer",
-      "in_scorer": false,
-      "scorer_profile": "high energy, upbeat, consistent",
-      "notes": "Candidate for scorer expansion"
+      "in_scorer": true,
+      "scorer_profile": "high energy, upbeat, consistent — fast tempo, low variance",
+      "notes": null
     },
     {
       "id": 4527,
       "name": "puzzle platformer",
-      "in_scorer": false,
-      "scorer_profile": "light, varied, moderate energy",
-      "notes": "Candidate for scorer expansion"
+      "in_scorer": true,
+      "scorer_profile": "light, varied, moderate energy — lower instrumentalness, valence diversity",
+      "notes": null
     },
     {
       "id": 50609,
       "name": "tactical rpg",
-      "in_scorer": false,
+      "in_scorer": true,
       "scorer_profile": "calm, strategic, instrumental — deliberate pace",
-      "notes": "Candidate for scorer expansion"
+      "notes": null
     },
     {
       "id": 25963,
       "name": "turn-based rpg",
-      "in_scorer": false,
-      "scorer_profile": "calm, instrumental, emotionally varied",
-      "notes": "Found via fuzzy 'turn-based' search; may overlap with turn-based (415)"
+      "in_scorer": true,
+      "scorer_profile": "calm, instrumental, emotionally varied — valenceStd signal",
+      "notes": "May overlap with turn-based (415)"
     },
     {
       "id": 1548,
       "name": "turn-based tactics",
-      "in_scorer": false,
-      "scorer_profile": "very calm, strategic, minimal",
-      "notes": "Found via fuzzy 'turn-based' search"
+      "in_scorer": true,
+      "scorer_profile": "very calm, strategic, dark — low energy/tempo, high instrumentalness",
+      "notes": null
     },
     {
       "id": 50415,
@@ -213,6 +213,84 @@
       "in_scorer": false,
       "scorer_profile": "too broad for music scoring on its own",
       "notes": null
+    },
+
+    {
+      "id": 9,
+      "name": "western",
+      "in_scorer": true,
+      "scorer_profile": "country/blues acoustic, moderate energy — high acousticness, moderate valence",
+      "notes": null
+    },
+    {
+      "id": 1136,
+      "name": "noir",
+      "in_scorer": true,
+      "scorer_profile": "jazz/trip-hop, low valence, slow — dark, instrumental, minor key",
+      "notes": null
+    },
+    {
+      "id": 906,
+      "name": "steampunk",
+      "in_scorer": true,
+      "scorer_profile": "industrial/gothic, moderate energy — electronic, not acoustic, instrumental",
+      "notes": null
+    },
+    {
+      "id": 953,
+      "name": "mythology",
+      "in_scorer": true,
+      "scorer_profile": "folk/celtic, orchestral, epic — acoustic, instrumental, emotionally diverse",
+      "notes": null
+    },
+    {
+      "id": 510,
+      "name": "crafting",
+      "in_scorer": true,
+      "scorer_profile": "folk/acoustic, relaxed, high valence — slow tempo, positive, acoustic",
+      "notes": null
+    },
+    {
+      "id": 1448,
+      "name": "mecha",
+      "in_scorer": true,
+      "scorer_profile": "industrial/synthwave, high energy, electronic — not acoustic, energetic, instrumental",
+      "notes": "Also: mecha combat (id=54400)"
+    },
+    {
+      "id": 999,
+      "name": "naval",
+      "in_scorer": true,
+      "scorer_profile": "folk rock/celtic, moderate energy, acoustic — moderate valence, acoustic, instrumental",
+      "notes": "Also: pirates (id=4), naval warfare (id=8146)"
+    },
+    {
+      "id": 170,
+      "name": "time travel",
+      "in_scorer": true,
+      "scorer_profile": "synthwave/ambient, moderate energy, electronic — diverse energy, instrumental",
+      "notes": null
+    },
+    {
+      "id": 43194,
+      "name": "immersive sim",
+      "in_scorer": true,
+      "scorer_profile": "trip-hop/dark ambient, low energy, atmospheric — instrumental, low valence, diverse energy",
+      "notes": null
+    },
+    {
+      "id": 149,
+      "name": "grand strategy",
+      "in_scorer": true,
+      "scorer_profile": "classical, very slow, instrumental — very low tempo and energy, high instrumentalness",
+      "notes": null
+    },
+    {
+      "id": 52703,
+      "name": "deck building",
+      "in_scorer": true,
+      "scorer_profile": "jazz/classical, calm, strategic — low energy, low tempo, instrumental",
+      "notes": "Also: deckbuilder (id=38865), deck-building (id=25826), roguelike deckbuilder (id=27419)"
     },
 
     {

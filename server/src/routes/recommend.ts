@@ -239,7 +239,7 @@ async function collectByGenres(
   const batches = await Promise.all(
     seeds.map(async seed => {
       try {
-        const { artists, albums } = await searchByGenre(session, [seed], 10, randomInt(0, 20), tags);
+        const { artists, albums } = await searchByGenre(session, [seed], 10, randomInt(0, 1000), tags);
         return {
           artists: artists.map(a => ({ ...a, _matchedGenre: seed })),
           albums: albums.map(a => ({ ...a, _matchedGenre: seed })),

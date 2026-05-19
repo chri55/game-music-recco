@@ -70,6 +70,12 @@ const GENRE_SCORERS: IdScorer[] = [
     score: p => (1 - p.instrumentalness) * 0.6 + p.valenceStd * 0.8 + (1 - p.energy) * 0.4 - p.danceability * 0.5 },
   { id: 24, name: 'Tactical',
     score: p => (1 - p.tempo) * 1.0 + (1 - p.energy) * 0.8 + p.instrumentalness * 0.8 },
+  { id:  8, name: 'Platform',
+    score: p => p.valence * 0.8 + p.tempo * 0.6 + p.energy * 0.5 - p.instrumentalness * 0.3 },
+  { id:  2, name: 'Point-and-click',
+    score: p => (1 - p.energy) * 1.2 + p.instrumentalness * 0.8 + (1 - p.tempo) * 0.5 },
+  { id: 33, name: 'Arcade',
+    score: p => p.energy * 1.2 + p.tempo * 1.0 - p.energyStd * 0.8 },
 ];
 
 const THEME_SCORERS: IdScorer[] = [
@@ -176,10 +182,56 @@ const KEYWORD_SCORERS: IdScorer[] = [
   // Strategic / calm subgenres
   { id: 415,   name: 'turn-based',
     score: p => (1 - p.tempo) * 1.0 + (1 - p.energy) * 0.8 + p.instrumentalness * 0.5 },
+  { id: 25963, name: 'turn-based rpg',
+    score: p => (1 - p.tempo) * 0.8 + (1 - p.energy) * 0.6 + p.valenceStd * 0.8 },
+  { id: 1548,  name: 'turn-based tactics',
+    score: p => (1 - p.tempo) * 1.2 + (1 - p.energy) * 1.0 + p.instrumentalness * 0.8 },
+  { id: 50609, name: 'tactical rpg',
+    score: p => (1 - p.tempo) * 1.0 + (1 - p.energy) * 0.8 + p.instrumentalness * 0.7 },
   { id: 77,    name: 'tower defense',
     score: p => (1 - p.energy) * 0.8 + (1 - p.tempo) * 0.8 + p.instrumentalness * 0.8 },
   { id: 3533,  name: 'city builder',
     score: p => p.valence * 0.8 + p.instrumentalness * 0.5 + (1 - p.energyStd) * 0.5 + (1 - p.tempo) * 0.3 },
+
+  // Action subgenres
+  { id: 43599, name: 'action-rpg',
+    score: p => p.energy * 1.2 + p.tempo * 0.6 + p.energyStd * 0.5 },
+  { id: 43348, name: 'action platformer',
+    score: p => p.energy * 1.3 + p.tempo * 0.8 - p.energyStd * 0.5 },
+  { id: 4527,  name: 'puzzle platformer',
+    score: p => (1 - p.energy) * 0.8 + p.instrumentalness * 0.5 + p.valenceStd * 0.5 },
+
+  // Setting / era / aesthetic keywords
+  { id: 9,     name: 'western',
+    score: p => p.acousticness * 1.2 + (1 - p.energy) * 0.5 + p.valence * 0.3 },
+  { id: 1136,  name: 'noir',
+    score: p => (1 - p.valence) * 1.2 + (1 - p.energy) * 0.8 + p.instrumentalness * 0.5 + (1 - p.mode) * 0.5 },
+  { id: 906,   name: 'steampunk',
+    score: p => (1 - p.acousticness) * 0.8 + p.energy * 0.5 + p.instrumentalness * 0.5 },
+  { id: 953,   name: 'mythology',
+    score: p => p.acousticness * 0.8 + p.instrumentalness * 1.0 + p.energyStd * 0.5 },
+  { id: 1448,  name: 'mecha',
+    score: p => (1 - p.acousticness) * 1.2 + p.energy * 1.0 + p.instrumentalness * 0.5 },
+  { id: 170,   name: 'time travel',
+    score: p => (1 - p.acousticness) * 0.8 + p.energyStd * 0.6 + p.instrumentalness * 0.6 },
+
+  // Crafting / building
+  { id: 510,   name: 'crafting',
+    score: p => p.valence * 0.8 + p.acousticness * 0.8 + (1 - p.tempo) * 0.5 + p.instrumentalness * 0.4 },
+
+  // Exploration / adventure settings
+  { id: 999,   name: 'naval',
+    score: p => p.acousticness * 0.8 + p.energy * 0.5 + p.valence * 0.4 + p.instrumentalness * 0.3 },
+
+  // Strategic subgenres
+  { id: 149,   name: 'grand strategy',
+    score: p => (1 - p.tempo) * 1.3 + (1 - p.energy) * 1.0 + p.instrumentalness * 0.8 },
+  { id: 52703, name: 'deck building',
+    score: p => (1 - p.energy) * 0.8 + (1 - p.tempo) * 0.6 + p.instrumentalness * 0.6 },
+
+  // Immersive sim
+  { id: 43194, name: 'immersive sim',
+    score: p => p.instrumentalness * 1.0 + (1 - p.energy) * 0.6 + (1 - p.valence) * 0.4 + p.energyStd * 0.4 },
 ];
 
 const SENSITIVITY_FEATURES = [
