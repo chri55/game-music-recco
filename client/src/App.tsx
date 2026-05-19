@@ -4,13 +4,16 @@ import { useTheme } from './context/theme'
 import Login from './routes/Login'
 import GameRecommendations from './routes/GameRecommendations'
 import PlaylistRecommendations from './routes/PlaylistRecommendations'
+import MusicRecommendations from './routes/MusicRecommendations'
 import DevAnalyze from './routes/DevAnalyze'
 import DevTune from './routes/DevTune'
+import DevMusicDebug from './routes/DevMusicDebug'
 import styles from './App.module.css'
 
 function Nav() {
   const [onGames] = useRoute('/games')
   const [onPlaylist] = useRoute('/playlist')
+  const [onMusic] = useRoute('/music')
   const { theme, toggle } = useTheme()
 
   async function logout() {
@@ -25,6 +28,9 @@ function Nav() {
       </Link>
       <Link href="/playlist" className={[styles.navLink, onPlaylist ? styles.active : ''].filter(Boolean).join(' ')}>
         Playlist / Album
+      </Link>
+      <Link href="/music" className={[styles.navLink, onMusic ? styles.active : ''].filter(Boolean).join(' ')}>
+        Games → Music
       </Link>
       <span className={styles.navSpacer} />
       <button className={styles.themeToggle} onClick={toggle}>
@@ -49,8 +55,10 @@ export default function App() {
       <Switch>
         <Route path="/games" component={GameRecommendations} />
         <Route path="/playlist" component={PlaylistRecommendations} />
+        <Route path="/music" component={MusicRecommendations} />
         <Route path="/dev/analyze" component={DevAnalyze} />
         <Route path="/dev/tune" component={DevTune} />
+        <Route path="/dev/music" component={DevMusicDebug} />
         <Route path="/">
           <Redirect to="/games" />
         </Route>

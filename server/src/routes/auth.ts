@@ -11,6 +11,9 @@ const SCOPES = [
   'user-read-recently-played',
   'playlist-read-private',
   'playlist-read-collaborative',
+  'user-library-read',
+  'user-follow-read',
+  'user-read-private',
 ].join(' ');
 
 // Step 1: redirect user to Spotify login

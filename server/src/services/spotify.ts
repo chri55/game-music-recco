@@ -12,6 +12,8 @@ async function spotifyFetch(session: SpotifySession, path: string, options: Requ
     await refreshAccessToken(session);
   }
 
+  console.log({path})
+
   const res = await fetch(`${SPOTIFY_API}${path}`, {
     ...options,
     headers: {
@@ -19,6 +21,8 @@ async function spotifyFetch(session: SpotifySession, path: string, options: Requ
       ...(options.headers as Record<string, string>),
     },
   });
+
+  console.log({res})
 
   if (!res.ok) {
     const body = await res.json().catch(() => ({}));
@@ -126,6 +130,56 @@ export async function getAlbumTracks(session: SpotifySession, albumId: string, l
 export async function getAlbumInfo(session: SpotifySession, albumId: string): Promise<{ image: string | null }> {
   const data = await spotifyFetch(session, `/albums/${albumId}?fields=images`)
   return { image: data.images?.[0]?.url ?? null }
+}
+
+export async function getTopArtists(session: SpotifySession, timeRange = 'medium_term', limit = 20): Promise<any[]> {
+  const params = new URLSearchParams({ limit: String(limit), time_range: timeRange });
+  const data = await spotifyFetch(session, `/me/top/artists?${params}`);
+  return data.items as any[];
+}
+
+export async function getSavedAlbumIds(session: SpotifySession): Promise<Set<string>> {
+  const ids = new Set<string>();
+  const pageSize = 50;
+  let offset = 0;
+  while (true) {
+    const params = new URLSearchParams({ limit: String(pageSize), offset: String(offset) });
+    const data = await spotifyFetch(session, `/me/albums?${params}`);
+    const items: any[] = data.items ?? [];
+    for (const item of items) {
+      if (item.album?.id) ids.add(item.album.id);
+    }
+    if (items.length < pageSize) break;
+    offset += pageSize;
+  }
+  return ids;
+}
+
+export async function getFollowedArtistIds(session: SpotifySession): Promise<Set<string>> {
+  const ids = new Set<string>();
+  let after: string | null = null;
+  while (true) {
+    const params = new URLSearchParams({ type: 'artist', limit: '50' });
+    if (after) params.set('after', after);
+    const data = await spotifyFetch(session, `/me/following?${params}`);
+    const items: any[] = data.artists?.items ?? [];
+    for (const artist of items) ids.add(artist.id);
+    after = data.artists?.cursors?.after ?? null;
+    if (!after || items.length === 0) break;
+  }
+  return ids;
+}
+
+export async function searchByGenre(
+  session: SpotifySession,
+  genres: string | string[],
+  type: 'artist' | 'album',
+  limit = 20,
+): Promise<any[]> {
+  const list = Array.isArray(genres) ? genres : [genres];
+  const q = encodeURIComponent(list.map(g => `genre=${g}`).join(' '));
+  const data = await spotifyFetch(session, `/search?q=${q}&type=${type}&limit=${limit}&market=US`);
+  return (data[`${type}s`]?.items ?? []) as any[];
 }
 
 export async function searchSpotify(session: SpotifySession, query: string) {

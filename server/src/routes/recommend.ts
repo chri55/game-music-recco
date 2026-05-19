@@ -1,12 +1,15 @@
 import { Router } from 'express';
-import { getTopTracks, getPlaylistTracks, getAlbumTracks, getAlbumInfo } from '../services/spotify.ts';
+import { getTopTracks, getPlaylistTracks, getAlbumTracks, getAlbumInfo, getTopArtists, getSavedAlbumIds, getFollowedArtistIds, searchByGenre } from '../services/spotify.ts';
 import { getAudioFeatures, getAudioFeaturesInBatches } from '../services/reccobeats.ts';
 import { buildTasteProfile } from '../services/tasteProfile.ts';
 import { mapToRawgParams } from '../services/featureMap.ts';
 import { searchGames as searchRawg, PLATFORMS } from '../services/rawg.ts';
 import { searchGames as searchIgdb, selectedNames } from '../services/igdb.ts';
+import { buildReverseMap } from '../services/reverseMap.ts';
 import middleware from '../middleware/index.ts';
 import { RECCOBEATS_LIMIT, RECOMMENDATIONS_DEFAULT, RECOMMENDATIONS_UPPER_LIMIT } from '../types/index.ts';
+import { ALL_SOURCES } from '../../../shared/types.ts';
+import type { GameSource, GameResult, TrackSummary, ArtistResult, AlbumResult, RankedGame } from '../../../shared/types.ts';
 
 // IMDb-style Bayesian weighted rating.
 // m = confidence prior (treat every game as if it starts with m votes at the mean C).
@@ -24,8 +27,6 @@ function bayesianScore(rawRating: number, ratingCount: number, rawScale: 10 | 5)
   const m = BAYES_PRIOR_VOTES;
   return (rating * v + BAYES_PRIOR_MEAN * m) / (v + m);
 }
-import { ALL_SOURCES } from '../../../shared/types.ts';
-import type { GameSource, GameResult, TrackSummary } from '../../../shared/types.ts';
 
 function toTrackSummary(t: any, fallbackImage?: string | null): TrackSummary {
   return {
@@ -194,6 +195,160 @@ router.get('/games', ...middleware, async (req, res) => {
       ? 'You can only analyze playlists you own or are a collaborator on — try one of your own playlists.'
       : (err as Error).message;
     res.status(status).json({ error: message });
+  }
+});
+
+// Shared helpers for music recommendation routes
+// -------------------------------------------------------------------
+
+function parseGames(raw: unknown): RankedGame[] | null {
+  if (!raw || !Array.isArray(raw)) return null;
+  return raw as RankedGame[];
+}
+
+// Builds tiered genre queries from the top 3 seeds:
+//   1 three-genre AND query, 3 two-genre AND pairs, 3 single-genre queries.
+// Runs all in parallel, deduplicates, and returns the full pool.
+// Caller is responsible for filtering and slicing to the desired count.
+async function collectByGenres(
+  fetcher: (genres: string[]) => Promise<any[]>,
+  seeds: string[],
+): Promise<any[]> {
+  const top = seeds.slice(0, 3);
+  const queries: string[][] = [];
+
+  if (top.length === 3) queries.push(top);
+  for (let i = 0; i < top.length; i++)
+    for (let j = i + 1; j < top.length; j++)
+      queries.push([top[i], top[j]]);
+  for (const g of top) queries.push([g]);
+
+  const batches = await Promise.all(queries.map(q => fetcher(q).catch(() => [])));
+  const seen = new Set<string>();
+  const results: any[] = [];
+  for (const batch of batches) {
+    for (const item of batch) {
+      if (!seen.has(item.id)) {
+        seen.add(item.id);
+        results.push(item);
+      }
+    }
+  }
+  return results;
+}
+
+function buildSeeds(genreSeeds: string[], topArtists: any[]): string[] {
+  const historyWeighted = new Map<string, number>();
+  for (const a of topArtists) {
+    for (const g of (a.genres ?? []) as string[]) {
+      historyWeighted.set(g, (historyWeighted.get(g) ?? 0) + 1);
+    }
+  }
+  const historyTop = [...historyWeighted.entries()]
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 3)
+    .map(([g]) => g);
+  return [...new Set([...genreSeeds, ...historyTop])];
+}
+
+// POST /recommend/artists
+// body: { games: RankedGame[], includeHistory?: boolean, count?: number }
+router.post('/artists', ...middleware, async (req, res) => {
+  try {
+    const games = parseGames(req.body.games);
+    if (!games || games.length === 0) {
+      return res.status(400).json({ error: 'games is required (non-empty array)' });
+    }
+    const count = Math.min(parseInt(req.body.count) || 10, 40);
+    const includeHistory = req.body.includeHistory === true;
+
+    const { genreSeeds } = buildReverseMap(games);
+    console.log('[/recommend/artists] genre seeds:', genreSeeds.slice(0, 8));
+
+    const [followedIds, topArtistResults] = await Promise.all([
+      getFollowedArtistIds(req.session),
+      getTopArtists(req.session, 'long_term', 50),
+    ]);
+    const topArtistIds = new Set((topArtistResults as any[]).map((a: any) => a.id));
+    const excludeIds = new Set([...followedIds, ...topArtistIds]);
+
+    const seeds = includeHistory
+      ? buildSeeds(genreSeeds, topArtistResults as any[])
+      : genreSeeds;
+
+    const raw = await collectByGenres(
+      genres => searchByGenre(req.session, genres, 'artist', 5),
+      seeds,
+    );
+
+    const artists: ArtistResult[] = raw
+      .filter((a: any) => !excludeIds.has(a.id))
+      .sort((a: any, b: any) => b.popularity - a.popularity)
+      .slice(0, count)
+      .map((a: any): ArtistResult => ({
+        id: a.id,
+        name: a.name,
+        image: a.images?.[0]?.url ?? null,
+        genres: a.genres ?? [],
+        popularity: a.popularity,
+        url: a.external_urls?.spotify ?? '',
+      }));
+
+    console.log(`[/recommend/artists] returning ${artists.length} artists`);
+    res.json(artists);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: (err as Error).message });
+  }
+});
+
+// POST /recommend/albums
+// body: { games: RankedGame[], includeHistory?: boolean, count?: number }
+router.post('/albums', ...middleware, async (req, res) => {
+  try {
+    const games = parseGames(req.body.games);
+    if (!games || games.length === 0) {
+      return res.status(400).json({ error: 'games is required (non-empty array)' });
+    }
+    const count = Math.min(parseInt(req.body.count) || 10, 40);
+    const includeHistory = req.body.includeHistory === true;
+
+    const { genreSeeds } = buildReverseMap(games);
+    console.log('[/recommend/albums] genre seeds:', genreSeeds.slice(0, 8));
+
+    const [savedAlbumIds, topArtistResults] = await Promise.all([
+      getSavedAlbumIds(req.session),
+      includeHistory ? getTopArtists(req.session, 'medium_term', 10) : Promise.resolve([]),
+    ]);
+
+    const seeds = includeHistory
+      ? buildSeeds(genreSeeds, topArtistResults as any[])
+      : genreSeeds;
+
+    const raw = await collectByGenres(
+      genres => searchByGenre(req.session, genres, 'album', 5),
+      seeds,
+    );
+
+    const albums: AlbumResult[] = raw
+      .filter((a: any) => !savedAlbumIds.has(a.id))
+      .sort((a: any, b: any) => b.popularity - a.popularity)
+      .slice(0, count)
+      .map((a: any): AlbumResult => ({
+        id: a.id,
+        name: a.name,
+        artist: (a.artists ?? []).map((x: any) => x.name).join(', '),
+        image: a.images?.[0]?.url ?? null,
+        releaseDate: a.release_date ?? '',
+        popularity: a.popularity,
+        url: a.external_urls?.spotify ?? '',
+      }));
+
+    console.log(`[/recommend/albums] returning ${albums.length} albums`);
+    res.json(albums);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: (err as Error).message });
   }
 });
 

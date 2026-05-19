@@ -1,0 +1,379 @@
+.page {
+  padding: var(--space-2xl);
+  max-width: 960px;
+  margin: 0 auto;
+  font-family: monospace;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xl);
+}
+
+.pageTitle {
+  margin: 0;
+  font-size: var(--text-xl);
+}
+
+.hint {
+  color: var(--color-text-muted);
+  font-size: var(--text-base);
+  margin: 0;
+}
+
+/* ── Section wrapper ───────────────────────────────── */
+.section {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.sectionTitle {
+  margin: 0;
+  font-size: var(--text-lg);
+  font-weight: 700;
+}
+
+/* ── Game list builder (left of seeds result) ──────── */
+.builderRow {
+  display: flex;
+  gap: var(--space-2xl);
+  align-items: flex-start;
+}
+
+.builderLeft {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.builderRight {
+  width: 340px;
+  flex-shrink: 0;
+}
+
+.searchWrap {
+  position: relative;
+}
+
+.searchInput {
+  width: 100%;
+  box-sizing: border-box;
+  font-family: monospace;
+  font-size: var(--text-base);
+}
+
+.dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-top: none;
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+}
+
+.dropdownItem {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: 6px var(--space-md);
+  cursor: pointer;
+  font-size: var(--text-base);
+}
+
+.dropdownItem:hover {
+  background: var(--color-primary-bg);
+}
+
+.dropdownThumb {
+  width: 28px;
+  height: 28px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  background: var(--color-border);
+  flex-shrink: 0;
+}
+
+.rankList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.rankItem {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: 5px var(--space-sm);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+}
+
+.rankNum {
+  color: var(--color-text-muted);
+  min-width: 16px;
+}
+
+.rankName {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rankRemove {
+  background: none;
+  border: none;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  padding: 0 2px;
+  font-size: var(--text-md);
+  line-height: 1;
+}
+
+.rankRemove:hover { color: var(--color-error-dark); }
+
+.getButton {
+  padding: 7px 18px;
+  font-size: var(--text-base);
+  background: var(--color-primary);
+  color: #fff;
+  border-color: transparent;
+  cursor: pointer;
+  border-radius: var(--radius-md);
+  align-self: flex-start;
+}
+
+.getButton:hover:not(:disabled) { background: #17a349; }
+.getButton:disabled { opacity: 0.5; cursor: default; }
+
+/* ── Seeds result panel ────────────────────────────── */
+.seedsPanel {
+  font-size: var(--text-base);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.seedsLabel {
+  font-weight: 700;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.seedList {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.seedRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.seedRank {
+  color: var(--color-text-faint);
+  min-width: 20px;
+  text-align: right;
+  font-size: var(--text-sm);
+}
+
+.seedGenre {
+  flex: 1;
+  color: var(--color-text);
+}
+
+.seedBar {
+  width: 80px;
+  height: 6px;
+  background: var(--color-border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.seedBarFill {
+  height: 100%;
+  background: var(--color-primary);
+  border-radius: var(--radius-sm);
+}
+
+.audioGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 4px var(--space-lg);
+}
+
+.audioRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-size: var(--text-sm);
+}
+
+.audioKey {
+  color: var(--color-text-muted);
+  min-width: 90px;
+}
+
+.audioVal {
+  color: var(--color-text);
+  min-width: 38px;
+  text-align: right;
+}
+
+.audioBar {
+  flex: 1;
+  height: 5px;
+  background: var(--color-border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.audioBarFill {
+  height: 100%;
+  background: var(--color-primary);
+  border-radius: var(--radius-sm);
+  opacity: 0.7;
+}
+
+/* ── Genre search tester ───────────────────────────── */
+.genreRow {
+  display: flex;
+  gap: var(--space-md);
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+
+.genreInputGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  flex: 1;
+  min-width: 180px;
+}
+
+.label {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  font-weight: 600;
+}
+
+.genreInput {
+  font-family: monospace;
+  font-size: var(--text-base);
+  padding: 5px 8px;
+}
+
+.typeGroup {
+  display: flex;
+  gap: var(--space-md);
+  align-items: center;
+  padding-bottom: 6px;
+}
+
+.typeLabel {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-size: var(--text-base);
+  cursor: pointer;
+}
+
+.searchBtn {
+  padding: 7px 18px;
+  font-size: var(--text-base);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+
+.searchBtn:disabled { opacity: 0.5; cursor: default; }
+
+/* Results */
+.resultsMeta {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.resultsMeta strong {
+  color: var(--color-primary);
+}
+
+.resultsTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-base);
+}
+
+.resultsTable th {
+  text-align: left;
+  padding: 4px 8px;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-weight: 600;
+}
+
+.resultsTable td {
+  padding: 5px 8px;
+  border-bottom: 1px solid var(--color-border-light);
+  vertical-align: top;
+}
+
+.popularityBar {
+  display: inline-block;
+  width: 60px;
+  height: 5px;
+  background: var(--color-border);
+  border-radius: var(--radius-sm);
+  vertical-align: middle;
+  margin-left: 6px;
+  overflow: hidden;
+}
+
+.popularityFill {
+  height: 100%;
+  background: var(--color-primary);
+  border-radius: var(--radius-sm);
+}
+
+.genreTagList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+}
+
+.genreTag {
+  font-size: var(--text-xs);
+  padding: 1px 5px;
+  border-radius: var(--radius-sm);
+  background: var(--color-tag-genre-bg);
+  color: var(--color-text);
+}
+
+.noResults {
+  color: var(--color-error-dark);
+  font-size: var(--text-base);
+  padding: var(--space-md) 0;
+}
+
+.muted {
+  color: var(--color-text-muted);
+}
+
+.errorText {
+  color: var(--color-error-dark);
+  font-size: var(--text-base);
+}

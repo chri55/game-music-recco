@@ -1,5 +1,7 @@
 import { Router } from 'express';
-import { getTopTracks, getPlaylistTracks, getAlbumTracks, searchSpotify } from '../services/spotify.ts';
+import { getTopTracks, getPlaylistTracks, getAlbumTracks, searchSpotify, searchByGenre } from '../services/spotify.ts';
+import { buildReverseMap } from '../services/reverseMap.ts';
+import type { RankedGame } from '../../../shared/types.ts';
 import { getAudioFeatures, getAudioFeaturesInBatches } from '../services/reccobeats.ts';
 import { buildTasteProfile, describeProfile } from '../services/tasteProfile.ts';
 import { allIgdbScores, mapToIgdbParams, searchKeywords, searchGameInfo as searchIgdbGameInfo } from '../services/igdb.ts';
@@ -57,7 +59,7 @@ router.get('/analyze', ...middleware, async (req, res) => {
     console.error(err);
     const status = err.spotifyStatus ?? 500;
     const message = status === 403 && err.spotifyPath?.includes('/playlists/')
-      ? 'Spotify returned 403 for this playlist. You can only analyze playlists you own or are a collaborator on — try one of your own playlists.'
+      ? 'You can only analyze playlists you own or are a collaborator on — try one of your own playlists.'
       : (err as Error).message;
     res.status(status).json({ error: message });
   }
@@ -135,6 +137,46 @@ router.get('/score', ...middleware, (req, res) => {
     selectedKeywordIds: keywordIds,
   }
   res.json(response)
+});
+
+// GET /dev/genre-search?genre=doom+metal&type=artist|album
+// Fires a single Spotify genre search and returns the raw response.
+// Use this to verify whether a genre string actually returns results.
+router.get('/genre-search', ...middleware, async (req, res) => {
+  const genre = req.query.genre as string;
+  const type = (req.query.type as string) === 'album' ? 'album' : 'artist';
+  if (!genre) return res.status(400).json({ error: 'genre param required' });
+  try {
+    const items = await searchByGenre(req.session, genre, type as 'artist' | 'album', 10);
+    res.json({
+      genre,
+      type,
+      count: items.length,
+      items: items.map((x: any) => ({
+        id: x.id,
+        name: x.name,
+        popularity: x.popularity,
+        genres: x.genres,          // artists have genres; albums don't
+        artist: x.artists?.[0]?.name, // albums have artists
+      })),
+    });
+  } catch (err: any) {
+    console.error(err);
+    res.status(err.spotifyStatus ?? 500).json({ error: (err as Error).message });
+  }
+});
+
+// POST /dev/music-seeds
+// body: { games: RankedGame[] }
+// Returns the genre seeds and audio target the reverse mapper derives from a game list.
+// Use this to verify what would be sent to Spotify before actually searching.
+router.post('/music-seeds', ...middleware, (req, res) => {
+  const games = req.body.games as RankedGame[];
+  if (!games || !Array.isArray(games) || games.length === 0) {
+    return res.status(400).json({ error: 'games array required' });
+  }
+  const result = buildReverseMap(games);
+  res.json(result);
 });
 
 export default router;

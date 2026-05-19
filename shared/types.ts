@@ -108,6 +108,63 @@ export interface DevAnalysisResponse {
   selectedKeywordIds: number[]
 }
 
+export interface AudioTarget {
+  energy?: number;
+  valence?: number;
+  danceability?: number;
+  acousticness?: number;
+  instrumentalness?: number;
+  tempo?: number;
+}
+
+export interface MusicSeedsResponse {
+  genreSeeds: string[];
+  audioTarget: AudioTarget;
+}
+
+export interface GenreSearchItem {
+  id: string;
+  name: string;
+  popularity: number;
+  genres?: string[];   // artists
+  artist?: string;     // albums
+}
+
+export interface GenreSearchResponse {
+  genre: string;
+  type: 'artist' | 'album';
+  count: number;
+  items: GenreSearchItem[];
+}
+
+export interface RankedGame {
+  igdbId: number;
+  name: string;
+  rank: number;
+  themes: string[];
+  genres: string[];
+  keywords: string[];
+}
+
+export interface ArtistResult {
+  id: string;
+  name: string;
+  image: string | null;
+  genres: string[];
+  popularity: number;
+  url: string;
+}
+
+export interface AlbumResult {
+  id: string;
+  name: string;
+  artist: string;
+  image: string | null;
+  releaseDate: string;
+  popularity: number;
+  url: string;
+}
+
 export interface ProfileTasteResponse {
   user: {
     id: string
