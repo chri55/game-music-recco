@@ -128,7 +128,12 @@ export default function DevMusicDebug() {
                       {g.cover
                         ? <img src={g.cover} alt="" className={styles.dropdownThumb} />
                         : <span className={styles.dropdownThumb} />}
-                      {g.name}
+                      <span>{g.name}</span>
+                      {(g.versionTitle || (g.platforms && g.platforms.length > 0)) && (
+                        <span className={styles.dropdownMeta}>
+                          {[g.versionTitle, g.platforms?.slice(0, 3).join(', ')].filter(Boolean).join(' · ')}
+                        </span>
+                      )}
                     </div>
                   ))}
                 </div>
@@ -271,7 +276,6 @@ export default function DevMusicDebug() {
                     <th>#</th>
                     <th>Name</th>
                     {genreResults.type === 'album' && <th>Artist</th>}
-                    <th>Popularity</th>
                     {genreResults.type === 'artist' && <th>Genres</th>}
                   </tr>
                 </thead>
@@ -281,15 +285,6 @@ export default function DevMusicDebug() {
                       <td className={styles.muted}>{i + 1}</td>
                       <td>{item.name}</td>
                       {genreResults.type === 'album' && <td className={styles.muted}>{item.artist ?? '—'}</td>}
-                      <td>
-                        {item.popularity}
-                        <span className={styles.popularityBar}>
-                          <span
-                            className={styles.popularityFill}
-                            style={{ width: `${item.popularity}%` }}
-                          />
-                        </span>
-                      </td>
                       {genreResults.type === 'artist' && (
                         <td>
                           <div className={styles.genreTagList}>

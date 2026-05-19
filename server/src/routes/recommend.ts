@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import { getTopTracks, getPlaylistTracks, getAlbumTracks, getAlbumInfo, getTopArtists, getSavedAlbumIds, getFollowedArtistIds, searchByGenre } from '../services/spotify.ts';
+import type { Session } from 'express-session';
 import { getAudioFeatures, getAudioFeaturesInBatches } from '../services/reccobeats.ts';
 import { buildTasteProfile } from '../services/tasteProfile.ts';
 import { mapToRawgParams } from '../services/featureMap.ts';
@@ -9,7 +10,7 @@ import { buildReverseMap } from '../services/reverseMap.ts';
 import middleware from '../middleware/index.ts';
 import { RECCOBEATS_LIMIT, RECOMMENDATIONS_DEFAULT, RECOMMENDATIONS_UPPER_LIMIT } from '../types/index.ts';
 import { ALL_SOURCES } from '../../../shared/types.ts';
-import type { GameSource, GameResult, TrackSummary, ArtistResult, AlbumResult, RankedGame } from '../../../shared/types.ts';
+import type { GameSource, GameResult, TrackSummary, ArtistResult, AlbumResult, MusicRecommendResponse, RankedGame } from '../../../shared/types.ts';
 
 // IMDb-style Bayesian weighted rating.
 // m = confidence prior (treat every game as if it starts with m votes at the mean C).
@@ -140,7 +141,7 @@ router.get('/games', ...middleware, async (req, res) => {
 
     const queries = await Promise.allSettled([
       sources.includes('rawg')
-        ? searchRawg({ genres, tags, platforms, releasedAfter, releasedBefore, pageSize: perSource })
+        ? searchRawg({ genres, tags, platforms, releasedAfter, releasedBefore, pageSize: perSource, page: randomInt(1, 3) })
             .then(data => data.results.map((g: any): GameResult => {
               const ratingCount = g.ratings_count ?? 0;
               // Prefer Metacritic (0–100 critic score) when available; fall back to community rating (0–5)
@@ -177,8 +178,9 @@ router.get('/games', ...middleware, async (req, res) => {
       .sort((a, b) => {
         const matchDiff = countMatches(b, matchSet) - countMatches(a, matchSet);
         if (matchDiff !== 0) return matchDiff;
-        return b.popularityScore - a.popularityScore;
-      });
+        return jitter(b.popularityScore) - jitter(a.popularityScore);
+      })
+      .slice(0, count);
 
     // Log any partial failures without killing the response
     queries.forEach((r, i) => {
@@ -206,35 +208,63 @@ function parseGames(raw: unknown): RankedGame[] | null {
   return raw as RankedGame[];
 }
 
-// Builds tiered genre queries from the top 3 seeds:
-//   1 three-genre AND query, 3 two-genre AND pairs, 3 single-genre queries.
-// Runs all in parallel, deduplicates, and returns the full pool.
-// Caller is responsible for filtering and slicing to the desired count.
+function randomInt(min: number, max: number) {
+  return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+function shuffle<T>(arr: T[]): T[] {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = randomInt(0, i);
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function jitter(score: number, factor = 0.10): number {
+  return score * (1 + (Math.random() * 2 - 1) * factor);
+}
+
+// Queries each seed in parallel via a single album+artist Spotify search per seed.
+// Tags each result with which seed matched it, deduplicates artists and albums
+// independently, then shuffles each pool so results vary on each call.
 async function collectByGenres(
-  fetcher: (genres: string[]) => Promise<any[]>,
+  session: Session,
   seeds: string[],
-): Promise<any[]> {
-  const top = seeds.slice(0, 3);
-  const queries: string[][] = [];
-
-  if (top.length === 3) queries.push(top);
-  for (let i = 0; i < top.length; i++)
-    for (let j = i + 1; j < top.length; j++)
-      queries.push([top[i], top[j]]);
-  for (const g of top) queries.push([g]);
-
-  const batches = await Promise.all(queries.map(q => fetcher(q).catch(() => [])));
-  const seen = new Set<string>();
-  const results: any[] = [];
-  for (const batch of batches) {
-    for (const item of batch) {
-      if (!seen.has(item.id)) {
-        seen.add(item.id);
-        results.push(item);
+  tags: string[] = [],
+): Promise<{
+  artists: Array<any & { _matchedGenre: string }>;
+  albums: Array<any & { _matchedGenre: string }>;
+}> {
+  const batches = await Promise.all(
+    seeds.map(async seed => {
+      try {
+        const { artists, albums } = await searchByGenre(session, [seed], 10, randomInt(0, 20), tags);
+        return {
+          artists: artists.map(a => ({ ...a, _matchedGenre: seed })),
+          albums: albums.map(a => ({ ...a, _matchedGenre: seed })),
+        };
+      } catch {
+        return { artists: [] as any[], albums: [] as any[] };
       }
+    })
+  );
+
+  const seenArtists = new Set<string>();
+  const seenAlbums = new Set<string>();
+  const allArtists: Array<any & { _matchedGenre: string }> = [];
+  const allAlbums: Array<any & { _matchedGenre: string }> = [];
+
+  for (const { artists, albums } of batches) {
+    for (const a of artists) {
+      if (!seenArtists.has(a.id)) { seenArtists.add(a.id); allArtists.push(a); }
+    }
+    for (const a of albums) {
+      if (!seenAlbums.has(a.id)) { seenAlbums.add(a.id); allAlbums.push(a); }
     }
   }
-  return results;
+
+  return { artists: shuffle(allArtists), albums: shuffle(allAlbums) };
 }
 
 function buildSeeds(genreSeeds: string[], topArtists: any[]): string[] {
@@ -251,101 +281,67 @@ function buildSeeds(genreSeeds: string[], topArtists: any[]): string[] {
   return [...new Set([...genreSeeds, ...historyTop])];
 }
 
-// POST /recommend/artists
-// body: { games: RankedGame[], includeHistory?: boolean, count?: number }
-router.post('/artists', ...middleware, async (req, res) => {
+// POST /recommend/music
+// body: { games: RankedGame[], includeHistory?: boolean, count?: number, mode?: DiscoveryMode }
+// Returns albums and artists in a single response, both derived from the same per-seed searches.
+router.post('/music', ...middleware, async (req, res) => {
   try {
     const games = parseGames(req.body.games);
     if (!games || games.length === 0) {
       return res.status(400).json({ error: 'games is required (non-empty array)' });
     }
-    const count = Math.min(parseInt(req.body.count) || 10, 40);
+    const count = Math.min(parseInt(req.body.count) || 12, 40);
     const includeHistory = req.body.includeHistory === true;
+    const mode: string = req.body.mode ?? 'default';
+    const spotifyTags = (mode === 'new' || mode === 'hipster') ? [mode] : [];
 
-    const { genreSeeds } = buildReverseMap(games);
-    console.log('[/recommend/artists] genre seeds:', genreSeeds.slice(0, 8));
+    const { genreSeeds, matchedTags } = buildReverseMap(games);
+    console.log('[/recommend/music] genre seeds:', genreSeeds.slice(0, 8), 'matched tags:', matchedTags.slice(0, 6), 'mode:', mode);
 
-    const [followedIds, topArtistResults] = await Promise.all([
+    const [followedIds, savedAlbumIds, topArtistResults] = await Promise.all([
       getFollowedArtistIds(req.session),
-      getTopArtists(req.session, 'long_term', 50),
+      getSavedAlbumIds(req.session),
+      includeHistory ? getTopArtists(req.session, 'long_term', 50) : Promise.resolve([]),
     ]);
     const topArtistIds = new Set((topArtistResults as any[]).map((a: any) => a.id));
-    const excludeIds = new Set([...followedIds, ...topArtistIds]);
+    const excludeArtistIds = new Set([...followedIds, ...topArtistIds]);
 
     const seeds = includeHistory
       ? buildSeeds(genreSeeds, topArtistResults as any[])
       : genreSeeds;
 
-    const raw = await collectByGenres(
-      genres => searchByGenre(req.session, genres, 'artist', 5),
-      seeds,
-    );
+    const { artists: rawArtists, albums: rawAlbums } = await collectByGenres(req.session, seeds, spotifyTags);
 
-    const artists: ArtistResult[] = raw
-      .filter((a: any) => !excludeIds.has(a.id))
-      .sort((a: any, b: any) => b.popularity - a.popularity)
+    const artists: ArtistResult[] = rawArtists
+      .filter((a: any) => !excludeArtistIds.has(a.id))
       .slice(0, count)
       .map((a: any): ArtistResult => ({
         id: a.id,
         name: a.name,
         image: a.images?.[0]?.url ?? null,
         genres: a.genres ?? [],
-        popularity: a.popularity,
         url: a.external_urls?.spotify ?? '',
+        matchedGenre: a._matchedGenre ?? '',
       }));
 
-    console.log(`[/recommend/artists] returning ${artists.length} artists`);
-    res.json(artists);
-  } catch (err) {
-    console.error(err);
-    res.status(500).json({ error: (err as Error).message });
-  }
-});
-
-// POST /recommend/albums
-// body: { games: RankedGame[], includeHistory?: boolean, count?: number }
-router.post('/albums', ...middleware, async (req, res) => {
-  try {
-    const games = parseGames(req.body.games);
-    if (!games || games.length === 0) {
-      return res.status(400).json({ error: 'games is required (non-empty array)' });
-    }
-    const count = Math.min(parseInt(req.body.count) || 10, 40);
-    const includeHistory = req.body.includeHistory === true;
-
-    const { genreSeeds } = buildReverseMap(games);
-    console.log('[/recommend/albums] genre seeds:', genreSeeds.slice(0, 8));
-
-    const [savedAlbumIds, topArtistResults] = await Promise.all([
-      getSavedAlbumIds(req.session),
-      includeHistory ? getTopArtists(req.session, 'medium_term', 10) : Promise.resolve([]),
-    ]);
-
-    const seeds = includeHistory
-      ? buildSeeds(genreSeeds, topArtistResults as any[])
-      : genreSeeds;
-
-    const raw = await collectByGenres(
-      genres => searchByGenre(req.session, genres, 'album', 5),
-      seeds,
-    );
-
-    const albums: AlbumResult[] = raw
+    const albums: AlbumResult[] = rawAlbums
       .filter((a: any) => !savedAlbumIds.has(a.id))
-      .sort((a: any, b: any) => b.popularity - a.popularity)
       .slice(0, count)
       .map((a: any): AlbumResult => ({
         id: a.id,
         name: a.name,
         artist: (a.artists ?? []).map((x: any) => x.name).join(', '),
+        artistUrl: a.artists?.[0]?.external_urls?.spotify ?? null,
         image: a.images?.[0]?.url ?? null,
         releaseDate: a.release_date ?? '',
-        popularity: a.popularity,
         url: a.external_urls?.spotify ?? '',
+        matchedGenre: a._matchedGenre ?? '',
+        totalTracks: a.total_tracks ?? undefined,
       }));
 
-    console.log(`[/recommend/albums] returning ${albums.length} albums`);
-    res.json(albums);
+    console.log(`[/recommend/music] ${artists.length} artists, ${albums.length} albums`);
+    const response: MusicRecommendResponse = { genreSeeds: seeds.slice(0, 8), matchedTags: matchedTags.slice(0, 8), artists, albums };
+    res.json(response);
   } catch (err) {
     console.error(err);
     res.status(500).json({ error: (err as Error).message });

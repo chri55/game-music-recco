@@ -427,25 +427,26 @@ export async function searchGames(options: IgdbSearchOptions): Promise<GameResul
   }
 
   // Run tiered queries: all top picks → any n-1 → … → any 1, deduplicating across tiers.
+  // Fetch 2× count to give the caller a wider pool to sample from non-deterministically.
+  const target = count * 2;
   const tiers = tierConditions(items);
   const seen = new Set<number>();
   const games: GameResult[] = [];
 
   for (const tierCondition of tiers) {
-    if (games.length >= count) break;
-    // Fetch a little extra to absorb cross-tier duplicates
-    const needed = count - games.length;
+    if (games.length >= target) break;
+    const needed = target - games.length;
     const batch = await fetchTier(tierCondition, needed + 5);
     for (const g of batch) {
       if (!seen.has(g.id)) {
         seen.add(g.id);
         games.push(g);
-        if (games.length >= count) break;
+        if (games.length >= target) break;
       }
     }
   }
 
-  const result = games.slice(0, count);
+  const result = games.slice(0, target);
 
   // Inject matched targeted-genre names into themeTags — they're treated as themes
   // in display and scoring, just queried via genres= in IGDB.
@@ -471,16 +472,20 @@ import type { GameInfo } from '../../../shared/types.ts';
 const IGDB_MAIN_GAME_TYPES = [0, 2, 4, 8, 9, 10, 11];
 
 export async function searchGameInfo(name: string): Promise<GameInfo[]> {
+  const SEARCH_MAIN_AND_REMAKES = [0, 8, 9, 11];
   const query = `
     search "${name.replace(/"/g, '')}";
-    fields name, cover.url, genres.id, genres.name, themes.id, themes.name, keywords.id, keywords.name;
-    where game_type = (${IGDB_MAIN_GAME_TYPES.join(',')});
-    limit 5;
+    fields name, version_title, platforms.abbreviation, cover.url,
+           genres.id, genres.name, themes.id, themes.name, keywords.id, keywords.name;
+    where game_type = (${SEARCH_MAIN_AND_REMAKES.join(',')});
+    limit 8;
   `;
   const results = await igdbFetch('/games', query);
   return results.map((g: any): GameInfo => ({
     id: g.id,
     name: g.name,
+    versionTitle: g.version_title ?? undefined,
+    platforms: (g.platforms ?? []).map((p: any) => p.abbreviation).filter(Boolean),
     cover: g.cover?.url ? `https:${g.cover.url.replace('t_thumb', 't_cover_big')}` : null,
     source: 'igdb',
     genres: (g.genres ?? []).map((x: any) => ({ id: x.id, name: x.name })),

@@ -136,6 +136,7 @@ export interface GameSearchOptions {
   releasedAfter?: string;    // YYYY-MM-DD
   releasedBefore?: string;   // YYYY-MM-DD
   pageSize?: number;
+  page?: number;             // 1-indexed; varies results without changing ordering
 }
 
 export async function searchGames(options: GameSearchOptions) {
@@ -148,6 +149,7 @@ export async function searchGames(options: GameSearchOptions) {
     releasedAfter,
     releasedBefore,
     pageSize = 10,
+    page = 1,
   } = options;
 
   const filteredGenres = genres.filter(g => !excludeGenres.includes(g));
@@ -158,6 +160,7 @@ export async function searchGames(options: GameSearchOptions) {
     page_size: String(pageSize),
   };
 
+  if (page > 1) params.page = String(page);
   if (filteredGenres.length) params.genres = filteredGenres.join(',');
   if (filteredTags.length) params.tags = filteredTags.join(',');
 

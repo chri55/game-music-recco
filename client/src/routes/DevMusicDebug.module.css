@@ -91,6 +91,13 @@
   background: var(--color-primary-bg);
 }
 
+.dropdownMeta {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  margin-left: auto;
+  white-space: nowrap;
+}
+
 .dropdownThumb {
   width: 28px;
   height: 28px;

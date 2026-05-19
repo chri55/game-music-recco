@@ -30,11 +30,11 @@ const THEME_MAPPINGS: Record<string, ThemeMapping> = {
   'Stealth':         { genres: ['ambient', 'dark ambient', 'trip-hop'],          audio: { energy: 0.25, valence: 0.30, tempo: 0.25, instrumentalness: 0.90 } },
   'Party':           { genres: ['dance pop', 'edm', 'electro house'],            audio: { energy: 0.80, valence: 0.80, danceability: 0.85, instrumentalness: 0.2 } },
   'Comedy':          { genres: ['pop', 'indie pop', 'funk'],                     audio: { energy: 0.65, valence: 0.85, danceability: 0.70 } },
-  'Kids':            { genres: ['children\'s music', 'pop', 'indie pop'],        audio: { energy: 0.55, valence: 0.85, tempo: 0.50 } },
-  'Fantasy':         { genres: ['orchestral', 'epic orchestral', 'neoclassical'],audio: { energy: 0.60, valence: 0.60, instrumentalness: 0.80, tempo: 0.55 } },
+  'Kids':            { genres: ['pop', 'children\'s music','indie pop'],        audio: { energy: 0.55, valence: 0.85, tempo: 0.50 } },
+  'Fantasy':         { genres: ['folk'],                                         audio: { energy: 0.60, valence: 0.60, instrumentalness: 0.80, tempo: 0.55 } },
   'Science Fiction': { genres: ['synthwave', 'synth-pop', 'ambient'],            audio: { energy: 0.60, valence: 0.50, acousticness: 0.10, instrumentalness: 0.70 } },
-  'Open World':      { genres: ['ambient', 'orchestral', 'new age'],             audio: { energy: 0.50, valence: 0.60, instrumentalness: 0.75, tempo: 0.45 } },
-  'Historical':      { genres: ['orchestral', 'classical', 'neoclassical'],      audio: { energy: 0.45, valence: 0.55, acousticness: 0.70, instrumentalness: 0.85 } },
+  'Open World':      { genres: ['ambient', 'post-rock', 'new age'],              audio: { energy: 0.50, valence: 0.60, instrumentalness: 0.75, tempo: 0.45 } },
+  'Historical':      { genres: ['classical', 'neoclassical', 'baroque'],         audio: { energy: 0.45, valence: 0.55, acousticness: 0.70, instrumentalness: 0.85 } },
   'Sandbox':         { genres: ['ambient', 'indie', 'folk'],                     audio: { energy: 0.45, valence: 0.65, instrumentalness: 0.65, tempo: 0.40 } },
   'Business':        { genres: ['jazz', 'bossa nova', 'ambient'],                audio: { energy: 0.40, valence: 0.60, instrumentalness: 0.60, tempo: 0.40 } },
   'Drama':           { genres: ['singer-songwriter', 'indie', 'folk'],           audio: { energy: 0.40, valence: 0.40, instrumentalness: 0.30 } },
@@ -44,9 +44,9 @@ const THEME_MAPPINGS: Record<string, ThemeMapping> = {
   'Music':           { genres: ['dance', 'dance pop', 'pop'],                    audio: { energy: 0.70, valence: 0.70, danceability: 0.85 } },
   'Racing':          { genres: ['drum and bass', 'hardstyle', 'electro'],        audio: { energy: 0.88, valence: 0.60, tempo: 0.90, instrumentalness: 0.55 } },
   'Fighting':        { genres: ['hip-hop', 'hard rock', 'power metal'],          audio: { energy: 0.85, valence: 0.45, tempo: 0.72, instrumentalness: 0.55 } },
-  'Card & Board Game':  { genres: ['jazz', 'classical', 'ambient'],              audio: { energy: 0.25, valence: 0.60, tempo: 0.25, instrumentalness: 0.80 } },
+  'Card & Board Game':  { genres: ['jazz', 'classical', 'orchestral'],           audio: { energy: 0.25, valence: 0.60, tempo: 0.25, instrumentalness: 0.80 } },
   'Visual Novel':    { genres: ['anime', 'j-pop', 'singer-songwriter'],          audio: { energy: 0.35, valence: 0.55, instrumentalness: 0.30 } },
-  'Tactical':        { genres: ['orchestral', 'ambient', 'classical'],           audio: { energy: 0.30, valence: 0.40, tempo: 0.25, instrumentalness: 0.85 } },
+  'Tactical':        { genres: ['dark ambient', 'ambient', 'classical'],         audio: { energy: 0.30, valence: 0.40, tempo: 0.25, instrumentalness: 0.85 } },
 
   // ── Common IGDB keywords ──────────────────────────────────────────
   'soulslike':            { genres: ['doom metal', 'dark ambient', 'post-rock'],    audio: { energy: 0.55, valence: 0.20, tempo: 0.40, instrumentalness: 0.80 } },
@@ -64,12 +64,12 @@ const THEME_MAPPINGS: Record<string, ThemeMapping> = {
   'walking simulator':    { genres: ['ambient', 'new age', 'post-rock'],            audio: { energy: 0.20, valence: 0.50, tempo: 0.15, instrumentalness: 0.95 } },
   'space opera':          { genres: ['orchestral', 'epic orchestral', 'ambient'],   audio: { energy: 0.65, valence: 0.55, instrumentalness: 0.80 } },
   'narrative':            { genres: ['singer-songwriter', 'indie', 'folk'],         audio: { energy: 0.40, valence: 0.55, instrumentalness: 0.30 } },
-  'jrpg':                 { genres: ['anime', 'orchestral', 'j-pop'],               audio: { energy: 0.55, valence: 0.60, instrumentalness: 0.60 } },
+  'jrpg':                 { genres: ['anime', 'j-pop', 'j-rock'],                   audio: { energy: 0.55, valence: 0.60, instrumentalness: 0.60 } },
   'local co-op':          { genres: ['pop', 'funk', 'dance'],                       audio: { energy: 0.70, valence: 0.80, danceability: 0.75 } },
   'farming':              { genres: ['folk', 'indie folk', 'acoustic'],             audio: { energy: 0.35, valence: 0.75, acousticness: 0.75, tempo: 0.35 } },
   'cyberpunk':            { genres: ['synthwave', 'industrial', 'electro'],         audio: { energy: 0.75, valence: 0.40, acousticness: 0.05, instrumentalness: 0.60 } },
   'post-apocalyptic':     { genres: ['doom metal', 'dark ambient', 'industrial'],   audio: { energy: 0.55, valence: 0.20, instrumentalness: 0.70 } },
-  'turn-based':           { genres: ['classical', 'ambient', 'orchestral'],         audio: { energy: 0.30, valence: 0.50, tempo: 0.25, instrumentalness: 0.80 } },
+  'turn-based':           { genres: ['classical', 'ambient', 'neoclassical'],       audio: { energy: 0.30, valence: 0.50, tempo: 0.25, instrumentalness: 0.80 } },
   'tower defense':        { genres: ['chiptune', 'ambient', 'synth-pop'],           audio: { energy: 0.50, valence: 0.55, instrumentalness: 0.75 } },
   'city builder':         { genres: ['ambient', 'jazz', 'classical'],               audio: { energy: 0.35, valence: 0.65, instrumentalness: 0.70, tempo: 0.30 } },
 };
@@ -88,7 +88,8 @@ export interface GameInput {
 }
 
 export interface ReverseMapResult {
-  genreSeeds: string[]; // ranked Spotify genre search terms
+  genreSeeds: string[];   // ranked Spotify genre search terms
+  matchedTags: string[];  // IGDB theme/genre/keyword names that had a mapping
   audioTarget: AudioTarget;
 }
 
@@ -96,9 +97,10 @@ export interface ReverseMapResult {
 // Rank 1 = weight N, rank N = weight 1.  All three tag arrays are scored.
 export function buildReverseMap(games: GameInput[]): ReverseMapResult {
   const n = games.length;
-  if (n === 0) return { genreSeeds: [], audioTarget: {} };
+  if (n === 0) return { genreSeeds: [], matchedTags: [], audioTarget: {} };
 
   const genreWeights = new Map<string, number>();
+  const tagWeights = new Map<string, number>();
   const audioSums: Record<string, number> = {};
   const audioCounts: Record<string, number> = {};
 
@@ -109,6 +111,8 @@ export function buildReverseMap(games: GameInput[]): ReverseMapResult {
     for (const tag of tags) {
       const mapping = THEME_MAPPINGS[tag];
       if (!mapping) continue;
+
+      tagWeights.set(tag, (tagWeights.get(tag) ?? 0) + weight);
 
       for (const genre of mapping.genres) {
         genreWeights.set(genre, (genreWeights.get(genre) ?? 0) + weight);
@@ -127,6 +131,10 @@ export function buildReverseMap(games: GameInput[]): ReverseMapResult {
     .sort((a, b) => b[1] - a[1])
     .map(([slug]) => slug);
 
+  const matchedTags = [...tagWeights.entries()]
+    .sort((a, b) => b[1] - a[1])
+    .map(([tag]) => tag);
+
   const audioTarget: AudioTarget = {};
   for (const key of AUDIO_KEYS) {
     if (audioCounts[key]) {
@@ -134,7 +142,7 @@ export function buildReverseMap(games: GameInput[]): ReverseMapResult {
     }
   }
 
-  return { genreSeeds, audioTarget };
+  return { genreSeeds, matchedTags, audioTarget };
 }
 
 // k-combinations helper (shared logic with IGDB tiered search)

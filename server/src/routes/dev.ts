@@ -147,7 +147,8 @@ router.get('/genre-search', ...middleware, async (req, res) => {
   const type = (req.query.type as string) === 'album' ? 'album' : 'artist';
   if (!genre) return res.status(400).json({ error: 'genre param required' });
   try {
-    const items = await searchByGenre(req.session, genre, type as 'artist' | 'album', 10);
+    const results = await searchByGenre(req.session, genre, 10);
+    const items = type === 'artist' ? results.artists : results.albums;
     res.json({
       genre,
       type,
@@ -155,9 +156,8 @@ router.get('/genre-search', ...middleware, async (req, res) => {
       items: items.map((x: any) => ({
         id: x.id,
         name: x.name,
-        popularity: x.popularity,
-        genres: x.genres,          // artists have genres; albums don't
-        artist: x.artists?.[0]?.name, // albums have artists
+        genres: x.genres,
+        artist: x.artists?.[0]?.name,
       })),
     });
   } catch (err: any) {

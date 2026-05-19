@@ -12,8 +12,6 @@ async function spotifyFetch(session: SpotifySession, path: string, options: Requ
     await refreshAccessToken(session);
   }
 
-  console.log({path})
-
   const res = await fetch(`${SPOTIFY_API}${path}`, {
     ...options,
     headers: {
@@ -21,8 +19,6 @@ async function spotifyFetch(session: SpotifySession, path: string, options: Requ
       ...(options.headers as Record<string, string>),
     },
   });
-
-  console.log({res})
 
   if (!res.ok) {
     const body = await res.json().catch(() => ({}));
@@ -173,13 +169,19 @@ export async function getFollowedArtistIds(session: SpotifySession): Promise<Set
 export async function searchByGenre(
   session: SpotifySession,
   genres: string | string[],
-  type: 'artist' | 'album',
-  limit = 20,
-): Promise<any[]> {
+  limit = 10,
+  offset = 0,
+  tags: string[] = [],
+): Promise<{ artists: any[]; albums: any[] }> {
   const list = Array.isArray(genres) ? genres : [genres];
-  const q = encodeURIComponent(list.map(g => `genre=${g}`).join(' '));
-  const data = await spotifyFetch(session, `/search?q=${q}&type=${type}&limit=${limit}&market=US`);
-  return (data[`${type}s`]?.items ?? []) as any[];
+  const genreStr = `genre=${list.join(',')}`;
+  const tagStr = tags.map(t => `tag:${t}`).join(' ');
+  const q = encodeURIComponent([genreStr, tagStr].filter(Boolean).join('&')).replaceAll('%20', '+');
+  const data = await spotifyFetch(session, `/search?q=${q}&type=album,artist&limit=${limit}&offset=${offset}`);
+  return {
+    artists: data.artists?.items ?? [],
+    albums: data.albums?.items ?? [],
+  };
 }
 
 export async function searchSpotify(session: SpotifySession, query: string) {

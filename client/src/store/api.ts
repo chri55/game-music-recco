@@ -1,10 +1,11 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
-import type { ProfileTasteResponse, RecommendGamesResponse, DevAnalysisResponse, DevScoreResponse, GameInfo, SpotifySearchResult, TasteProfile, ArtistResult, AlbumResult, RankedGame, MusicSeedsResponse, GenreSearchResponse } from '@game-music-rec/shared';
+import type { ProfileTasteResponse, RecommendGamesResponse, DevAnalysisResponse, DevScoreResponse, GameInfo, SpotifySearchResult, TasteProfile, MusicRecommendResponse, RankedGame, MusicSeedsResponse, GenreSearchResponse, DiscoveryMode } from '@game-music-rec/shared';
 
 export interface MusicRecommendParams {
   games: RankedGame[];
   includeHistory?: boolean;
   count?: number;
+  mode?: DiscoveryMode;
 }
 
 export interface RecommendGamesParams {
@@ -83,18 +84,11 @@ export const api = createApi({
       query: ({ genre, type }) =>
         `/dev/genre-search?genre=${encodeURIComponent(genre)}&type=${type}`,
     }),
-    getArtistRecommendations: builder.query<ArtistResult[], MusicRecommendParams>({
-      query: ({ games, includeHistory = false, count = 10 }) => ({
-        url: '/recommend/artists',
+    getMusicRecommendations: builder.query<MusicRecommendResponse, MusicRecommendParams>({
+      query: ({ games, includeHistory = false, count = 12, mode = 'default' }) => ({
+        url: '/recommend/music',
         method: 'POST',
-        body: { games, includeHistory, count },
-      }),
-    }),
-    getAlbumRecommendations: builder.query<AlbumResult[], MusicRecommendParams>({
-      query: ({ games, includeHistory = false, count = 10 }) => ({
-        url: '/recommend/albums',
-        method: 'POST',
-        body: { games, includeHistory, count },
+        body: { games, includeHistory, count, mode },
       }),
     }),
   }),
@@ -111,8 +105,7 @@ export const {
   useLazyGetSpotifySearchQuery,
   useGetDevScoreQuery,
   useLazySearchGameQuery,
-  useLazyGetArtistRecommendationsQuery,
-  useLazyGetAlbumRecommendationsQuery,
+  useLazyGetMusicRecommendationsQuery,
   useLazyGetMusicSeedsQuery,
   useLazyGetGenreSearchQuery,
 } = api;

@@ -1,6 +1,6 @@
 import { useState, useRef } from 'react'
-import type { ArtistResult, AlbumResult, GameInfo, RankedGame } from '@game-music-rec/shared'
-import { useLazySearchGameQuery, useLazyGetArtistRecommendationsQuery, useLazyGetAlbumRecommendationsQuery } from '../store/api'
+import type { ArtistResult, AlbumResult, GameInfo, RankedGame, DiscoveryMode, MusicRecommendResponse } from '@game-music-rec/shared'
+import { useLazySearchGameQuery, useLazyGetMusicRecommendationsQuery } from '../store/api'
 import styles from './MusicRecommendations.module.css'
 
 function gameInfoToRanked(game: GameInfo, rank: number): RankedGame {
@@ -14,6 +14,26 @@ function gameInfoToRanked(game: GameInfo, rank: number): RankedGame {
   }
 }
 
+function genreHue(genre: string): number {
+  let hash = 0
+  for (let i = 0; i < genre.length; i++) {
+    hash = genre.charCodeAt(i) + ((hash << 5) - hash)
+  }
+  return Math.abs(hash) % 360
+}
+
+function genreTagStyle(genre: string): React.CSSProperties {
+  const hue = genreHue(genre)
+  return {
+    background: `hsl(${hue}, 35%, 18%)`,
+    color: `hsl(${hue}, 70%, 72%)`,
+  }
+}
+
+function GenreTag({ genre }: { genre: string }) {
+  return <span className={styles.genreTag} style={genreTagStyle(genre)}>{genre}</span>
+}
+
 function ArtistCard({ artist }: { artist: ArtistResult }) {
   return (
     <a href={artist.url} target="_blank" rel="noreferrer" className={styles.card}>
@@ -22,10 +42,15 @@ function ArtistCard({ artist }: { artist: ArtistResult }) {
         : <div className={styles.cardImagePlaceholder}>♪</div>}
       <div className={styles.cardBody}>
         <div className={styles.cardName}>{artist.name}</div>
+        {artist.matchedGenre && (
+          <div className={styles.cardMatchedGenre}>
+            <GenreTag genre={artist.matchedGenre} />
+          </div>
+        )}
         {artist.genres.length > 0 && (
           <div className={styles.cardGenres}>
-            {artist.genres.slice(0, 4).map(g => (
-              <span key={g} className={styles.genreTag}>{g}</span>
+            {artist.genres.slice(0, 3).map(g => (
+              <span key={g} className={styles.cardGenreText}>{g}</span>
             ))}
           </div>
         )}
@@ -43,7 +68,26 @@ function AlbumCard({ album }: { album: AlbumResult }) {
         : <div className={styles.cardImagePlaceholder}>♫</div>}
       <div className={styles.cardBody}>
         <div className={styles.cardName}>{album.name}</div>
-        <div className={styles.cardSub}>{album.artist}{year ? ` · ${year}` : ''}</div>
+        <div className={styles.cardSub}>
+          {album.artistUrl
+            ? <a
+                href={album.artistUrl}
+                target="_blank"
+                rel="noreferrer"
+                className={styles.artistLink}
+                onClick={e => e.stopPropagation()}
+              >{album.artist}</a>
+            : album.artist}
+          {year && <span> · {year}</span>}
+        </div>
+        {album.matchedGenre && (
+          <div className={styles.cardMatchedGenre}>
+            <GenreTag genre={album.matchedGenre} />
+          </div>
+        )}
+        {album.totalTracks != null && (
+          <div className={styles.cardMeta}>{album.totalTracks} tracks</div>
+        )}
       </div>
     </a>
   )
@@ -54,18 +98,19 @@ export default function MusicRecommendations() {
   const [searchResults, setSearchResults] = useState<GameInfo[]>([])
   const [showDropdown, setShowDropdown] = useState(false)
   const [rankedGames, setRankedGames] = useState<RankedGame[]>([])
-  // covers are display-only and not sent to the backend
   const [covers, setCovers] = useState<Record<number, string | null>>({})
   const [includeHistory, setIncludeHistory] = useState(false)
+  const [mode, setMode] = useState<DiscoveryMode>('default')
   const [dragIndex, setDragIndex] = useState<number | null>(null)
   const [dragOverIndex, setDragOverIndex] = useState<number | null>(null)
+  const [results, setResults] = useState<MusicRecommendResponse | null>(null)
+  const [activeTab, setActiveTab] = useState<'albums' | 'artists'>('albums')
+  const [isLoading, setIsLoading] = useState(false)
+  const [error, setError] = useState<string | null>(null)
   const searchTimeout = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   const [searchGame] = useLazySearchGameQuery()
-  const [fetchArtists, { data: artists, isFetching: artistsFetching, error: artistsError }] =
-    useLazyGetArtistRecommendationsQuery()
-  const [fetchAlbums, { data: albums, isFetching: albumsFetching, error: albumsError }] =
-    useLazyGetAlbumRecommendationsQuery()
+  const [fetchMusic] = useLazyGetMusicRecommendationsQuery()
 
   function handleSearchChange(e: React.ChangeEvent<HTMLInputElement>) {
     const val = e.target.value
@@ -103,9 +148,7 @@ export default function MusicRecommendations() {
     setCovers(prev => { const next = { ...prev }; delete next[igdbId]; return next })
   }
 
-  function onDragStart(index: number) {
-    setDragIndex(index)
-  }
+  function onDragStart(index: number) { setDragIndex(index) }
 
   function onDragOver(e: React.DragEvent, index: number) {
     e.preventDefault()
@@ -128,18 +171,21 @@ export default function MusicRecommendations() {
     setDragOverIndex(null)
   }
 
-  function findArtists() {
+  async function findMusic() {
     if (!rankedGames.length) return
-    fetchArtists({ games: rankedGames, includeHistory, count: 12 })
+    setResults(null)
+    setError(null)
+    setIsLoading(true)
+    setActiveTab('albums')
+    try {
+      const data = await fetchMusic({ games: rankedGames, includeHistory, count: 12, mode }).unwrap()
+      setResults(data)
+    } catch (err: any) {
+      setError(err?.data?.error ?? 'Unknown error')
+    } finally {
+      setIsLoading(false)
+    }
   }
-
-  function findAlbums() {
-    if (!rankedGames.length) return
-    fetchAlbums({ games: rankedGames, includeHistory, count: 12 })
-  }
-
-  const hasResults = (artists && artists.length > 0) || (albums && albums.length > 0)
-  const isLoading = artistsFetching || albumsFetching
 
   return (
     <div className={styles.page}>
@@ -167,7 +213,14 @@ export default function MusicRecommendations() {
                   {game.cover
                     ? <img src={game.cover} alt={game.name} className={styles.searchResultThumb} />
                     : <div className={styles.searchResultThumbPlaceholder} />}
-                  {game.name}
+                  <div className={styles.searchResultInfo}>
+                    <span className={styles.searchResultName}>{game.name}</span>
+                    {(game.versionTitle || (game.platforms && game.platforms.length > 0)) && (
+                      <span className={styles.searchResultMeta}>
+                        {[game.versionTitle, game.platforms?.slice(0, 3).join(', ')].filter(Boolean).join(' · ')}
+                      </span>
+                    )}
+                  </div>
                 </div>
               ))}
             </div>
@@ -210,20 +263,35 @@ export default function MusicRecommendations() {
           Narrow using my listen history
         </label>
 
+        <div className={styles.modeGroup}>
+          <span className={styles.modeLabel}>Mode</span>
+          <div className={styles.modeOptions}>
+            {([
+              ['default', 'Default'],
+              ['new',     'New releases'],
+              ['hipster', 'Hipster'],
+            ] as [DiscoveryMode, string][]).map(([value, label]) => (
+              <label key={value} className={styles.modeOption}>
+                <input
+                  type="radio"
+                  name="mode"
+                  value={value}
+                  checked={mode === value}
+                  onChange={() => setMode(value)}
+                />
+                {label}
+              </label>
+            ))}
+          </div>
+        </div>
+
         <div className={styles.buttonRow}>
           <button
             className={styles.findButton}
-            onClick={findArtists}
-            disabled={rankedGames.length === 0 || artistsFetching}
+            onClick={findMusic}
+            disabled={rankedGames.length === 0 || isLoading}
           >
-            {artistsFetching ? 'Finding…' : 'Artists'}
-          </button>
-          <button
-            className={[styles.findButton, styles.secondary].join(' ')}
-            onClick={findAlbums}
-            disabled={rankedGames.length === 0 || albumsFetching}
-          >
-            {albumsFetching ? 'Finding…' : 'Albums'}
+            {isLoading ? 'Finding…' : 'Find music'}
           </button>
         </div>
       </aside>
@@ -231,41 +299,66 @@ export default function MusicRecommendations() {
       <main className={styles.main}>
         <h1 className={styles.pageTitle}>Music recommendations</h1>
 
-        {!hasResults && !isLoading && (
+        {!results && !isLoading && !error && (
           <p className={styles.hint}>
-            Search for games you love, rank them, and find artists and albums that match their vibe.
+            Search for games you love, rank them, and find albums and artists that match their vibe.
             Games at the top carry more weight.
           </p>
         )}
 
-        {artistsError && (
-          <p className={styles.errorText}>
-            Could not load artists: {(artistsError as any)?.data?.error ?? 'Unknown error'}
-          </p>
-        )}
+        {isLoading && <p className={styles.loadingText}>Finding music…</p>}
 
-        {artists && artists.length > 0 && (
-          <section className={styles.section}>
-            <h2 className={styles.sectionTitle}>Artists</h2>
-            <div className={styles.grid}>
-              {artists.map(artist => <ArtistCard key={artist.id} artist={artist} />)}
+        {error && <p className={styles.errorText}>Could not load results: {error}</p>}
+
+        {results && (
+          <>
+            <div className={styles.seedsBanner}>
+              {results.matchedTags.length > 0 && (
+                <div className={styles.seedsRow}>
+                  <span className={styles.seedsLabel}>From your games</span>
+                  <div className={styles.seedsList}>
+                    {results.matchedTags.slice(0, 6).map(tag => (
+                      <span key={tag} className={styles.matchedTag}>{tag}</span>
+                    ))}
+                  </div>
+                </div>
+              )}
+              <div className={styles.seedsRow}>
+                <span className={styles.seedsLabel}>Searching for</span>
+                <div className={styles.seedsList}>
+                  {results.genreSeeds.slice(0, 6).map(seed => (
+                    <GenreTag key={seed} genre={seed} />
+                  ))}
+                </div>
+              </div>
             </div>
-          </section>
-        )}
 
-        {albumsError && (
-          <p className={styles.errorText}>
-            Could not load albums: {(albumsError as any)?.data?.error ?? 'Unknown error'}
-          </p>
-        )}
-
-        {albums && albums.length > 0 && (
-          <section className={styles.section}>
-            <h2 className={styles.sectionTitle}>Albums</h2>
-            <div className={styles.grid}>
-              {albums.map(album => <AlbumCard key={album.id} album={album} />)}
+            <div className={styles.tabs}>
+              <button
+                className={[styles.tab, activeTab === 'albums' ? styles.tabActive : ''].filter(Boolean).join(' ')}
+                onClick={() => setActiveTab('albums')}
+              >
+                Albums
+                <span className={styles.tabCount}>{results.albums.length}</span>
+              </button>
+              <button
+                className={[styles.tab, activeTab === 'artists' ? styles.tabActive : ''].filter(Boolean).join(' ')}
+                onClick={() => setActiveTab('artists')}
+              >
+                Artists
+                <span className={styles.tabCount}>{results.artists.length}</span>
+              </button>
             </div>
-          </section>
+
+            <section className={styles.section}>
+              <div className={styles.grid}>
+                {activeTab === 'albums'
+                  ? results.albums.map(album => <AlbumCard key={album.id} album={album} />)
+                  : results.artists.map(artist => <ArtistCard key={artist.id} artist={artist} />)
+                }
+              </div>
+            </section>
+          </>
         )}
       </main>
     </div>

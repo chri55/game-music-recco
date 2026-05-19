@@ -72,6 +72,8 @@ export interface ScorerEntry {
 export interface GameInfo {
   id: number
   name: string
+  versionTitle?: string
+  platforms?: string[]
   cover: string | null
   source: 'igdb' | 'rawg'
   genres: Array<{ id?: number; name: string; slug?: string }>
@@ -125,7 +127,6 @@ export interface MusicSeedsResponse {
 export interface GenreSearchItem {
   id: string;
   name: string;
-  popularity: number;
   genres?: string[];   // artists
   artist?: string;     // albums
 }
@@ -151,19 +152,30 @@ export interface ArtistResult {
   name: string;
   image: string | null;
   genres: string[];
-  popularity: number;
   url: string;
+  matchedGenre: string;
 }
 
 export interface AlbumResult {
   id: string;
   name: string;
   artist: string;
+  artistUrl: string | null;
   image: string | null;
   releaseDate: string;
-  popularity: number;
   url: string;
+  matchedGenre: string;
+  totalTracks?: number;
 }
+
+export interface MusicRecommendResponse {
+  genreSeeds: string[];
+  matchedTags: string[];
+  artists: ArtistResult[];
+  albums: AlbumResult[];
+}
+
+export type DiscoveryMode = 'default' | 'new' | 'hipster';
 
 export interface ProfileTasteResponse {
   user: {
