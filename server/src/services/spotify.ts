@@ -34,19 +34,17 @@ async function spotifyFetch(session: SpotifySession, path: string, options: Requ
 
 
 async function refreshAccessToken(session: SpotifySession) {
+  // Tokens were issued via PKCE (public-client flow), so the refresh must
+  // use client_id in the body — no client_secret / Basic auth header.
   const body = new URLSearchParams({
     grant_type: 'refresh_token',
     refresh_token: session.refreshToken ?? '',
+    client_id: process.env.SPOTIFY_CLIENT_ID as string,
   });
-
-  const credentials = Buffer.from(
-    `${process.env.SPOTIFY_CLIENT_ID}:${process.env.SPOTIFY_CLIENT_SECRET}`
-  ).toString('base64');
 
   const res = await fetch('https://accounts.spotify.com/api/token', {
     method: 'POST',
     headers: {
-      'Authorization': `Basic ${credentials}`,
       'Content-Type': 'application/x-www-form-urlencoded',
     },
     body,
