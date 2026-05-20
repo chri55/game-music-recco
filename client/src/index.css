@@ -15,10 +15,10 @@
 
   /* Text */
   --color-text: rgba(255, 255, 255, 0.87);
-  --color-text-muted: #999;
+  --color-text-muted: #aaa;
   --color-text-label: #bbb;
   --color-text-light: #aaa;
-  --color-text-faint: #666;
+  --color-text-faint: #888;
   --color-text-section: #aaa;
 
   /* Surfaces & borders */
@@ -130,3 +130,12 @@ input, select {
 a { color: inherit; text-decoration: none; }
 
 img { max-width: 100%; display: block; }
+
+/* ─── Focus visibility ────────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* ─── Placeholder contrast ────────────────────────────────────────── */
+::placeholder { color: var(--color-text-faint); opacity: 1; }

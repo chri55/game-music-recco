@@ -66,8 +66,8 @@
 /* Outline — keyword tags */
 .tagKeyword {
   background: transparent;
-  color: #888;
-  border: 1px solid #ccc;
+  color: var(--color-text-muted);
+  border: 1px solid var(--color-border);
 }
 
 .sourceLink {
