@@ -3,22 +3,24 @@ config({ path: new URL('../../.env', import.meta.url).pathname });
 import express from 'express';
 import cors from 'cors';
 import session from 'express-session';
-import SessionFileStore from 'session-file-store';
+import { RedisStore } from 'connect-redis';
+import { connectRedis, redisClient } from './redis.ts';
 import * as routes from './routes/index.ts';
 import rateLimit from 'express-rate-limit';
 import helmet from 'helmet';
 
-const app = express();
-const PORT = process.env.PORT || 3000;
-const FRONTEND_URL = process.env.FRONTEND_URL || 'http://localhost:5173';
-const FileStore = SessionFileStore(session);
-// validate session_secret
+// validate secrets before anything else
 const secret = process.env.SESSION_SECRET;
 if (!secret || secret.length < 32) throw new Error('SESSION_SECRET must be >= 32 chars');
-// Validate frontend_url
 if (process.env.NODE_ENV === 'production' && !process.env.FRONTEND_URL) {
   throw new Error('FRONTEND_URL is required in production');
 }
+
+await connectRedis();
+
+const app = express();
+const PORT = process.env.PORT || 3000;
+const FRONTEND_URL = process.env.FRONTEND_URL || 'http://localhost:5173';
 
 app.use(helmet());
 app.use(cors({
@@ -37,7 +39,7 @@ app.use(session({
     sameSite: 'strict',
     httpOnly: true,
   },
-  store: new FileStore({ path: '.sessions', ttl: 86400 }),
+  store: new RedisStore({ client: redisClient }),
 }));
 
 app.use('/api/', rateLimit({
