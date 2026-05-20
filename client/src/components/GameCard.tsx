@@ -66,6 +66,8 @@ export default function GameCard({ game, matchColors = {}, matchOrder = [] }: Pr
             rel="noopener noreferrer"
             className={styles.sourceLink}
             onClick={e => e.stopPropagation()}
+            tabIndex={-1}
+            aria-hidden="true"
           >
             View on {SOURCE_LABELS[game.source] ?? game.source}
             <svg className={styles.externalIcon} viewBox="0 0 12 12" aria-hidden>
@@ -85,6 +87,7 @@ export default function GameCard({ game, matchColors = {}, matchOrder = [] }: Pr
       target="_blank"
       rel="noopener noreferrer"
       className={styles.card}
+      aria-label={`${game.name} on ${SOURCE_LABELS[game.source] ?? game.source} (opens in new tab)`}
     >
       {inner}
     </a>

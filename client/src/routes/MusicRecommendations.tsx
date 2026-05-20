@@ -36,7 +36,7 @@ function GenreTag({ genre }: { genre: string }) {
 
 function ArtistCard({ artist }: { artist: ArtistResult }) {
   return (
-    <a href={artist.url} target="_blank" rel="noreferrer" className={styles.card}>
+    <a href={artist.url} target="_blank" rel="noreferrer" className={styles.card} aria-label={`${artist.name} on Spotify (opens in new tab)`}>
       {artist.image
         ? <img src={artist.image} alt={artist.name} className={styles.cardImage} />
         : <div className={styles.cardImagePlaceholder}>♪</div>}
@@ -62,7 +62,7 @@ function ArtistCard({ artist }: { artist: ArtistResult }) {
 function AlbumCard({ album }: { album: AlbumResult }) {
   const year = album.releaseDate?.slice(0, 4) ?? ''
   return (
-    <a href={album.url} target="_blank" rel="noreferrer" className={styles.card}>
+    <a href={album.url} target="_blank" rel="noreferrer" className={styles.card} aria-label={`${album.name} by ${album.artist} on Spotify (opens in new tab)`}>
       {album.image
         ? <img src={album.image} alt={album.name} className={styles.cardImage} />
         : <div className={styles.cardImagePlaceholder}>♫</div>}
@@ -76,6 +76,7 @@ function AlbumCard({ album }: { album: AlbumResult }) {
                 rel="noreferrer"
                 className={styles.artistLink}
                 onClick={e => e.stopPropagation()}
+                aria-label={`${album.artist} on Spotify (opens in new tab)`}
               >{album.artist}</a>
             : album.artist}
           {year && <span> · {year}</span>}
@@ -247,7 +248,7 @@ export default function MusicRecommendations() {
                 <button
                   className={styles.rankRemove}
                   onClick={() => removeGame(game.igdbId)}
-                  title="Remove"
+                  aria-label={`Remove ${game.name}`}
                 >×</button>
               </li>
             ))}

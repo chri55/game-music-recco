@@ -154,7 +154,7 @@ export default function DevMusicDebug() {
                   )}
                   <span className={styles.rankNum}>{g.rank}.</span>
                   <span className={styles.rankName}>{g.name}</span>
-                  <button className={styles.rankRemove} onClick={() => removeGame(g.igdbId)}>×</button>
+                  <button className={styles.rankRemove} onClick={() => removeGame(g.igdbId)} aria-label={`Remove ${g.name}`}>×</button>
                 </li>
               ))}
             </ol>

@@ -463,7 +463,7 @@ export default function DevAnalyze() {
           <span className={styles.cacheBadge}>analyzing</span>
           <span className={styles.cacheLabel}>{selectedOst.name}</span>
           <span className={styles.cacheTime}>{selectedOst.type} · {selectedOst.owner}</span>
-          <button className={styles.cacheClear} onClick={() => { setSelectedOst(null) }}>✕</button>
+          <button className={styles.cacheClear} onClick={() => { setSelectedOst(null) }} aria-label="Clear selected playlist">✕</button>
         </div>
       )}
 
