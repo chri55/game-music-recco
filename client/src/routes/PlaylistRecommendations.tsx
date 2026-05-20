@@ -95,8 +95,7 @@ export default function PlaylistRecommendations() {
                       <img
                         key={t.id}
                         src={t.image!}
-                        alt=""
-                        title={`${t.name} – ${t.artist}`}
+                        alt={`${t.name} – ${t.artist}`}
                         className={layout.trackThumb}
                       />
                     ))}

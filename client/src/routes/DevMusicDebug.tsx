@@ -122,11 +122,19 @@ export default function DevMusicDebug() {
                 onBlur={() => setTimeout(() => setDropdownOpen(false), 150)}
               />
               {dropdownOpen && searchResults && searchResults.length > 0 && (
-                <div className={styles.dropdown}>
+                <div className={styles.dropdown} role="listbox" aria-label="Game search results">
                   {searchResults.slice(0, 8).map(g => (
-                    <div key={g.id} className={styles.dropdownItem} onMouseDown={() => addGame(g)}>
+                    <div
+                      key={g.id}
+                      role="option"
+                      aria-selected={false}
+                      tabIndex={0}
+                      className={styles.dropdownItem}
+                      onMouseDown={() => addGame(g)}
+                      onKeyDown={e => (e.key === 'Enter' || e.key === ' ') && addGame(g)}
+                    >
                       {g.cover
-                        ? <img src={g.cover} alt="" className={styles.dropdownThumb} />
+                        ? <img src={g.cover} alt={g.name} className={styles.dropdownThumb} />
                         : <span className={styles.dropdownThumb} />}
                       <span>{g.name}</span>
                       {(g.versionTitle || (g.platforms && g.platforms.length > 0)) && (
@@ -150,7 +158,7 @@ export default function DevMusicDebug() {
                   onDragOver={e => onDragOver(e, i)}
                 >
                   {covers[g.igdbId] && (
-                    <img src={covers[g.igdbId]!} alt="" className={styles.dropdownThumb} />
+                    <img src={covers[g.igdbId]!} alt={g.name} className={styles.dropdownThumb} />
                   )}
                   <span className={styles.rankNum}>{g.rank}.</span>
                   <span className={styles.rankName}>{g.name}</span>

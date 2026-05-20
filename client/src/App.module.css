@@ -1,3 +1,21 @@
+.skipLink {
+  position: absolute;
+  left: var(--space-md);
+  top: var(--space-md);
+  z-index: 9999;
+  padding: var(--space-sm) var(--space-lg);
+  background: var(--color-primary);
+  color: #fff;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  transform: translateY(-150%);
+  transition: transform 0.15s;
+}
+
+.skipLink:focus {
+  transform: translateY(0);
+}
+
 .nav {
   display: flex;
   flex-wrap: wrap;
@@ -20,7 +38,8 @@
 
 .themeToggle {
   font-size: var(--text-sm);
-  padding: var(--space-xs) var(--space-sm);
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
   color: var(--color-text-muted);
   border-color: var(--color-border);
   display: flex;
@@ -42,7 +61,8 @@
 
 .logoutButton {
   font-size: var(--text-sm);
-  padding: var(--space-xs) var(--space-sm);
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
   color: var(--color-error);
   border-color: var(--color-error);
   background: transparent;

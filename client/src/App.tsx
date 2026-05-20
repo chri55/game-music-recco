@@ -54,18 +54,21 @@ export default function App() {
 
   return (
     <>
+      <a href="#main-content" className={styles.skipLink}>Skip to content</a>
       <Nav />
-      <Switch>
-        <Route path="/games" component={GameRecommendations} />
-        <Route path="/playlist" component={PlaylistRecommendations} />
-        <Route path="/music" component={MusicRecommendations} />
-        <Route path="/dev/analyze" component={DevAnalyze} />
-        <Route path="/dev/tune" component={DevTune} />
-        <Route path="/dev/music" component={DevMusicDebug} />
-        <Route path="/">
-          <Redirect to="/games" />
-        </Route>
-      </Switch>
+      <main id="main-content">
+        <Switch>
+          <Route path="/games" component={GameRecommendations} />
+          <Route path="/playlist" component={PlaylistRecommendations} />
+          <Route path="/music" component={MusicRecommendations} />
+          <Route path="/dev/analyze" component={DevAnalyze} />
+          <Route path="/dev/tune" component={DevTune} />
+          <Route path="/dev/music" component={DevMusicDebug} />
+          <Route path="/">
+            <Redirect to="/games" />
+          </Route>
+        </Switch>
+      </main>
     </>
   )
 }

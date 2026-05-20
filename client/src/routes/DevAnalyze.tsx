@@ -180,7 +180,7 @@ function GameComparison({ analysis, selectedGame, onChangeGame }: {
         <div>
           <div className={styles.gameHeader}>
             {selectedGame.cover && (
-              <img src={selectedGame.cover} alt="" className={styles.gameCover} />
+              <img src={selectedGame.cover} alt={selectedGame.name} className={styles.gameCover} />
             )}
             <div className={styles.gameInfo}>
               <div className={styles.gameNameRow}>
@@ -422,7 +422,7 @@ export default function DevAnalyze() {
                     onClick={() => handleSelectOst(ost)}
                     disabled={analyzing}
                   >
-                    {ost.image && <img src={ost.image} alt="" className={styles.resultCover} />}
+                    {ost.image && <img src={ost.image} alt={ost.name} className={styles.resultCover} />}
                     <div>
                       <div className={styles.resultName}>{ost.name}</div>
                       <div className={styles.resultMeta}>
@@ -444,7 +444,7 @@ export default function DevAnalyze() {
               <div className={styles.resultsList}>
                 {gameResults.map(g => (
                   <button key={g.id} className={styles.resultItem} onClick={() => setSelectedGame(g)}>
-                    {g.cover && <img src={g.cover} alt="" className={styles.resultCover} />}
+                    {g.cover && <img src={g.cover} alt={g.name} className={styles.resultCover} />}
                     <div>
                       <div className={styles.resultName}>{g.name}</div>
                       <div className={styles.resultMeta}>{g.genres.map(x => x.name).join(', ') || '—'}</div>

@@ -128,19 +128,16 @@ router.get('/refresh', async (req, res) => {
     return res.status(401).json({ error: 'No refresh token - please log in again' });
   }
 
+  // Tokens issued via PKCE — refresh using client_id only, no client_secret.
   const body = new URLSearchParams({
     grant_type: 'refresh_token',
     refresh_token: req.session.refreshToken,
+    client_id: process.env.SPOTIFY_CLIENT_ID as string,
   });
-
-  const credentials = Buffer.from(
-    `${process.env.SPOTIFY_CLIENT_ID}:${process.env.SPOTIFY_CLIENT_SECRET}`
-  ).toString('base64');
 
   const tokenRes = await fetch('https://accounts.spotify.com/api/token', {
     method: 'POST',
     headers: {
-      'Authorization': `Basic ${credentials}`,
       'Content-Type': 'application/x-www-form-urlencoded',
     },
     body,
