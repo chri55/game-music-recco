@@ -94,6 +94,9 @@ router.get('/games', ...middleware, async (req, res) => {
     // Build taste profile - from a Spotify playlist/album or from the user's top tracks
     const spotifyType = req.query.spotifyType as 'playlist' | 'album' | undefined;
     const spotifyId = req.query.spotifyId as string | undefined;
+    if (spotifyId && !/^[A-Za-z0-9]{22}$/.test(spotifyId)) {
+      return res.status(400).json({ error: 'Invalid Spotify ID format' });
+    }
     let audioFeatures: any[];
     let trackSummaries: TrackSummary[];
 
