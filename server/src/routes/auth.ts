@@ -51,6 +51,17 @@ router.get('/login', (req, res) => {
     scope: SCOPES,
   });
 
+  const codeVerifier = crypto.randomBytes(32).toString('base64url');
+  req.session.codeVerifier = codeVerifier;
+
+  const codeChallenge = crypto
+    .createHash('sha256')
+    .update(codeVerifier)
+    .digest('base64url');
+
+  params.append('code_challenge_method', 'S256');
+  params.append('code_challenge', codeChallenge);
+
   res.redirect(`${SPOTIFY_AUTH_URL}?${params}`);
 });
 
@@ -73,6 +84,9 @@ router.get('/callback', async (req, res) => {
     code: code as string,
     redirect_uri: process.env.SPOTIFY_REDIRECT_URI as string,
   });
+
+  // Pull verifier back out of session
+  body.append('code_verifier', req.session.codeVerifier!);
 
   const credentials = Buffer.from(
     `${process.env.SPOTIFY_CLIENT_ID}:${process.env.SPOTIFY_CLIENT_SECRET}`

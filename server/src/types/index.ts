@@ -16,7 +16,8 @@ declare module 'express-session' {
       key: string
       audioFeatures: any[]
       trackSummaries: Array<{ id: string; name: string; artist: string; image: string | null }>
-    }
+    },
+    codeVerifier?: string,
   }
 }
 
