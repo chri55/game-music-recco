@@ -8,7 +8,17 @@ const router = Router();
 router.get('/', ...middleware, async (req, res) => {
   try {
     const { term } = req.query;
-    const types = (req.query.types as string).split(',');
+    if (!term || typeof term !== 'string' || !term.trim()) {
+      return res.status(400).json({ error: 'term param is required' });
+    }
+    const rawTypes = req.query.types;
+    if (!rawTypes || typeof rawTypes !== 'string') {
+      return res.status(400).json({ error: 'types param is required' });
+    }
+    const types = rawTypes.split(',').map(t => t.trim());
+    if (!types.every(t => ['album', 'artist'].includes(t))) {
+      return res.status(400).json({ error: 'types must be "album" and/or "artist"' });
+    }
 
     const result = await getSearch(req.session, {
       term: term as string,
