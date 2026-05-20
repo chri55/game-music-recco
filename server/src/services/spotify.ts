@@ -52,6 +52,10 @@ async function refreshAccessToken(session: SpotifySession) {
     body,
   });
 
+  if (!res.ok) {
+    throw new Error(`Token refresh failed: ${res.status} ${res.statusText}`);
+  }
+
   const { access_token, expires_in } = await res.json();
   session.accessToken = access_token;
   session.tokenExpiresAt = Date.now() + expires_in * 1000;
