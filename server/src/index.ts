@@ -12,16 +12,22 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 const FRONTEND_URL = process.env.FRONTEND_URL || 'http://localhost:5173';
 const FileStore = SessionFileStore(session);
-
+// validate session_secret
 const secret = process.env.SESSION_SECRET;
 if (!secret || secret.length < 32) throw new Error('SESSION_SECRET must be >= 32 chars');
+// Validate frontend_url
+if (process.env.NODE_ENV === 'production' && !process.env.FRONTEND_URL) {
+  throw new Error('FRONTEND_URL is required in production');
+}
 
 app.use(helmet());
 app.use(cors({
   origin: FRONTEND_URL,
   credentials: true,
 }));
-app.use(express.json());
+app.use(express.json({
+  limit: '50kb',
+}));
 app.use(session({
   secret: process.env.SESSION_SECRET as string,
   resave: false,
@@ -34,7 +40,13 @@ app.use(session({
   store: new FileStore({ path: '.sessions', ttl: 86400 }),
 }));
 
-app.use('/api/', rateLimit({ windowMs: 60_000, max: 60 }));
+app.use('/api/', rateLimit({
+  windowMs: 60_000,
+  max: 60,
+  validate: {
+    xForwardedForHeader: false,
+  }
+}));
 app.use('/api/v1/auth', routes.auth);
 app.use('/api/v1/profile', routes.profile);
 app.use('/api/v1/search', routes.search);
