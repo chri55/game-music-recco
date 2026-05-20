@@ -165,7 +165,9 @@ export default function GameFilters({ filters, onChange, dateError, hideTimeRang
 
       {!hideTimeRange && (
         <Section label="Listening history">
+          <label htmlFor="time-range" className="sr-only">Listening history time range</label>
           <select
+            id="time-range"
             className={styles.select}
             value={filters.timeRange}
             onChange={e => set('timeRange', e.target.value as GameFilterState['timeRange'])}
@@ -245,6 +247,8 @@ export default function GameFilters({ filters, onChange, dateError, hideTimeRang
               className={styles.dateInput}
               value={filters.releasedAfter}
               onChange={e => set('releasedAfter', e.target.value)}
+              aria-describedby={dateError ? 'date-error' : undefined}
+              aria-invalid={!!dateError}
             />
           </label>
           <label className={styles.dateLabel}>
@@ -254,9 +258,11 @@ export default function GameFilters({ filters, onChange, dateError, hideTimeRang
               className={styles.dateInput}
               value={filters.releasedBefore}
               onChange={e => set('releasedBefore', e.target.value)}
+              aria-describedby={dateError ? 'date-error' : undefined}
+              aria-invalid={!!dateError}
             />
           </label>
-          {dateError && <span className={styles.dateError}>{dateError}</span>}
+          {dateError && <span id="date-error" className={styles.dateError} role="alert">{dateError}</span>}
         </div>
       </Section>
 
@@ -269,8 +275,9 @@ export default function GameFilters({ filters, onChange, dateError, hideTimeRang
             max={40}
             value={filters.count}
             onChange={e => set('count', Number(e.target.value))}
+            aria-label={`Number of results: ${filters.count}`}
           />
-          <span className={styles.rangeValue}>{filters.count}</span>
+          <span className={styles.rangeValue} aria-hidden="true">{filters.count}</span>
         </div>
       </Section>
 

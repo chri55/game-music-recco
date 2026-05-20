@@ -40,15 +40,18 @@ export default function PlaylistRecommendations() {
       <aside className={layout.sidebar}>
         <h2 className={layout.sidebarHeading}>Filters</h2>
         <div className={styles.urlSection}>
-          <label className={styles.urlLabel}>Spotify playlist or album URL</label>
+          <label htmlFor="spotify-url" className={styles.urlLabel}>Spotify playlist or album URL</label>
           <input
+            id="spotify-url"
             type="url"
             className={styles.urlInput}
             value={url}
             onChange={e => setUrl(e.target.value)}
             placeholder="https://open.spotify.com/playlist/…"
+            aria-describedby={urlError ? 'url-error' : undefined}
+            aria-invalid={!!urlError}
           />
-          {urlError && <span className={styles.urlError}>{urlError}</span>}
+          {urlError && <span id="url-error" className={styles.urlError} role="alert">{urlError}</span>}
         </div>
         <button
           className={layout.searchButton}
@@ -63,17 +66,19 @@ export default function PlaylistRecommendations() {
       <main className={layout.main}>
         <h1 className={layout.pageTitle}>Game recommendations</h1>
 
-        {!data && !isLoading && !isError && (
-          <p className={layout.hint}>
-            Paste a Spotify playlist or album link above and click "Find games" to get recommendations.
-          </p>
-        )}
-
-        {isError && (
-          <p className={layout.errorText}>
-            {serverError ?? 'Something went wrong. Try again.'}
-          </p>
-        )}
+        <div aria-live="polite" aria-atomic="true">
+          {!data && !isLoading && !isError && (
+            <p className={layout.hint}>
+              Paste a Spotify playlist or album link above and click "Find games" to get recommendations.
+            </p>
+          )}
+          {isLoading && <p className={layout.hint}>Finding games…</p>}
+          {isError && (
+            <p className={layout.errorText}>
+              {serverError ?? 'Something went wrong. Try again.'}
+            </p>
+          )}
+        </div>
 
         {data && (() => {
           const matchColors = buildMatchColors(data.themes, data.keywords)

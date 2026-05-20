@@ -43,13 +43,15 @@ export default function GameRecommendations() {
       <main className={layout.main}>
         <h1 className={layout.pageTitle}>Game recommendations</h1>
 
-        {!data && !isLoading && !isError && (
-          <p className={layout.hint}>
-            Set your filters and click "Find games" to get recommendations based on your Spotify taste profile.
-          </p>
-        )}
-
-        {isError && <p className={layout.errorText}>Something went wrong. Try again.</p>}
+        <div aria-live="polite" aria-atomic="true">
+          {!data && !isLoading && !isError && (
+            <p className={layout.hint}>
+              Set your filters and click "Find games" to get recommendations based on your Spotify taste profile.
+            </p>
+          )}
+          {isLoading && <p className={layout.hint}>Finding games…</p>}
+          {isError && <p className={layout.errorText}>Something went wrong. Try again.</p>}
+        </div>
 
         {data && (() => {
           const matchColors = buildMatchColors(data.themes, data.keywords)

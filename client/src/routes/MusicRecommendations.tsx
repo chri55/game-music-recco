@@ -108,6 +108,7 @@ export default function MusicRecommendations() {
   const [activeTab, setActiveTab] = useState<'albums' | 'artists'>('albums')
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const [rankAnnouncement, setRankAnnouncement] = useState('')
   const searchTimeout = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   const [searchGame] = useLazySearchGameQuery()
@@ -147,6 +148,26 @@ export default function MusicRecommendations() {
       return next.map((g, i) => ({ ...g, rank: i + 1 }))
     })
     setCovers(prev => { const next = { ...prev }; delete next[igdbId]; return next })
+  }
+
+  function moveGame(from: number, to: number) {
+    setRankedGames(prev => {
+      const next = [...prev]
+      const [item] = next.splice(from, 1)
+      next.splice(to, 0, item)
+      setRankAnnouncement(`${item.name} moved to position ${to + 1} of ${next.length}`)
+      return next.map((g, i) => ({ ...g, rank: i + 1 }))
+    })
+  }
+
+  function onKeyDown(e: React.KeyboardEvent, index: number) {
+    if (e.key === 'ArrowUp' && index > 0) {
+      e.preventDefault()
+      moveGame(index, index - 1)
+    } else if (e.key === 'ArrowDown' && index < rankedGames.length - 1) {
+      e.preventDefault()
+      moveGame(index, index + 1)
+    }
   }
 
   function onDragStart(index: number) { setDragIndex(index) }
@@ -194,7 +215,9 @@ export default function MusicRecommendations() {
         <h2 className={styles.sidebarHeading}>Your game ranking</h2>
 
         <div className={styles.searchWrap}>
+          <label htmlFor="game-search" className="sr-only">Search for a game</label>
           <input
+            id="game-search"
             className={styles.searchInput}
             type="text"
             placeholder="Search for a game…"
@@ -202,14 +225,20 @@ export default function MusicRecommendations() {
             onChange={handleSearchChange}
             onBlur={() => setTimeout(() => setShowDropdown(false), 150)}
             onFocus={() => searchResults.length > 0 && setShowDropdown(true)}
+            aria-controls="game-search-dropdown"
+            aria-expanded={showDropdown && searchResults.length > 0}
           />
           {showDropdown && searchResults.length > 0 && (
-            <div className={styles.searchDropdown}>
+            <div id="game-search-dropdown" role="listbox" aria-label="Game search results" className={styles.searchDropdown}>
               {searchResults.map(game => (
                 <div
                   key={game.id}
+                  role="option"
+                  aria-selected={false}
+                  tabIndex={0}
                   className={styles.searchResult}
                   onMouseDown={() => addGame(game)}
+                  onKeyDown={e => (e.key === 'Enter' || e.key === ' ') && addGame(game)}
                 >
                   {game.cover
                     ? <img src={game.cover} alt={game.name} className={styles.searchResultThumb} />
@@ -228,17 +257,22 @@ export default function MusicRecommendations() {
           )}
         </div>
 
+        <div role="status" aria-live="polite" aria-atomic="true" className="sr-only">{rankAnnouncement}</div>
+
         {rankedGames.length > 0 && (
-          <ol className={styles.rankList}>
+          <ol className={styles.rankList} aria-label="Ranked games">
             {rankedGames.map((game, index) => (
               <li
                 key={game.igdbId}
                 className={[styles.rankItem, dragOverIndex === index ? styles.dragOver : ''].filter(Boolean).join(' ')}
                 draggable
+                tabIndex={0}
+                aria-label={`${game.name}, position ${index + 1} of ${rankedGames.length}. Use arrow keys to reorder.`}
                 onDragStart={() => onDragStart(index)}
                 onDragOver={e => onDragOver(e, index)}
                 onDrop={() => onDrop(index)}
                 onDragEnd={() => { setDragIndex(null); setDragOverIndex(null) }}
+                onKeyDown={e => onKeyDown(e, index)}
               >
                 <span className={styles.rankBadge}>{index + 1}</span>
                 {covers[game.igdbId]
@@ -300,16 +334,18 @@ export default function MusicRecommendations() {
       <main className={styles.main}>
         <h1 className={styles.pageTitle}>Music recommendations</h1>
 
-        {!results && !isLoading && !error && (
-          <p className={styles.hint}>
-            Search for games you love, rank them, and find albums and artists that match their vibe.
-            Games at the top carry more weight.
-          </p>
-        )}
+        <div aria-live="polite" aria-atomic="true">
+          {!results && !isLoading && !error && (
+            <p className={styles.hint}>
+              Search for games you love, rank them, and find albums and artists that match their vibe.
+              Games at the top carry more weight.
+            </p>
+          )}
 
-        {isLoading && <p className={styles.loadingText}>Finding music…</p>}
+          {isLoading && <p className={styles.loadingText}>Finding music…</p>}
 
-        {error && <p className={styles.errorText}>Could not load results: {error}</p>}
+          {error && <p className={styles.errorText}>Could not load results: {error}</p>}
+        </div>
 
         {results && (
           <>
@@ -334,8 +370,12 @@ export default function MusicRecommendations() {
               </div>
             </div>
 
-            <div className={styles.tabs}>
+            <div role="tablist" aria-label="Result type" className={styles.tabs}>
               <button
+                role="tab"
+                id="tab-albums"
+                aria-selected={activeTab === 'albums'}
+                aria-controls="panel-albums"
                 className={[styles.tab, activeTab === 'albums' ? styles.tabActive : ''].filter(Boolean).join(' ')}
                 onClick={() => setActiveTab('albums')}
               >
@@ -343,6 +383,10 @@ export default function MusicRecommendations() {
                 <span className={styles.tabCount}>{results.albums.length}</span>
               </button>
               <button
+                role="tab"
+                id="tab-artists"
+                aria-selected={activeTab === 'artists'}
+                aria-controls="panel-artists"
                 className={[styles.tab, activeTab === 'artists' ? styles.tabActive : ''].filter(Boolean).join(' ')}
                 onClick={() => setActiveTab('artists')}
               >
@@ -351,7 +395,12 @@ export default function MusicRecommendations() {
               </button>
             </div>
 
-            <section className={styles.section}>
+            <section
+              role="tabpanel"
+              id={activeTab === 'albums' ? 'panel-albums' : 'panel-artists'}
+              aria-labelledby={activeTab === 'albums' ? 'tab-albums' : 'tab-artists'}
+              className={styles.section}
+            >
               <div className={styles.grid}>
                 {activeTab === 'albums'
                   ? results.albums.map(album => <AlbumCard key={album.id} album={album} />)
