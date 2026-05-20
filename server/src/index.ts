@@ -5,12 +5,18 @@ import cors from 'cors';
 import session from 'express-session';
 import SessionFileStore from 'session-file-store';
 import * as routes from './routes/index.ts';
+import rateLimit from 'express-rate-limit';
+import helmet from 'helmet';
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 const FRONTEND_URL = process.env.FRONTEND_URL || 'http://localhost:5173';
 const FileStore = SessionFileStore(session);
 
+const secret = process.env.SESSION_SECRET;
+if (!secret || secret.length < 32) throw new Error('SESSION_SECRET must be >= 32 chars');
+
+app.use(helmet());
 app.use(cors({
   origin: FRONTEND_URL,
   credentials: true,
@@ -20,10 +26,15 @@ app.use(session({
   secret: process.env.SESSION_SECRET as string,
   resave: false,
   saveUninitialized: false,
-  cookie: { secure: false, sameSite: 'lax' },
+  cookie: {
+    secure: process.env.NODE_ENV == 'production',
+    sameSite: 'strict',
+    httpOnly: true,
+  },
   store: new FileStore({ path: '.sessions', ttl: 86400 }),
 }));
 
+app.use('/api/', rateLimit({ windowMs: 60_000, max: 60 }));
 app.use('/api/v1/auth', routes.auth);
 app.use('/api/v1/profile', routes.profile);
 app.use('/api/v1/search', routes.search);

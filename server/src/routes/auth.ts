@@ -16,11 +16,32 @@ const SCOPES = [
   'user-read-private',
 ].join(' ');
 
+const STATE_TTL_MS = 5 * 60 * 1000; // 5 mins
+
+// Generate state signature using HMAC
+function generateState(secret: string): string {
+  const nonce = crypto.randomBytes(16).toString('hex');
+  const timeStamp = Date.now().toString();
+  const payload = `${nonce}.${timeStamp}`;
+  const sig = crypto.createHmac('sha256', secret).update(payload).digest('hex');
+  return `${payload}.${sig}`;
+}
+
+// Verify state signature upon return
+function verifyState(state: string, secret: string): boolean {
+  const parts = state.split('.');
+  if (parts.length !== 3) return false;
+  const [nonce, timeStamp, sig] = parts;
+  const payload = `${nonce}.${timeStamp}`;
+  const expected = crypto.createHmac('sha256', secret).update(payload).digest('hex');
+  const valid = crypto.timingSafeEqual(Buffer.from(sig, 'hex'), Buffer.from(expected, 'hex'));
+  const fresh = Date.now() - parseInt(timeStamp) < STATE_TTL_MS;
+  return fresh && valid;
+}
+
 // Step 1: redirect user to Spotify login
 router.get('/login', (req, res) => {
-  // Generate a random state value to prevent CSRF
-  const state = crypto.randomBytes(16).toString('hex');
-  req.session.oauthState = state;
+  const state = generateState(process.env.SESSION_SECRET!)
 
   const params = new URLSearchParams({
     client_id: process.env.SPOTIFY_CLIENT_ID as string,
@@ -38,14 +59,13 @@ router.get('/callback', async (req, res) => {
   const { code, state, error } = req.query;
 
   if (error) {
-    return res.status(400).json({ error: `Spotify auth error: ${error}` });
+    console.error('Spotify auth error:', error);
+    return res.status(400).json({ error: 'Authentication failed' });
   }
 
-  // Verify state to prevent CSRF attacks
-  if (state !== req.session.oauthState) {
+  if (!state || !verifyState(state as string, process.env.SESSION_SECRET!)) {
     return res.status(400).json({ error: 'State mismatch - possible CSRF attack' });
   }
-  delete req.session.oauthState;
 
   // Exchange the code for access + refresh tokens
   const body = new URLSearchParams({
