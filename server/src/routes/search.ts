@@ -27,7 +27,7 @@ router.get('/', ...middleware, async (req, res) => {
     return res.status(200).json(result);
   } catch (err) {
     console.error(err);
-    res.status(500).json({ error: (err as Error).message });
+    res.status(500).json({ error: 'An unexpected error occurred' });
   }
 });
 
@@ -41,7 +41,7 @@ router.get('/game', ...middleware, async (req, res) => {
     res.json(results);
   } catch (err) {
     console.error(err);
-    res.status(500).json({ error: (err as Error).message });
+    res.status(500).json({ error: 'An unexpected error occurred' });
   }
 });
 

@@ -196,10 +196,11 @@ router.get('/games', ...middleware, async (req, res) => {
   } catch (err: any) {
     console.error(err);
     const status = err.spotifyStatus ?? 500;
-    const message = status === 403 && err.spotifyPath?.includes('/playlists/')
-      ? 'You can only analyze playlists you own or are a collaborator on — try one of your own playlists.'
-      : (err as Error).message;
-    res.status(status).json({ error: message });
+    let errorMessage = 'An unexpected error occurred.';
+    if (err.status === 403 && err.spotifyPath?.includes('/playlists/')) {
+      errorMessage = 'You can only analyze playlists you own or are a collaborator on — try one of your own playlists.';
+    }
+    res.status(500).json({ error: errorMessage });
   }
 });
 
@@ -347,7 +348,7 @@ router.post('/music', ...middleware, async (req, res) => {
     res.json(response);
   } catch (err) {
     console.error(err);
-    res.status(500).json({ error: (err as Error).message });
+    res.status(500).json({ error: 'An unexpected error occurred' });
   }
 });
 

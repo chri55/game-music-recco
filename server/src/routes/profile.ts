@@ -53,7 +53,7 @@ router.get('/taste', ...middleware, async (req, res) => {
     });
   } catch (err) {
     console.error(err);
-    res.status(500).json({ error: (err as Error).message });
+    res.status(500).json({ error: 'An unexpected error occurred' });
   }
 });
 

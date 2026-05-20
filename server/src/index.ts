@@ -39,7 +39,9 @@ app.use('/api/v1/auth', routes.auth);
 app.use('/api/v1/profile', routes.profile);
 app.use('/api/v1/search', routes.search);
 app.use('/api/v1/recommend', routes.recommend);
-app.use('/api/v1/dev', routes.dev);
+if (process.env.NODE_ENV !== 'production') {
+  app.use('/api/v1/dev', routes.dev);
+}
 
 app.get('/api/v1/health', (req, res) => {
   res.json({ status: 'ok', authed: !!req.session.accessToken });
