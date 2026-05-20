@@ -25,8 +25,8 @@ function genreHue(genre: string): number {
 function genreTagStyle(genre: string): React.CSSProperties {
   const hue = genreHue(genre)
   return {
-    background: `hsl(${hue}, 35%, 18%)`,
-    color: `hsl(${hue}, 70%, 72%)`,
+    background: `hsl(${hue}, var(--genre-tag-bg-saturation), var(--genre-tag-bg-lightness))`,
+    color: `hsl(${hue}, var(--genre-tag-text-saturation), var(--genre-tag-text-lightness))`,
   }
 }
 

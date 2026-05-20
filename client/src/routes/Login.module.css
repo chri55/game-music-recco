@@ -1,0 +1,62 @@
+.page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-bg);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xl);
+  text-align: center;
+}
+
+.heading {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  margin: 0;
+  color: var(--color-text);
+}
+
+.sub {
+  font-size: var(--text-md);
+  color: var(--color-text-muted);
+  margin: 0;
+  margin-top: calc(var(--space-xs) * -1);
+}
+
+.spotifyBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #1db954;
+  color: #fff;
+  font-size: var(--text-md);
+  font-weight: 600;
+  padding: 14px 28px;
+  border-radius: var(--radius-pill);
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.1s ease;
+  letter-spacing: 0.2px;
+}
+
+.spotifyBtn:hover {
+  background: #1ed760;
+  transform: scale(1.03);
+}
+
+.spotifyBtn:active {
+  transform: scale(0.98);
+}
+
+.spotifyLogo {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+}

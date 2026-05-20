@@ -1,6 +1,8 @@
 import { Link, Redirect, Route, Switch, useRoute } from 'wouter'
 import { useGetHealthQuery } from './store/api'
 import { useTheme } from './context/theme'
+import moonIcon from './assets/moon-solid-full.svg'
+import sunIcon from './assets/sun-solid-full.svg'
 import Login from './routes/Login'
 import GameRecommendations from './routes/GameRecommendations'
 import PlaylistRecommendations from './routes/PlaylistRecommendations'
@@ -34,6 +36,7 @@ function Nav() {
       </Link>
       <span className={styles.navSpacer} />
       <button className={styles.themeToggle} onClick={toggle}>
+        <img src={theme === 'dark' ? sunIcon : moonIcon} alt="" className={styles.themeIcon} />
         {theme === 'dark' ? 'Light mode' : 'Dark mode'}
       </button>
       <button className={styles.logoutButton} onClick={logout}>

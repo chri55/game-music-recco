@@ -23,6 +23,21 @@
   padding: var(--space-xs) var(--space-sm);
   color: var(--color-text-muted);
   border-color: var(--color-border);
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.themeIcon {
+  width: 16px;
+  height: 16px;
+  display: block;
+  opacity: 0.7;
+  filter: var(--icon-filter);
+}
+
+.themeToggle:hover .themeIcon {
+  opacity: 1;
 }
 
 .logoutButton {

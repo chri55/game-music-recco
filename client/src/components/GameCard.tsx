@@ -25,8 +25,8 @@ export default function GameCard({ game, matchColors = {}, matchOrder = [] }: Pr
   const sortedThemes = sortByMatch(game.themeTags, matchOrder).slice(0, 5)
   const sortedKeywords = sortByMatch(game.keywordTags, matchOrder).slice(0, 5)
 
-  return (
-    <div className={styles.card}>
+  const inner = (
+    <>
       {game.image && (
         <img src={game.image} alt={game.name} className={styles.image} />
       )}
@@ -65,6 +65,7 @@ export default function GameCard({ game, matchColors = {}, matchOrder = [] }: Pr
             target="_blank"
             rel="noopener noreferrer"
             className={styles.sourceLink}
+            onClick={e => e.stopPropagation()}
           >
             View on {SOURCE_LABELS[game.source] ?? game.source}
             <svg className={styles.externalIcon} viewBox="0 0 12 12" aria-hidden>
@@ -75,6 +76,19 @@ export default function GameCard({ game, matchColors = {}, matchOrder = [] }: Pr
           <div className={styles.sourceLink} />
         )}
       </div>
-    </div>
+    </>
+  )
+
+  return game.url ? (
+    <a
+      href={game.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={styles.card}
+    >
+      {inner}
+    </a>
+  ) : (
+    <div className={styles.card}>{inner}</div>
   )
 }
