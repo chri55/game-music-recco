@@ -139,3 +139,11 @@ img { max-width: 100%; display: block; }
 
 /* ─── Placeholder contrast ────────────────────────────────────────── */
 ::placeholder { color: var(--color-text-faint); opacity: 1; }
+
+/* ─── Reduced motion ──────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
