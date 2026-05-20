@@ -18,30 +18,40 @@ const SCOPES = [
 
 const STATE_TTL_MS = 5 * 60 * 1000; // 5 mins
 
-// Generate state signature using HMAC
-function generateState(secret: string): string {
+// Generate state: nonce.timestamp.codeVerifier.sig
+// codeVerifier is embedded so it survives the OAuth redirect without any cookie or session storage.
+// All four segments are hex or base64url — none contain dots — so splitting is unambiguous.
+function generateState(secret: string, codeVerifier: string): string {
   const nonce = crypto.randomBytes(16).toString('hex');
-  const timeStamp = Date.now().toString();
-  const payload = `${nonce}.${timeStamp}`;
+  const timestamp = Date.now().toString();
+  const payload = `${nonce}.${timestamp}.${codeVerifier}`;
   const sig = crypto.createHmac('sha256', secret).update(payload).digest('hex');
   return `${payload}.${sig}`;
 }
 
-// Verify state signature upon return
-function verifyState(state: string, secret: string): boolean {
+// Verify signature + freshness and extract the embedded codeVerifier.
+// Returns the verifier on success, null on any failure.
+function verifyState(state: string, secret: string): string | null {
   const parts = state.split('.');
-  if (parts.length !== 3) return false;
-  const [nonce, timeStamp, sig] = parts;
-  const payload = `${nonce}.${timeStamp}`;
+  if (parts.length !== 4) return null;
+  const [nonce, timestamp, codeVerifier, sig] = parts;
+  const payload = `${nonce}.${timestamp}.${codeVerifier}`;
   const expected = crypto.createHmac('sha256', secret).update(payload).digest('hex');
-  const valid = crypto.timingSafeEqual(Buffer.from(sig, 'hex'), Buffer.from(expected, 'hex'));
-  const fresh = Date.now() - parseInt(timeStamp) < STATE_TTL_MS;
-  return fresh && valid;
+  let valid = false;
+  try {
+    valid = crypto.timingSafeEqual(Buffer.from(sig, 'hex'), Buffer.from(expected, 'hex'));
+  } catch { return null; }
+  const fresh = Date.now() - parseInt(timestamp) < STATE_TTL_MS;
+  return valid && fresh ? codeVerifier : null;
 }
 
 // Step 1: redirect user to Spotify login
 router.get('/login', (req, res) => {
-  const state = generateState(process.env.SESSION_SECRET!)
+  const codeVerifier = crypto.randomBytes(32).toString('base64url');
+  const codeChallenge = crypto.createHash('sha256').update(codeVerifier).digest('base64url');
+
+  // Verifier is embedded in the signed state — no session or cookie needed
+  const state = generateState(process.env.SESSION_SECRET!, codeVerifier);
 
   const params = new URLSearchParams({
     client_id: process.env.SPOTIFY_CLIENT_ID as string,
@@ -49,18 +59,9 @@ router.get('/login', (req, res) => {
     redirect_uri: process.env.SPOTIFY_REDIRECT_URI as string,
     state,
     scope: SCOPES,
+    code_challenge_method: 'S256',
+    code_challenge: codeChallenge,
   });
-
-  const codeVerifier = crypto.randomBytes(32).toString('base64url');
-  req.session.codeVerifier = codeVerifier;
-
-  const codeChallenge = crypto
-    .createHash('sha256')
-    .update(codeVerifier)
-    .digest('base64url');
-
-  params.append('code_challenge_method', 'S256');
-  params.append('code_challenge', codeChallenge);
 
   res.redirect(`${SPOTIFY_AUTH_URL}?${params}`);
 });
@@ -74,7 +75,8 @@ router.get('/callback', async (req, res) => {
     return res.status(400).json({ error: 'Authentication failed' });
   }
 
-  if (!state || !verifyState(state as string, process.env.SESSION_SECRET!)) {
+  const codeVerifier = state ? verifyState(state as string, process.env.SESSION_SECRET!) : null;
+  if (!codeVerifier) {
     return res.status(400).json({ error: 'State mismatch - possible CSRF attack' });
   }
 
@@ -83,10 +85,8 @@ router.get('/callback', async (req, res) => {
     grant_type: 'authorization_code',
     code: code as string,
     redirect_uri: process.env.SPOTIFY_REDIRECT_URI as string,
+    code_verifier: codeVerifier,
   });
-
-  // Pull verifier back out of session
-  body.append('code_verifier', req.session.codeVerifier!);
 
   const credentials = Buffer.from(
     `${process.env.SPOTIFY_CLIENT_ID}:${process.env.SPOTIFY_CLIENT_SECRET}`
