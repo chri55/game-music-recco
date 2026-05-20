@@ -5,10 +5,15 @@ import type { GameResult } from '../../../shared/types.ts';
 const IGDB_BASE = 'https://api.igdb.com/v4';
 
 const igdbToken = new TokenManager(async () => {
-  const res = await fetch(
-    `https://id.twitch.tv/oauth2/token?client_id=${process.env.IGDB_CLIENT_ID}&client_secret=${process.env.IGDB_CLIENT_SECRET}&grant_type=client_credentials`,
-    { method: 'POST' }
-  );
+  const res = await fetch('https://id.twitch.tv/oauth2/token', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({
+      client_id: process.env.IGDB_CLIENT_ID as string,
+      client_secret: process.env.IGDB_CLIENT_SECRET as string,
+      grant_type: 'client_credentials',
+    }),
+  });
   if (!res.ok) throw new Error(`IGDB token fetch failed: ${res.status}`);
   const { access_token, expires_in } = await res.json();
   return { token: access_token, expiresIn: expires_in };
@@ -182,56 +187,10 @@ const KEYWORD_SCORERS: IdScorer[] = [
   // Strategic / calm subgenres
   { id: 415,   name: 'turn-based',
     score: p => (1 - p.tempo) * 1.0 + (1 - p.energy) * 0.8 + p.instrumentalness * 0.5 },
-  { id: 25963, name: 'turn-based rpg',
-    score: p => (1 - p.tempo) * 0.8 + (1 - p.energy) * 0.6 + p.valenceStd * 0.8 },
-  { id: 1548,  name: 'turn-based tactics',
-    score: p => (1 - p.tempo) * 1.2 + (1 - p.energy) * 1.0 + p.instrumentalness * 0.8 },
-  { id: 50609, name: 'tactical rpg',
-    score: p => (1 - p.tempo) * 1.0 + (1 - p.energy) * 0.8 + p.instrumentalness * 0.7 },
   { id: 77,    name: 'tower defense',
     score: p => (1 - p.energy) * 0.8 + (1 - p.tempo) * 0.8 + p.instrumentalness * 0.8 },
   { id: 3533,  name: 'city builder',
     score: p => p.valence * 0.8 + p.instrumentalness * 0.5 + (1 - p.energyStd) * 0.5 + (1 - p.tempo) * 0.3 },
-
-  // Action subgenres
-  { id: 43599, name: 'action-rpg',
-    score: p => p.energy * 1.2 + p.tempo * 0.6 + p.energyStd * 0.5 },
-  { id: 43348, name: 'action platformer',
-    score: p => p.energy * 1.3 + p.tempo * 0.8 - p.energyStd * 0.5 },
-  { id: 4527,  name: 'puzzle platformer',
-    score: p => (1 - p.energy) * 0.8 + p.instrumentalness * 0.5 + p.valenceStd * 0.5 },
-
-  // Setting / era / aesthetic keywords
-  { id: 9,     name: 'western',
-    score: p => p.acousticness * 1.2 + (1 - p.energy) * 0.5 + p.valence * 0.3 },
-  { id: 1136,  name: 'noir',
-    score: p => (1 - p.valence) * 1.2 + (1 - p.energy) * 0.8 + p.instrumentalness * 0.5 + (1 - p.mode) * 0.5 },
-  { id: 906,   name: 'steampunk',
-    score: p => (1 - p.acousticness) * 0.8 + p.energy * 0.5 + p.instrumentalness * 0.5 },
-  { id: 953,   name: 'mythology',
-    score: p => p.acousticness * 0.8 + p.instrumentalness * 1.0 + p.energyStd * 0.5 },
-  { id: 1448,  name: 'mecha',
-    score: p => (1 - p.acousticness) * 1.2 + p.energy * 1.0 + p.instrumentalness * 0.5 },
-  { id: 170,   name: 'time travel',
-    score: p => (1 - p.acousticness) * 0.8 + p.energyStd * 0.6 + p.instrumentalness * 0.6 },
-
-  // Crafting / building
-  { id: 510,   name: 'crafting',
-    score: p => p.valence * 0.8 + p.acousticness * 0.8 + (1 - p.tempo) * 0.5 + p.instrumentalness * 0.4 },
-
-  // Exploration / adventure settings
-  { id: 999,   name: 'naval',
-    score: p => p.acousticness * 0.8 + p.energy * 0.5 + p.valence * 0.4 + p.instrumentalness * 0.3 },
-
-  // Strategic subgenres
-  { id: 149,   name: 'grand strategy',
-    score: p => (1 - p.tempo) * 1.3 + (1 - p.energy) * 1.0 + p.instrumentalness * 0.8 },
-  { id: 52703, name: 'deck building',
-    score: p => (1 - p.energy) * 0.8 + (1 - p.tempo) * 0.6 + p.instrumentalness * 0.6 },
-
-  // Immersive sim
-  { id: 43194, name: 'immersive sim',
-    score: p => p.instrumentalness * 1.0 + (1 - p.energy) * 0.6 + (1 - p.valence) * 0.4 + p.energyStd * 0.4 },
 ];
 
 const SENSITIVITY_FEATURES = [
@@ -525,8 +484,9 @@ const IGDB_MAIN_GAME_TYPES = [0, 2, 4, 8, 9, 10, 11];
 
 export async function searchGameInfo(name: string): Promise<GameInfo[]> {
   const SEARCH_MAIN_AND_REMAKES = [0, 8, 9, 11];
+  const safeName = name.replace(/[^a-zA-Z0-9 '\-]/g, '').trim();
   const query = `
-    search "${name.replace(/"/g, '')}";
+    search "${safeName}";
     fields name, version_title, platforms.abbreviation, cover.url,
            genres.id, genres.name, themes.id, themes.name, keywords.id, keywords.name;
     where game_type = (${SEARCH_MAIN_AND_REMAKES.join(',')});
