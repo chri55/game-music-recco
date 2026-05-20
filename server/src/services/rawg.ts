@@ -33,8 +33,14 @@ async function fetchAllPages<T>(path: string, params: Record<string, string>, ma
   let data = await rawgFetch(path, { ...params, page_size: '40' });
   all.push(...data.results);
 
+  let page = 1;
   while (data.next && all.length < maxResults) {
-    const res = await fetch(data.next as string);
+    page ++;
+    const res = await rawgFetch(data.next as string, {
+      ...params,
+      page_size: '40',
+      page: String(page),
+    });
     if (!res.ok) throw new Error(`RAWG pagination error ${res.status}`);
     data = await res.json();
     all.push(...data.results);
