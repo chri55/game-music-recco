@@ -108,12 +108,17 @@ router.get('/callback', async (req, res) => {
 
   const { access_token, refresh_token, expires_in } = await tokenRes.json();
 
-  // Store tokens server-side in the session (never send to client)
-  req.session.accessToken = access_token;
-  req.session.refreshToken = refresh_token;
-  req.session.tokenExpiresAt = Date.now() + expires_in * 1000;
-
-  res.redirect(process.env.FRONTEND_URL || 'http://localhost:5173');
+  const sessionData = {
+    accessToken: access_token,
+    refreshToken: refresh_token,
+    tokenExpiresAt: Date.now() + expires_in * 1000
+  };
+  // Regenerate session once authenticated
+  req.session.regenerate((err) => {
+    if (err) return res.status(500).json({ error: 'Session error' });
+    Object.assign(req.session, sessionData);
+    req.session.save(() => res.redirect(process.env.FRONTEND_URL || 'http://localhost:5173'));
+  });
 });
 
 // Refresh the access token using the refresh token
