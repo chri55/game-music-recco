@@ -101,9 +101,10 @@ router.get('/callback', async (req, res) => {
     body,
   });
 
+  // Do not send error details to frontend
   if (!tokenRes.ok) {
-    const err = await tokenRes.json();
-    return res.status(500).json({ error: 'Token exchange failed', details: err });
+    console.error('Spotify token exchange failed:', await tokenRes.text());
+    return res.status(500).json({ error: 'Token exchange failed' });
   }
 
   const { access_token, refresh_token, expires_in } = await tokenRes.json();
