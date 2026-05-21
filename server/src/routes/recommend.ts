@@ -255,7 +255,7 @@ router.post('/music', ...middleware, async (req, res) => {
       : yearFrom ? String(yearFrom) : undefined;
 
     const { genreSeeds, matchedTags } = buildReverseMap(games);
-    const top3Genres = [...new Set(genreSeeds)].slice(0, 3);
+    const top3Genres = genreSeeds.slice(0, 3);
     console.log('[/recommend/music] top genres:', top3Genres, '| matched tags:', matchedTags.slice(0, 6), '| year:', year ?? 'any');
 
     // Step 3 — parallel artist searches, one per genre; cached briefly for variety

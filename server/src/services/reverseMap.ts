@@ -39,14 +39,16 @@ export function buildReverseMap(games: RankedGame[]): ReverseMapResult {
     }
   }
 
-  const top3 = [...tagCounts.entries()]
-    .sort((a, b) => b[1] - a[1])
-    .slice(0, 3);
+  const sortedTags = [...tagCounts.entries()].sort((a, b) => b[1] - a[1]);
+  const top3 = sortedTags.slice(0, 3);
 
   console.log({top3});
 
+  // Use all matched tags (weighted by frequency) for genre seeds so that overlapping
+  // top-3 tags (e.g. three atmospheric games all pointing to "ambient") don't reduce
+  // the pool below 3 genres. Top-3 tags are still used for the display matchedTags.
   const genreWeights = new Map<string, number>();
-  for (const [tag, count] of top3) {
+  for (const [tag, count] of sortedTags) {
     for (const genre of KEYWORD_TO_GENRES.get(tag.toLowerCase())!) {
       genreWeights.set(genre, (genreWeights.get(genre) ?? 0) + count);
     }
