@@ -150,8 +150,11 @@ router.get('/refresh', async (req, res) => {
   res.json({ ok: true });
 });
 
-router.get('/logout', (req, res) => {
-  req.session.destroy(() => res.json({ ok: true }));
+router.post('/logout', (req, res) => {
+  req.session.destroy(err => {
+    if (err) return res.status(500).json({ error: 'Logout failed' });
+    res.json({ ok: true });
+  });
 });
 
 export default router;
