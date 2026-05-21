@@ -1,6 +1,6 @@
 import { config } from 'dotenv';
 config({ path: new URL('../../.env', import.meta.url).pathname });
-import express from 'express';
+import express, { type Request, type Response, type NextFunction } from 'express';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import cors from 'cors';
@@ -44,12 +44,10 @@ app.use(session({
   store: new RedisStore({ client: redisClient }),
 }));
 
+app.set('trust proxy', process.env.NODE_ENV === 'production' ? 1 : false);
 app.use('/api/', rateLimit({
   windowMs: 60_000,
   max: 60,
-  validate: {
-    xForwardedForHeader: false,
-  }
 }));
 app.use('/api/v1/auth', routes.auth);
 app.use('/api/v1/profile', routes.profile);
@@ -69,6 +67,12 @@ if (process.env.NODE_ENV === 'production') {
   app.use(express.static(clientDist));
   app.get('*', (_req, res) => res.sendFile(join(clientDist, 'index.html')));
 }
+
+// Must be registered after all routes — four-argument signature is required by Express
+app.use((err: any, _req: Request, res: Response, _next: NextFunction) => {
+  console.error('[unhandled error]', err);
+  res.status(err.status ?? 500).json({ error: 'An unexpected error occurred' });
+});
 
 app.listen(PORT, () => {
   console.log(`Server running at http://127.0.0.1:${PORT}`);

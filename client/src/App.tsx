@@ -19,7 +19,7 @@ function Nav() {
   const { theme, toggle } = useTheme()
 
   async function logout() {
-    await fetch('/api/v1/auth/logout')
+    await fetch('/api/v1/auth/logout', { method: 'POST' })
     window.location.href = '/'
   }
 
