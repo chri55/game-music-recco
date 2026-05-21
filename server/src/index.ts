@@ -1,6 +1,8 @@
 import { config } from 'dotenv';
 config({ path: new URL('../../.env', import.meta.url).pathname });
 import express from 'express';
+import { join, dirname } from 'path';
+import { fileURLToPath } from 'url';
 import cors from 'cors';
 import session from 'express-session';
 import { RedisStore } from 'connect-redis';
@@ -60,6 +62,13 @@ if (process.env.NODE_ENV !== 'production') {
 app.get('/api/v1/health', (req, res) => {
   res.json({ status: 'ok', authed: !!req.session.accessToken });
 });
+
+if (process.env.NODE_ENV === 'production') {
+  const __dir = dirname(fileURLToPath(import.meta.url));
+  const clientDist = join(__dir, '../../client/dist');
+  app.use(express.static(clientDist));
+  app.get('*', (_req, res) => res.sendFile(join(clientDist, 'index.html')));
+}
 
 app.listen(PORT, () => {
   console.log(`Server running at http://127.0.0.1:${PORT}`);
