@@ -24,7 +24,24 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 const FRONTEND_URL = process.env.FRONTEND_URL || 'http://localhost:5173';
 
-app.use(helmet());
+app.use(helmet({
+  contentSecurityPolicy: {
+    directives: {
+      defaultSrc: ["'self'"],
+      scriptSrc: ["'self'"],
+      styleSrc: ["'self'", "'unsafe-inline'"],
+      imgSrc: [
+        "'self'",
+        "data:",
+        "*.scdn.co",          // Spotify artist/album art
+        "*.spotifycdn.com",   // Spotify CDN
+        "images.igdb.com",    // IGDB game covers
+        "media.rawg.io",      // RAWG game covers
+      ],
+      connectSrc: ["'self'"],
+    },
+  },
+}));
 app.use(cors({
   origin: FRONTEND_URL,
   credentials: true,

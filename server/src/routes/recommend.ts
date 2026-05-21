@@ -263,9 +263,10 @@ router.post('/music', ...middleware, async (req, res) => {
       top3Genres.map(genre =>
         cacheWrap(`spotify:genre-artists:${genre}`, GENRE_ARTIST_TTL, async () => {
           try {
-            const { artists } = await searchByGenre(req.session, [genre], ARTISTS_PER_GENRE, randomInt(0, 500), []);
+            const { artists } = await searchByGenre(req.session, [genre], ARTISTS_PER_GENRE, randomInt(0, 100), []);
             return artists;
-          } catch {
+          } catch (err) {
+            console.error(`[/recommend/music] genre artist search failed for "${genre}":`, err);
             return [] as any[];
           }
         })
