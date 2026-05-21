@@ -110,18 +110,9 @@ export interface DevAnalysisResponse {
   selectedKeywordIds: number[]
 }
 
-export interface AudioTarget {
-  energy?: number;
-  valence?: number;
-  danceability?: number;
-  acousticness?: number;
-  instrumentalness?: number;
-  tempo?: number;
-}
-
 export interface MusicSeedsResponse {
   genreSeeds: string[];
-  audioTarget: AudioTarget;
+  matchedTags: string[];
 }
 
 export interface GenreSearchItem {

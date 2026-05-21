@@ -186,6 +186,20 @@ export async function searchByGenre(
   };
 }
 
+export async function searchAlbumsByArtist(
+  session: SpotifySession,
+  artistName: string,
+  limit = 5,
+): Promise<any[]> {
+  const params = new URLSearchParams({
+    q: `artist:"${artistName}"`,
+    type: 'album',
+    limit: String(limit),
+  });
+  const data = await spotifyFetch(session, `/search?${params}`);
+  return data.albums?.items ?? [];
+}
+
 export async function searchSpotify(session: SpotifySession, query: string) {
   const params = new URLSearchParams({ q: `${query} OST`, type: 'playlist,album', limit: '6' })
   const data = await spotifyFetch(session, `/search?${params}`)

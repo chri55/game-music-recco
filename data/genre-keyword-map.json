@@ -1,0 +1,959 @@
+{
+  "generated": "2026-05-21T19:44:11.772Z",
+  "note": "Edit MAP in scripts/build-genre-keyword-map.mjs to update mappings, then re-run.",
+  "count": 68,
+  "mappings": [
+    {
+      "keyword": "Warfare",
+      "igdb_id": null,
+      "genres": [
+        {
+          "id": "a6719055-99c4-47eb-beaa-71081f2376f9",
+          "name": "heavy metal"
+        },
+        {
+          "id": "060beed7-e597-4c42-8e25-5bf8bd5dd3cb",
+          "name": "industrial"
+        }
+      ]
+    },
+    {
+      "keyword": "Horror",
+      "igdb_id": null,
+      "genres": [
+        {
+          "id": "01ecf8e4-7f7a-4145-ae97-504d3109633d",
+          "name": "dark ambient"
+        },
+        {
+          "id": "db815815-60fe-44a3-9859-2232df479dc9",
+          "name": "doom metal"
+        }
+      ]
+    },
+    {
+      "keyword": "Thriller",
+      "igdb_id": null,
+      "genres": [
+        {
+          "id": "060beed7-e597-4c42-8e25-5bf8bd5dd3cb",
+          "name": "industrial"
+        },
+        {
+          "id": "c4a72fcd-e291-43c8-a546-9ce1764ff31b",
+          "name": "dark wave"
+        }
+      ]
+    },
+    {
+      "keyword": "Mystery",
+      "igdb_id": null,
+      "genres": [
+        {
+          "id": "fd7b5582-e69c-40ad-90b1-d31db33be612",
+          "name": "dark jazz"
+        },
+        {
+          "id": "01ecf8e4-7f7a-4145-ae97-504d3109633d",
+          "name": "dark ambient"
+        }
+      ]
+    },
+    {
+      "keyword": "Survival",
+      "igdb_id": null,
+      "genres": [
+        {
+          "id": "060beed7-e597-4c42-8e25-5bf8bd5dd3cb",
+          "name": "industrial"
+        },
+        {
+          "id": "a6719055-99c4-47eb-beaa-71081f2376f9",
+          "name": "heavy metal"
+        }
+      ]
+    },
+    {
+      "keyword": "Stealth",
+      "igdb_id": null,
+      "genres": [
+        {
+          "id": "608b0471-7531-4854-a348-e698c69cb699",
+          "name": "ambient"
+        },
+        {
+          "id": "45eb1d9c-588c-4dc8-9394-a14b7c8f02bc",
+          "name": "trip hop"
+        }
+      ]
+    },
+    {
+      "keyword": "Party",
+      "igdb_id": null,
+      "genres": [
+        {
+          "id": "3976e9ba-16d0-461d-b732-99408a0374ba",
+          "name": "edm"
+        },
+        {
+          "id": "e5bba957-8c91-496a-a675-c6d0c6b51c33",
+          "name": "dance"
+        }
+      ]
+    },
+    {
+      "keyword": "Comedy",
+      "igdb_id": null,
+      "genres": [
+        {
+          "id": "911c7bbb-172d-4df8-9478-dbff4296e791",
+          "name": "pop"
+        },
+        {
+          "id": "fe4ba6a1-9873-4fd0-a12b-a70c81818514",
+          "name": "funk"
+        }
+      ]
+    },
+    {
+      "keyword": "Kids",
+      "igdb_id": null,
+      "genres": [
+        {
+          "id": "911c7bbb-172d-4df8-9478-dbff4296e791",
+          "name": "pop"
+        },
+        {
+          "id": "f390be72-360b-41bb-a310-6a2e638779d2",
+          "name": "indie pop"
+        }
+      ]
+    },
+    {
+      "keyword": "Fantasy",
+      "igdb_id": null,
+      "genres": [
+        {
+          "id": "f3fe6570-1e79-4ed5-8eb9-9ed64d631871",
+          "name": "orchestral"
+        },
+        {
+          "id": "a91eed3a-fdd0-494e-ade0-95ea4117f6eb",
+          "name": "folk"
+        }
+      ]
+    },
+    {
+      "keyword": "Science Fiction",
+      "igdb_id": null,
+      "genres": [
+        {
+          "id": "19565d07-8460-4773-8d54-149208a61bb4",
+          "name": "synthwave"
+        },
+        {
+          "id": "608b0471-7531-4854-a348-e698c69cb699",
+          "name": "ambient"
+        }
+      ]
+    },
+    {
+      "keyword": "Open World",
+      "igdb_id": null,
+      "genres": [
+        {
+          "id": "608b0471-7531-4854-a348-e698c69cb699",
+          "name": "ambient"
+        },
+        {
+          "id": "6c76d9ec-0924-4fc9-bb22-91a695ca09d6",
+          "name": "new age"
+        }
+      ]
+    },
+    {
+      "keyword": "Historical",
+      "igdb_id": null,
+      "genres": [
+        {
+          "id": "6ed4e4d1-9a97-4e2c-b8df-083754f154f4",
+          "name": "classical"
+        },
+        {
+          "id": "9e44c2c9-8c44-4aa6-9de3-0f3e75b49f1b",
+          "name": "baroque"
+        }
+      ]
+    },
+    {
+      "keyword": "Sandbox",
+      "igdb_id": null,
+      "genres": [
+        {
+          "id": "608b0471-7531-4854-a348-e698c69cb699",
+          "name": "ambient"
+        },
+        {
+          "id": "a91eed3a-fdd0-494e-ade0-95ea4117f6eb",
+          "name": "folk"
+        }
+      ]
+    },
+    {
+      "keyword": "Business",
+      "igdb_id": null,
+      "genres": [
+        {
+          "id": "a715278f-1580-409f-8078-4ffbc800e08b",
+          "name": "jazz"
+        },
+        {
+          "id": "573a284f-2ae3-4636-af36-10fc1078d295",
+          "name": "bossa nova"
+        }
+      ]
+    },
+    {
+      "keyword": "Drama",
+      "igdb_id": null,
+      "genres": [
+        {
+          "id": "455f264b-db00-4716-991d-fbd32dc24523",
+          "name": "singer-songwriter"
+        },
+        {
+          "id": "a91eed3a-fdd0-494e-ade0-95ea4117f6eb",
+          "name": "folk"
+        }
+      ]
+    },
+    {
+      "keyword": "Educational",
+      "igdb_id": null,
+      "genres": [
+        {
+          "id": "608b0471-7531-4854-a348-e698c69cb699",
+          "name": "ambient"
+        },
+        {
+          "id": "6ed4e4d1-9a97-4e2c-b8df-083754f154f4",
+          "name": "classical"
+        }
+      ]
+    },
+    {
+      "keyword": "bullet hell",
+      "igdb_id": 911,
+      "genres": [
+        {
+          "id": "462f9321-6103-49c9-b6db-96219bce6f62",
+          "name": "drum and bass"
+        },
+        {
+          "id": "89255676-1f14-4dd8-bbad-fca839d6aff4",
+          "name": "electronic"
+        }
+      ]
+    },
+    {
+      "keyword": "run and gun",
+      "igdb_id": 660,
+      "genres": [
+        {
+          "id": "462f9321-6103-49c9-b6db-96219bce6f62",
+          "name": "drum and bass"
+        },
+        {
+          "id": "51cb9f91-e6a2-41bf-891f-e78e3f1e52ab",
+          "name": "hard rock"
+        }
+      ]
+    },
+    {
+      "keyword": "action platformer",
+      "igdb_id": 43348,
+      "genres": [
+        {
+          "id": "8cc9b280-230b-4a3a-b1e2-8acab0744dd3",
+          "name": "punk"
+        },
+        {
+          "id": "89255676-1f14-4dd8-bbad-fca839d6aff4",
+          "name": "electronic"
+        }
+      ]
+    },
+    {
+      "keyword": "action-rpg",
+      "igdb_id": 43599,
+      "genres": [
+        {
+          "id": "cc28f5aa-5e19-487c-88e1-e56b022f1fdd",
+          "name": "metal"
+        },
+        {
+          "id": "89255676-1f14-4dd8-bbad-fca839d6aff4",
+          "name": "electronic"
+        }
+      ]
+    },
+    {
+      "keyword": "looter shooter",
+      "igdb_id": 26519,
+      "genres": [
+        {
+          "id": "51cb9f91-e6a2-41bf-891f-e78e3f1e52ab",
+          "name": "hard rock"
+        },
+        {
+          "id": "89255676-1f14-4dd8-bbad-fca839d6aff4",
+          "name": "electronic"
+        }
+      ]
+    },
+    {
+      "keyword": "hack and slash",
+      "igdb_id": null,
+      "genres": [
+        {
+          "id": "cc28f5aa-5e19-487c-88e1-e56b022f1fdd",
+          "name": "metal"
+        },
+        {
+          "id": "51cb9f91-e6a2-41bf-891f-e78e3f1e52ab",
+          "name": "hard rock"
+        }
+      ]
+    },
+    {
+      "keyword": "beat 'em up",
+      "igdb_id": null,
+      "genres": [
+        {
+          "id": "51cb9f91-e6a2-41bf-891f-e78e3f1e52ab",
+          "name": "hard rock"
+        },
+        {
+          "id": "cc28f5aa-5e19-487c-88e1-e56b022f1fdd",
+          "name": "metal"
+        }
+      ]
+    },
+    {
+      "keyword": "twin-stick shooter",
+      "igdb_id": null,
+      "genres": [
+        {
+          "id": "89255676-1f14-4dd8-bbad-fca839d6aff4",
+          "name": "electronic"
+        },
+        {
+          "id": "462f9321-6103-49c9-b6db-96219bce6f62",
+          "name": "drum and bass"
+        }
+      ]
+    },
+    {
+      "keyword": "battle royale",
+      "igdb_id": null,
+      "genres": [
+        {
+          "id": "52faa157-6bad-4d86-a0ab-d4dec7d2513c",
+          "name": "hip hop"
+        },
+        {
+          "id": "89255676-1f14-4dd8-bbad-fca839d6aff4",
+          "name": "electronic"
+        }
+      ]
+    },
+    {
+      "keyword": "psychological horror",
+      "igdb_id": 131,
+      "genres": [
+        {
+          "id": "01ecf8e4-7f7a-4145-ae97-504d3109633d",
+          "name": "dark ambient"
+        },
+        {
+          "id": "060beed7-e597-4c42-8e25-5bf8bd5dd3cb",
+          "name": "industrial"
+        }
+      ]
+    },
+    {
+      "keyword": "survival horror",
+      "igdb_id": 1836,
+      "genres": [
+        {
+          "id": "01ecf8e4-7f7a-4145-ae97-504d3109633d",
+          "name": "dark ambient"
+        },
+        {
+          "id": "608b0471-7531-4854-a348-e698c69cb699",
+          "name": "ambient"
+        }
+      ]
+    },
+    {
+      "keyword": "post-apocalyptic",
+      "igdb_id": 69,
+      "genres": [
+        {
+          "id": "01ecf8e4-7f7a-4145-ae97-504d3109633d",
+          "name": "dark ambient"
+        },
+        {
+          "id": "060beed7-e597-4c42-8e25-5bf8bd5dd3cb",
+          "name": "industrial"
+        }
+      ]
+    },
+    {
+      "keyword": "soulslike",
+      "igdb_id": 17326,
+      "genres": [
+        {
+          "id": "01ecf8e4-7f7a-4145-ae97-504d3109633d",
+          "name": "dark ambient"
+        },
+        {
+          "id": "c89a76aa-2149-499e-946b-8299aa2f4ab3",
+          "name": "dungeon synth"
+        }
+      ]
+    },
+    {
+      "keyword": "dungeon crawler",
+      "igdb_id": 2228,
+      "genres": [
+        {
+          "id": "c89a76aa-2149-499e-946b-8299aa2f4ab3",
+          "name": "dungeon synth"
+        },
+        {
+          "id": "01ecf8e4-7f7a-4145-ae97-504d3109633d",
+          "name": "dark ambient"
+        }
+      ]
+    },
+    {
+      "keyword": "dark fantasy",
+      "igdb_id": 537,
+      "genres": [
+        {
+          "id": "f3fe6570-1e79-4ed5-8eb9-9ed64d631871",
+          "name": "orchestral"
+        },
+        {
+          "id": "01ecf8e4-7f7a-4145-ae97-504d3109633d",
+          "name": "dark ambient"
+        }
+      ]
+    },
+    {
+      "keyword": "atmospheric",
+      "igdb_id": 1697,
+      "genres": [
+        {
+          "id": "608b0471-7531-4854-a348-e698c69cb699",
+          "name": "ambient"
+        },
+        {
+          "id": "01ecf8e4-7f7a-4145-ae97-504d3109633d",
+          "name": "dark ambient"
+        }
+      ]
+    },
+    {
+      "keyword": "walking simulator",
+      "igdb_id": 1493,
+      "genres": [
+        {
+          "id": "608b0471-7531-4854-a348-e698c69cb699",
+          "name": "ambient"
+        },
+        {
+          "id": "6c76d9ec-0924-4fc9-bb22-91a695ca09d6",
+          "name": "new age"
+        }
+      ]
+    },
+    {
+      "keyword": "metroidvania",
+      "igdb_id": 477,
+      "genres": [
+        {
+          "id": "608b0471-7531-4854-a348-e698c69cb699",
+          "name": "ambient"
+        },
+        {
+          "id": "89255676-1f14-4dd8-bbad-fca839d6aff4",
+          "name": "electronic"
+        }
+      ]
+    },
+    {
+      "keyword": "immersive sim",
+      "igdb_id": 43194,
+      "genres": [
+        {
+          "id": "45eb1d9c-588c-4dc8-9394-a14b7c8f02bc",
+          "name": "trip hop"
+        },
+        {
+          "id": "01ecf8e4-7f7a-4145-ae97-504d3109633d",
+          "name": "dark ambient"
+        }
+      ]
+    },
+    {
+      "keyword": "turn-based",
+      "igdb_id": 415,
+      "genres": [
+        {
+          "id": "6ed4e4d1-9a97-4e2c-b8df-083754f154f4",
+          "name": "classical"
+        },
+        {
+          "id": "a715278f-1580-409f-8078-4ffbc800e08b",
+          "name": "jazz"
+        }
+      ]
+    },
+    {
+      "keyword": "turn-based rpg",
+      "igdb_id": 25963,
+      "genres": [
+        {
+          "id": "6ed4e4d1-9a97-4e2c-b8df-083754f154f4",
+          "name": "classical"
+        },
+        {
+          "id": "a715278f-1580-409f-8078-4ffbc800e08b",
+          "name": "jazz"
+        }
+      ]
+    },
+    {
+      "keyword": "turn-based tactics",
+      "igdb_id": 1548,
+      "genres": [
+        {
+          "id": "6ed4e4d1-9a97-4e2c-b8df-083754f154f4",
+          "name": "classical"
+        },
+        {
+          "id": "01ecf8e4-7f7a-4145-ae97-504d3109633d",
+          "name": "dark ambient"
+        }
+      ]
+    },
+    {
+      "keyword": "tactical rpg",
+      "igdb_id": 50609,
+      "genres": [
+        {
+          "id": "6ed4e4d1-9a97-4e2c-b8df-083754f154f4",
+          "name": "classical"
+        },
+        {
+          "id": "a715278f-1580-409f-8078-4ffbc800e08b",
+          "name": "jazz"
+        }
+      ]
+    },
+    {
+      "keyword": "tower defense",
+      "igdb_id": 77,
+      "genres": [
+        {
+          "id": "6ed4e4d1-9a97-4e2c-b8df-083754f154f4",
+          "name": "classical"
+        },
+        {
+          "id": "608b0471-7531-4854-a348-e698c69cb699",
+          "name": "ambient"
+        }
+      ]
+    },
+    {
+      "keyword": "grand strategy",
+      "igdb_id": 149,
+      "genres": [
+        {
+          "id": "6ed4e4d1-9a97-4e2c-b8df-083754f154f4",
+          "name": "classical"
+        },
+        {
+          "id": "9e44c2c9-8c44-4aa6-9de3-0f3e75b49f1b",
+          "name": "baroque"
+        }
+      ]
+    },
+    {
+      "keyword": "deck building",
+      "igdb_id": 52703,
+      "genres": [
+        {
+          "id": "a715278f-1580-409f-8078-4ffbc800e08b",
+          "name": "jazz"
+        },
+        {
+          "id": "6ed4e4d1-9a97-4e2c-b8df-083754f154f4",
+          "name": "classical"
+        }
+      ]
+    },
+    {
+      "keyword": "city builder",
+      "igdb_id": 3533,
+      "genres": [
+        {
+          "id": "6ed4e4d1-9a97-4e2c-b8df-083754f154f4",
+          "name": "classical"
+        },
+        {
+          "id": "608b0471-7531-4854-a348-e698c69cb699",
+          "name": "ambient"
+        }
+      ]
+    },
+    {
+      "keyword": "narrative",
+      "igdb_id": 17268,
+      "genres": [
+        {
+          "id": "f390be72-360b-41bb-a310-6a2e638779d2",
+          "name": "indie pop"
+        },
+        {
+          "id": "455f264b-db00-4716-991d-fbd32dc24523",
+          "name": "singer-songwriter"
+        }
+      ]
+    },
+    {
+      "keyword": "visual novel",
+      "igdb_id": null,
+      "genres": [
+        {
+          "id": "6ed4e4d1-9a97-4e2c-b8df-083754f154f4",
+          "name": "classical"
+        },
+        {
+          "id": "f390be72-360b-41bb-a310-6a2e638779d2",
+          "name": "indie pop"
+        }
+      ]
+    },
+    {
+      "keyword": "point and click",
+      "igdb_id": null,
+      "genres": [
+        {
+          "id": "608b0471-7531-4854-a348-e698c69cb699",
+          "name": "ambient"
+        },
+        {
+          "id": "a91eed3a-fdd0-494e-ade0-95ea4117f6eb",
+          "name": "folk"
+        }
+      ]
+    },
+    {
+      "keyword": "jrpg",
+      "igdb_id": 521,
+      "genres": [
+        {
+          "id": "eba7715e-ee26-4989-8d49-9db382955419",
+          "name": "j-pop"
+        },
+        {
+          "id": "f3fe6570-1e79-4ed5-8eb9-9ed64d631871",
+          "name": "orchestral"
+        }
+      ]
+    },
+    {
+      "keyword": "roguelike",
+      "igdb_id": 416,
+      "genres": [
+        {
+          "id": "462f9321-6103-49c9-b6db-96219bce6f62",
+          "name": "drum and bass"
+        },
+        {
+          "id": "89255676-1f14-4dd8-bbad-fca839d6aff4",
+          "name": "electronic"
+        }
+      ]
+    },
+    {
+      "keyword": "roguelite",
+      "igdb_id": 17292,
+      "genres": [
+        {
+          "id": "462f9321-6103-49c9-b6db-96219bce6f62",
+          "name": "drum and bass"
+        },
+        {
+          "id": "89255676-1f14-4dd8-bbad-fca839d6aff4",
+          "name": "electronic"
+        }
+      ]
+    },
+    {
+      "keyword": "space opera",
+      "igdb_id": 19113,
+      "genres": [
+        {
+          "id": "f3fe6570-1e79-4ed5-8eb9-9ed64d631871",
+          "name": "orchestral"
+        },
+        {
+          "id": "6ed4e4d1-9a97-4e2c-b8df-083754f154f4",
+          "name": "classical"
+        }
+      ]
+    },
+    {
+      "keyword": "local co-op",
+      "igdb_id": 1635,
+      "genres": [
+        {
+          "id": "e5bba957-8c91-496a-a675-c6d0c6b51c33",
+          "name": "dance"
+        },
+        {
+          "id": "911c7bbb-172d-4df8-9478-dbff4296e791",
+          "name": "pop"
+        }
+      ]
+    },
+    {
+      "keyword": "party game",
+      "igdb_id": null,
+      "genres": [
+        {
+          "id": "911c7bbb-172d-4df8-9478-dbff4296e791",
+          "name": "pop"
+        },
+        {
+          "id": "e5bba957-8c91-496a-a675-c6d0c6b51c33",
+          "name": "dance"
+        }
+      ]
+    },
+    {
+      "keyword": "multiplayer",
+      "igdb_id": 50415,
+      "genres": [
+        {
+          "id": "0e3fc579-2d24-4f20-9dae-736e1ec78798",
+          "name": "rock"
+        },
+        {
+          "id": "911c7bbb-172d-4df8-9478-dbff4296e791",
+          "name": "pop"
+        }
+      ]
+    },
+    {
+      "keyword": "co-op",
+      "igdb_id": null,
+      "genres": [
+        {
+          "id": "0e3fc579-2d24-4f20-9dae-736e1ec78798",
+          "name": "rock"
+        },
+        {
+          "id": "911c7bbb-172d-4df8-9478-dbff4296e791",
+          "name": "pop"
+        }
+      ]
+    },
+    {
+      "keyword": "sandbox",
+      "igdb_id": null,
+      "genres": [
+        {
+          "id": "0e3fc579-2d24-4f20-9dae-736e1ec78798",
+          "name": "rock"
+        },
+        {
+          "id": "89255676-1f14-4dd8-bbad-fca839d6aff4",
+          "name": "electronic"
+        }
+      ]
+    },
+    {
+      "keyword": "platformer",
+      "igdb_id": null,
+      "genres": [
+        {
+          "id": "103a65bb-35d9-4d27-9c9b-f35a458621ba",
+          "name": "chiptune"
+        },
+        {
+          "id": "89255676-1f14-4dd8-bbad-fca839d6aff4",
+          "name": "electronic"
+        }
+      ]
+    },
+    {
+      "keyword": "puzzle platformer",
+      "igdb_id": 4527,
+      "genres": [
+        {
+          "id": "f390be72-360b-41bb-a310-6a2e638779d2",
+          "name": "indie pop"
+        },
+        {
+          "id": "103a65bb-35d9-4d27-9c9b-f35a458621ba",
+          "name": "chiptune"
+        }
+      ]
+    },
+    {
+      "keyword": "cyberpunk",
+      "igdb_id": 103,
+      "genres": [
+        {
+          "id": "19565d07-8460-4773-8d54-149208a61bb4",
+          "name": "synthwave"
+        },
+        {
+          "id": "c3632505-be72-487c-8430-f85bd6b3f7c9",
+          "name": "darksynth"
+        }
+      ]
+    },
+    {
+      "keyword": "steampunk",
+      "igdb_id": 906,
+      "genres": [
+        {
+          "id": "060beed7-e597-4c42-8e25-5bf8bd5dd3cb",
+          "name": "industrial"
+        },
+        {
+          "id": "c4a72fcd-e291-43c8-a546-9ce1764ff31b",
+          "name": "dark wave"
+        }
+      ]
+    },
+    {
+      "keyword": "noir",
+      "igdb_id": 1136,
+      "genres": [
+        {
+          "id": "a715278f-1580-409f-8078-4ffbc800e08b",
+          "name": "jazz"
+        },
+        {
+          "id": "45eb1d9c-588c-4dc8-9394-a14b7c8f02bc",
+          "name": "trip hop"
+        }
+      ]
+    },
+    {
+      "keyword": "western",
+      "igdb_id": 9,
+      "genres": [
+        {
+          "id": "5f665615-7fb3-49d8-b541-62a7b239edbe",
+          "name": "country"
+        },
+        {
+          "id": "fe12b346-a10e-450f-bf81-fa20894b5ea2",
+          "name": "blues"
+        }
+      ]
+    },
+    {
+      "keyword": "mythology",
+      "igdb_id": 953,
+      "genres": [
+        {
+          "id": "34edc6ac-d431-4b36-be15-ecd17533e5e2",
+          "name": "celtic"
+        },
+        {
+          "id": "f3fe6570-1e79-4ed5-8eb9-9ed64d631871",
+          "name": "orchestral"
+        }
+      ]
+    },
+    {
+      "keyword": "mecha",
+      "igdb_id": 1448,
+      "genres": [
+        {
+          "id": "19565d07-8460-4773-8d54-149208a61bb4",
+          "name": "synthwave"
+        },
+        {
+          "id": "060beed7-e597-4c42-8e25-5bf8bd5dd3cb",
+          "name": "industrial"
+        }
+      ]
+    },
+    {
+      "keyword": "naval",
+      "igdb_id": 999,
+      "genres": [
+        {
+          "id": "34edc6ac-d431-4b36-be15-ecd17533e5e2",
+          "name": "celtic"
+        },
+        {
+          "id": "a91eed3a-fdd0-494e-ade0-95ea4117f6eb",
+          "name": "folk"
+        }
+      ]
+    },
+    {
+      "keyword": "time travel",
+      "igdb_id": 170,
+      "genres": [
+        {
+          "id": "19565d07-8460-4773-8d54-149208a61bb4",
+          "name": "synthwave"
+        },
+        {
+          "id": "608b0471-7531-4854-a348-e698c69cb699",
+          "name": "ambient"
+        }
+      ]
+    },
+    {
+      "keyword": "crafting",
+      "igdb_id": 510,
+      "genres": [
+        {
+          "id": "a91eed3a-fdd0-494e-ade0-95ea4117f6eb",
+          "name": "folk"
+        },
+        {
+          "id": "36917620-240a-4fed-abcb-7be611ac3834",
+          "name": "indie folk"
+        }
+      ]
+    },
+    {
+      "keyword": "farming",
+      "igdb_id": 1103,
+      "genres": [
+        {
+          "id": "a91eed3a-fdd0-494e-ade0-95ea4117f6eb",
+          "name": "folk"
+        },
+        {
+          "id": "36917620-240a-4fed-abcb-7be611ac3834",
+          "name": "indie folk"
+        }
+      ]
+    }
+  ]
+}

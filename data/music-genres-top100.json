@@ -1,0 +1,452 @@
+{
+  "generated": "2026-05-21T19:01:55.159Z",
+  "source": "MusicBrainz genre/all, curated to top 100",
+  "note": "To add more genres, append to TOP_GENRES in scripts/filter-top-genres.mjs and re-run.",
+  "count": 111,
+  "genres": [
+    {
+      "id": "0e3fc579-2d24-4f20-9dae-736e1ec78798",
+      "name": "rock"
+    },
+    {
+      "id": "911c7bbb-172d-4df8-9478-dbff4296e791",
+      "name": "pop"
+    },
+    {
+      "id": "52faa157-6bad-4d86-a0ab-d4dec7d2513c",
+      "name": "hip hop"
+    },
+    {
+      "id": "a715278f-1580-409f-8078-4ffbc800e08b",
+      "name": "jazz"
+    },
+    {
+      "id": "6ed4e4d1-9a97-4e2c-b8df-083754f154f4",
+      "name": "classical"
+    },
+    {
+      "id": "cc28f5aa-5e19-487c-88e1-e56b022f1fdd",
+      "name": "metal"
+    },
+    {
+      "id": "89255676-1f14-4dd8-bbad-fca839d6aff4",
+      "name": "electronic"
+    },
+    {
+      "id": "fe12b346-a10e-450f-bf81-fa20894b5ea2",
+      "name": "blues"
+    },
+    {
+      "id": "5f665615-7fb3-49d8-b541-62a7b239edbe",
+      "name": "country"
+    },
+    {
+      "id": "31be54b2-4d0c-42df-aa44-c496c7b4c3c3",
+      "name": "r&b"
+    },
+    {
+      "id": "a91eed3a-fdd0-494e-ade0-95ea4117f6eb",
+      "name": "folk"
+    },
+    {
+      "id": "8cc9b280-230b-4a3a-b1e2-8acab0744dd3",
+      "name": "punk"
+    },
+    {
+      "id": "1b5e7b16-336b-473e-a364-5120413a9827",
+      "name": "soul"
+    },
+    {
+      "id": "02b2f720-d06e-42ce-85c2-1ecd4191ffcb",
+      "name": "reggae"
+    },
+    {
+      "id": "608b0471-7531-4854-a348-e698c69cb699",
+      "name": "ambient"
+    },
+    {
+      "id": "e5bba957-8c91-496a-a675-c6d0c6b51c33",
+      "name": "dance"
+    },
+    {
+      "id": "fe4ba6a1-9873-4fd0-a12b-a70c81818514",
+      "name": "funk"
+    },
+    {
+      "id": "a04d680b-b5c5-4f6a-87a3-f9f1ff98e3ea",
+      "name": "disco"
+    },
+    {
+      "id": "08289b42-7e41-4987-9263-c28bb4c59da0",
+      "name": "gospel"
+    },
+    {
+      "id": "7369bb8b-3399-4180-8cb2-4e37e0e7b0e7",
+      "name": "latin"
+    },
+    {
+      "id": "6c76d9ec-0924-4fc9-bb22-91a695ca09d6",
+      "name": "new age"
+    },
+    {
+      "id": "f3fe6570-1e79-4ed5-8eb9-9ed64d631871",
+      "name": "orchestral"
+    },
+    {
+      "id": "68c81274-5770-4e7b-a4bf-ab0d7d425d99",
+      "name": "experimental"
+    },
+    {
+      "id": "b1c0c2ad-e5ae-4bb6-a1be-d66e195fd2d7",
+      "name": "avant-garde"
+    },
+    {
+      "id": "455f264b-db00-4716-991d-fbd32dc24523",
+      "name": "singer-songwriter"
+    },
+    {
+      "id": "ceeaa283-5d7b-4202-8d1d-e25d116b2a18",
+      "name": "alternative rock"
+    },
+    {
+      "id": "51cb9f91-e6a2-41bf-891f-e78e3f1e52ab",
+      "name": "hard rock"
+    },
+    {
+      "id": "ccd19ebf-052c-4afe-8ad9-fbb0a73f94a7",
+      "name": "indie rock"
+    },
+    {
+      "id": "93244085-20e5-4f16-9067-1d19143b3810",
+      "name": "classic rock"
+    },
+    {
+      "id": "ae9b8279-3959-48d8-8a88-741a7f6d4a48",
+      "name": "progressive rock"
+    },
+    {
+      "id": "146ef761-5ad9-48b4-b0b3-483104f7da48",
+      "name": "psychedelic rock"
+    },
+    {
+      "id": "3f08faa9-6c3e-4b6d-b4b8-08eea45954e2",
+      "name": "grunge"
+    },
+    {
+      "id": "f6d8cadd-6a5e-4ec9-9c2b-996b5332a639",
+      "name": "post-punk"
+    },
+    {
+      "id": "0bfffa19-4e4a-4bf7-bf53-6ec44f0a2f8e",
+      "name": "post-rock"
+    },
+    {
+      "id": "a4012b2e-5c27-4f81-8781-9ae5998d882c",
+      "name": "shoegaze"
+    },
+    {
+      "id": "8e5474b7-f445-49a7-866d-0f8e34b0a519",
+      "name": "noise rock"
+    },
+    {
+      "id": "b7bb11c3-bb83-4047-af65-1e8aba89039f",
+      "name": "garage rock"
+    },
+    {
+      "id": "b7ef058e-6d83-4ca4-8123-9724bff4648b",
+      "name": "art rock"
+    },
+    {
+      "id": "54d89e62-5bfb-42bc-a321-9230e6fdcd75",
+      "name": "glam rock"
+    },
+    {
+      "id": "58e325d5-54fd-4e98-b39a-3aa6bc319273",
+      "name": "blues rock"
+    },
+    {
+      "id": "f1a053eb-61bb-448a-964d-35784c4ae8c1",
+      "name": "rockabilly"
+    },
+    {
+      "id": "618704fc-daac-44a2-92c9-89e3b1a2fc8c",
+      "name": "power pop"
+    },
+    {
+      "id": "a6719055-99c4-47eb-beaa-71081f2376f9",
+      "name": "heavy metal"
+    },
+    {
+      "id": "12568698-97cc-49a9-80ab-9c5e3fe4dd33",
+      "name": "black metal"
+    },
+    {
+      "id": "eacfa027-2fad-413f-a2f1-80fa43674f0b",
+      "name": "death metal"
+    },
+    {
+      "id": "cc4cf136-5690-4ee3-a62b-b172febfe322",
+      "name": "thrash metal"
+    },
+    {
+      "id": "db815815-60fe-44a3-9859-2232df479dc9",
+      "name": "doom metal"
+    },
+    {
+      "id": "62f88295-0605-4ce8-958b-2e0063ece47e",
+      "name": "metalcore"
+    },
+    {
+      "id": "2a4cae89-5a5a-44b7-9cf8-bf92c38a31dc",
+      "name": "symphonic metal"
+    },
+    {
+      "id": "f5b0242a-ede0-4929-9361-4eddeb0516b5",
+      "name": "folk metal"
+    },
+    {
+      "id": "a2782cb6-1cd0-477c-a61d-b3f8b42dd1b3",
+      "name": "house"
+    },
+    {
+      "id": "41fe3260-fcc1-450b-bd5a-803886c56912",
+      "name": "techno"
+    },
+    {
+      "id": "2afc2320-384f-43a4-a71e-1b763c485045",
+      "name": "trance"
+    },
+    {
+      "id": "462f9321-6103-49c9-b6db-96219bce6f62",
+      "name": "drum and bass"
+    },
+    {
+      "id": "1b50083b-1afa-4778-82c8-548b309af783",
+      "name": "dubstep"
+    },
+    {
+      "id": "3976e9ba-16d0-461d-b732-99408a0374ba",
+      "name": "edm"
+    },
+    {
+      "id": "19565d07-8460-4773-8d54-149208a61bb4",
+      "name": "synthwave"
+    },
+    {
+      "id": "c3632505-be72-487c-8430-f85bd6b3f7c9",
+      "name": "darksynth"
+    },
+    {
+      "id": "103a65bb-35d9-4d27-9c9b-f35a458621ba",
+      "name": "chiptune"
+    },
+    {
+      "id": "e837fa08-f314-428f-af96-ceed9858e3b2",
+      "name": "vaporwave"
+    },
+    {
+      "id": "01ecf8e4-7f7a-4145-ae97-504d3109633d",
+      "name": "dark ambient"
+    },
+    {
+      "id": "cc2327cf-88a3-476b-950c-296c382eabd9",
+      "name": "ambient house"
+    },
+    {
+      "id": "45eb1d9c-588c-4dc8-9394-a14b7c8f02bc",
+      "name": "trip hop"
+    },
+    {
+      "id": "3b8f3f65-6caa-47c8-b076-fa59dfb69c43",
+      "name": "breakbeat"
+    },
+    {
+      "id": "060beed7-e597-4c42-8e25-5bf8bd5dd3cb",
+      "name": "industrial"
+    },
+    {
+      "id": "c4a72fcd-e291-43c8-a546-9ce1764ff31b",
+      "name": "dark wave"
+    },
+    {
+      "id": "65e2f3ad-e0bd-4627-bd83-cba7c8b6d011",
+      "name": "lo-fi"
+    },
+    {
+      "id": "d92aaf30-5941-4a65-b741-d9d48c80772a",
+      "name": "lo-fi hip hop"
+    },
+    {
+      "id": "7232e5df-8466-421f-ad5a-ce2048e5522d",
+      "name": "chillout"
+    },
+    {
+      "id": "cc38aba3-48ed-439a-83b9-f81a34a66598",
+      "name": "downtempo"
+    },
+    {
+      "id": "f390be72-360b-41bb-a310-6a2e638779d2",
+      "name": "indie pop"
+    },
+    {
+      "id": "6242615b-5620-465b-b6fb-2e593e90cbad",
+      "name": "dream pop"
+    },
+    {
+      "id": "f0843e91-c025-4dd7-8aef-6fe3d35470d9",
+      "name": "chamber pop"
+    },
+    {
+      "id": "ef0c2769-9c8f-49fc-b66e-27b8242b004a",
+      "name": "emo"
+    },
+    {
+      "id": "56407f9d-3398-4bf3-bbbd-ea372fa5adeb",
+      "name": "new wave"
+    },
+    {
+      "id": "9a339aa8-a0e5-450c-95a7-b11517bb508f",
+      "name": "trap"
+    },
+    {
+      "id": "1e5e18e5-4e70-4a73-942a-c6c79c1aefe2",
+      "name": "drill"
+    },
+    {
+      "id": "d8048b43-9edb-4e1a-aa88-bb91fa847d4a",
+      "name": "boom bap"
+    },
+    {
+      "id": "4a28dad3-1224-4b9b-bd4b-e03e03791856",
+      "name": "old school hip hop"
+    },
+    {
+      "id": "03a8749c-93e6-4b71-8204-b33de116d8fd",
+      "name": "underground hip hop"
+    },
+    {
+      "id": "12b013ff-cf03-4fa0-8e1b-c9b7f5d27f90",
+      "name": "hardcore hip hop"
+    },
+    {
+      "id": "2377ff19-83e7-4873-b425-dce6d1ad4ef4",
+      "name": "jazz fusion"
+    },
+    {
+      "id": "a1f1dcc8-6078-4c12-90b7-47e3080e330c",
+      "name": "smooth jazz"
+    },
+    {
+      "id": "ac30756b-55a7-4dc3-8908-8f94c93318d0",
+      "name": "bebop"
+    },
+    {
+      "id": "5fc86669-d9ba-4716-8090-eff39081090e",
+      "name": "cool jazz"
+    },
+    {
+      "id": "3c31635b-a5a7-44eb-ab9d-4bbde11da2d4",
+      "name": "free jazz"
+    },
+    {
+      "id": "286f9168-9c46-4e41-94a1-1aa4aeb93b8c",
+      "name": "neo soul"
+    },
+    {
+      "id": "dd497eac-e915-49a9-b1e4-482792acf397",
+      "name": "new jack swing"
+    },
+    {
+      "id": "fcc58a18-9326-4c92-8b29-c294d44379c3",
+      "name": "afrobeat"
+    },
+    {
+      "id": "b8793fdb-bbc8-4418-a6f8-05eafbbe07ef",
+      "name": "afrobeats"
+    },
+    {
+      "id": "6c3503e3-bae3-42de-9e4c-7861f2053fbe",
+      "name": "dancehall"
+    },
+    {
+      "id": "573a284f-2ae3-4636-af36-10fc1078d295",
+      "name": "bossa nova"
+    },
+    {
+      "id": "2447a0ec-e65f-48c7-b402-05cfe5c62cb7",
+      "name": "samba"
+    },
+    {
+      "id": "717f442d-59d1-4349-a14e-c4874acd3509",
+      "name": "salsa"
+    },
+    {
+      "id": "7cd4173c-fef8-4e99-a527-98a25b6487c0",
+      "name": "cumbia"
+    },
+    {
+      "id": "3f5f955d-f505-484a-b397-d0bf0760d8f3",
+      "name": "merengue"
+    },
+    {
+      "id": "49fa872d-561c-4f8a-aea4-fbe7f67e1bd6",
+      "name": "bolero"
+    },
+    {
+      "id": "267b14aa-3e3c-4615-803c-0255a81c8203",
+      "name": "tango"
+    },
+    {
+      "id": "961c6dad-8cf0-47ab-bc09-ccd011f9ef28",
+      "name": "flamenco"
+    },
+    {
+      "id": "34edc6ac-d431-4b36-be15-ecd17533e5e2",
+      "name": "celtic"
+    },
+    {
+      "id": "65877068-2116-4af6-89a2-838179a7e103",
+      "name": "ska"
+    },
+    {
+      "id": "bb14fb18-af6b-4547-9130-47fc4b208f48",
+      "name": "reggaeton"
+    },
+    {
+      "id": "9e44c2c9-8c44-4aa6-9de3-0f3e75b49f1b",
+      "name": "baroque"
+    },
+    {
+      "id": "8d9a00db-0b8b-41ff-9af7-d0f96793bdc5",
+      "name": "minimalism"
+    },
+    {
+      "id": "a190bb32-e0a7-4c56-b142-5cf9cfcfa713",
+      "name": "contemporary classical"
+    },
+    {
+      "id": "bdebe8fd-c5b6-4b89-bb2a-ece612f1caa7",
+      "name": "romantic classical"
+    },
+    {
+      "id": "c89a76aa-2149-499e-946b-8299aa2f4ab3",
+      "name": "dungeon synth"
+    },
+    {
+      "id": "fd7b5582-e69c-40ad-90b1-d31db33be612",
+      "name": "dark jazz"
+    },
+    {
+      "id": "b74b3b6c-0700-46b1-aa55-1f2869a3bd1a",
+      "name": "k-pop"
+    },
+    {
+      "id": "eba7715e-ee26-4989-8d49-9db382955419",
+      "name": "j-pop"
+    },
+    {
+      "id": "36917620-240a-4fed-abcb-7be611ac3834",
+      "name": "indie folk"
+    }
+  ]
+}

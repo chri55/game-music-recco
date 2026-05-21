@@ -18,14 +18,6 @@ function gameInfoToRanked(game: GameInfo, rank: number): RankedGame {
   }
 }
 
-const AUDIO_KEYS: Array<{ key: keyof MusicSeedsResponse['audioTarget']; label: string }> = [
-  { key: 'energy', label: 'Energy' },
-  { key: 'valence', label: 'Valence' },
-  { key: 'danceability', label: 'Danceability' },
-  { key: 'acousticness', label: 'Acousticness' },
-  { key: 'instrumentalness', label: 'Instrumentalness' },
-  { key: 'tempo', label: 'Tempo (norm)' },
-]
 
 export default function DevMusicDebug() {
   // ── Section 1: game builder ─────────────────────────────────────
@@ -102,7 +94,7 @@ export default function DevMusicDebug() {
     <div className={styles.page}>
       <h1 className={styles.pageTitle}>Music Debug</h1>
       <p className={styles.hint}>
-        Build a game ranking → get genre seeds &amp; audio target. Test genre strings against Spotify directly.
+        Build a game ranking → get genre seeds. Test genre strings against Spotify directly.
       </p>
 
       {/* ── Section 1: Music Seeds ───────────────────────────── */}
@@ -201,22 +193,6 @@ export default function DevMusicDebug() {
                 ))}
               </div>
 
-              <p className={styles.seedsLabel}>Audio Target</p>
-              <div className={styles.audioGrid}>
-                {AUDIO_KEYS.map(({ key, label }) => {
-                  const val = seeds.audioTarget[key]
-                  if (val === undefined) return null
-                  return (
-                    <div key={key} className={styles.audioRow}>
-                      <span className={styles.audioKey}>{label}</span>
-                      <span className={styles.audioVal}>{val.toFixed(2)}</span>
-                      <div className={styles.audioBar}>
-                        <div className={styles.audioBarFill} style={{ width: `${val * 100}%` }} />
-                      </div>
-                    </div>
-                  )
-                })}
-              </div>
             </div>
           )}
         </div>
