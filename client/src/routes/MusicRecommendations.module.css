@@ -260,6 +260,47 @@
   color: var(--color-text);
 }
 
+/* ── Year filter ───────────────────────────────────── */
+.yearGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-md);
+}
+
+.yearInputs {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  flex-wrap: wrap;
+}
+
+.yearInput {
+  width: 80px;
+  padding: 5px 8px;
+  font-size: var(--text-sm);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text);
+  -moz-appearance: textfield;
+}
+
+.yearInput::-webkit-outer-spin-button,
+.yearInput::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+}
+
+.yearInput:focus {
+  outline: none;
+  border-color: var(--color-primary);
+}
+
+.yearSep {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
 /* ── Genre seeds banner ────────────────────────────── */
 .seedsBanner {
   display: flex;

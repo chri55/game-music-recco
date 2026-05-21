@@ -102,6 +102,10 @@ export default function MusicRecommendations() {
   const [covers, setCovers] = useState<Record<number, string | null>>({})
   const [includeHistory, setIncludeHistory] = useState(false)
   const [mode, setMode] = useState<DiscoveryMode>('default')
+  const [yearMode, setYearMode] = useState<'any' | 'year' | 'range'>('any')
+  const [yearValue, setYearValue] = useState('')
+  const [yearFrom, setYearFrom] = useState('')
+  const [yearTo, setYearTo] = useState('')
   const [dragIndex, setDragIndex] = useState<number | null>(null)
   const [dragOverIndex, setDragOverIndex] = useState<number | null>(null)
   const [results, setResults] = useState<MusicRecommendResponse | null>(null)
@@ -200,7 +204,13 @@ export default function MusicRecommendations() {
     setIsLoading(true)
     setActiveTab('albums')
     try {
-      const data = await fetchMusic({ games: rankedGames, includeHistory, count: 12, mode }).unwrap()
+      const yearParams =
+        yearMode === 'year' && yearValue
+          ? { yearFrom: parseInt(yearValue), yearTo: parseInt(yearValue) }
+          : yearMode === 'range' && yearFrom
+          ? { yearFrom: parseInt(yearFrom), yearTo: yearTo ? parseInt(yearTo) : undefined }
+          : {}
+      const data = await fetchMusic({ games: rankedGames, includeHistory, count: 12, mode, ...yearParams }).unwrap()
       setResults(data)
     } catch (err: any) {
       setError(err?.data?.error ?? 'Unknown error')
@@ -318,6 +328,57 @@ export default function MusicRecommendations() {
               </label>
             ))}
           </div>
+        </div>
+
+        <div className={styles.yearGroup}>
+          <span className={styles.modeLabel}>Release year (Albums only)</span>
+          <div className={styles.modeOptions}>
+            {([['any', 'Any'], ['year', 'Year'], ['range', 'Range']] as const).map(([value, label]) => (
+              <label key={value} className={styles.modeOption}>
+                <input type="radio" name="yearMode" value={value} checked={yearMode === value} onChange={() => setYearMode(value)} />
+                {label}
+              </label>
+            ))}
+          </div>
+          {yearMode === 'year' && (
+            <div className={styles.yearInputs}>
+              <input
+                type="number"
+                className={styles.yearInput}
+                placeholder="e.g. 2020"
+                min={1950}
+                max={new Date().getFullYear()}
+                value={yearValue}
+                onChange={e => setYearValue(e.target.value)}
+                aria-label="Year"
+              />
+            </div>
+          )}
+          {yearMode === 'range' && (
+            <div className={styles.yearInputs}>
+              <input
+                type="number"
+                className={styles.yearInput}
+                placeholder="From"
+                min={1950}
+                max={new Date().getFullYear()}
+                value={yearFrom}
+                onChange={e => setYearFrom(e.target.value)}
+                aria-label="From year"
+              />
+              <span className={styles.yearSep}>–</span>
+              <input
+                type="number"
+                className={styles.yearInput}
+                placeholder="To"
+                min={1950}
+                max={new Date().getFullYear()}
+                value={yearTo}
+                onChange={e => setYearTo(e.target.value)}
+                aria-label="To year"
+              />
+            </div>
+          )}
         </div>
 
         <div className={styles.buttonRow}>

@@ -174,11 +174,13 @@ export async function searchByGenre(
   limit = 10,
   offset = 0,
   tags: string[] = [],
+  year?: string,
 ): Promise<{ artists: any[]; albums: any[] }> {
   const list = Array.isArray(genres) ? genres : [genres];
   const genreStr = `genre=${list.join(',')}`;
   const tagStr = tags.map(t => `tag:${t}`).join(' ');
-  const q = encodeURIComponent([genreStr, tagStr].filter(Boolean).join('&')).replaceAll('%20', '+');
+  const yearStr = year ? `year:${year}` : '';
+  const q = encodeURIComponent([genreStr, tagStr, yearStr].filter(Boolean).join('&')).replaceAll('%20', '+');
   const data = await spotifyFetch(session, `/search?q=${q}&type=album,artist&limit=${limit}&offset=${offset}`);
   return {
     artists: data.artists?.items ?? [],
@@ -190,12 +192,10 @@ export async function searchAlbumsByArtist(
   session: SpotifySession,
   artistName: string,
   limit = 5,
+  year?: string,
 ): Promise<any[]> {
-  const params = new URLSearchParams({
-    q: `artist:"${artistName}"`,
-    type: 'album',
-    limit: String(limit),
-  });
+  const q = [`artist:"${artistName}"`, year ? `year:${year}` : ''].filter(Boolean).join(' ');
+  const params = new URLSearchParams({ q, type: 'album', limit: String(limit) });
   const data = await spotifyFetch(session, `/search?${params}`);
   return data.albums?.items ?? [];
 }

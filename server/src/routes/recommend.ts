@@ -248,16 +248,22 @@ router.post('/music', ...middleware, async (req, res) => {
       return res.status(400).json({ error: 'games is required (non-empty array)' });
     }
 
+    const yearFrom = req.body.yearFrom as number | undefined;
+    const yearTo   = req.body.yearTo   as number | undefined;
+    const year = yearFrom && yearTo && yearFrom !== yearTo
+      ? `${yearFrom}-${yearTo}`
+      : yearFrom ? String(yearFrom) : undefined;
+
     const { genreSeeds, matchedTags } = buildReverseMap(games);
     const top3Genres = [...new Set(genreSeeds)].slice(0, 3);
-    console.log('[/recommend/music] top genres:', top3Genres, '| matched tags:', matchedTags.slice(0, 6));
+    console.log('[/recommend/music] top genres:', top3Genres, '| matched tags:', matchedTags.slice(0, 6), '| year:', year ?? 'any');
 
     // Step 3 — parallel artist searches, one per genre; cached briefly for variety
     const artistBatches = await Promise.all(
       top3Genres.map(genre =>
         cacheWrap(`spotify:genre-artists:${genre}`, GENRE_ARTIST_TTL, async () => {
           try {
-            const { artists } = await searchByGenre(req.session, [genre], ARTISTS_PER_GENRE, randomInt(0, 500));
+            const { artists } = await searchByGenre(req.session, [genre], ARTISTS_PER_GENRE, randomInt(0, 500), []);
             return artists;
           } catch {
             return [] as any[];
@@ -279,13 +285,14 @@ router.post('/music', ...middleware, async (req, res) => {
         })
     );
 
-    // Step 4 — fetch albums per artist in parallel; cached 24 h per artist
+    // Step 4 — fetch albums per artist in parallel; year-filtered and cached per artist+year
     const savedAlbumIds = await getSavedAlbumIds(req.session);
+    const albumCacheKeySuffix = year ? `:${year}` : '';
 
     const albumBatches = await Promise.all(
       rawArtists.map((artist: any) =>
-        cacheWrap(`spotify:artist-albums:${artist.id}`, ARTIST_ALBUMS_TTL, () =>
-          searchAlbumsByArtist(req.session, artist.name, ALBUMS_PER_ARTIST)
+        cacheWrap(`spotify:artist-albums:${artist.id}${albumCacheKeySuffix}`, ARTIST_ALBUMS_TTL, () =>
+          searchAlbumsByArtist(req.session, artist.name, ALBUMS_PER_ARTIST, year)
         )
       )
     );

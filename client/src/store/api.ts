@@ -6,6 +6,8 @@ export interface MusicRecommendParams {
   includeHistory?: boolean;
   count?: number;
   mode?: DiscoveryMode;
+  yearFrom?: number;
+  yearTo?: number;
 }
 
 export interface RecommendGamesParams {
@@ -85,10 +87,10 @@ export const api = createApi({
         `/dev/genre-search?genre=${encodeURIComponent(genre)}&type=${type}`,
     }),
     getMusicRecommendations: builder.query<MusicRecommendResponse, MusicRecommendParams>({
-      query: ({ games, includeHistory = false, count = 12, mode = 'default' }) => ({
+      query: ({ games, includeHistory = false, count = 12, mode = 'default', yearFrom, yearTo }) => ({
         url: '/recommend/music',
         method: 'POST',
-        body: { games, includeHistory, count, mode },
+        body: { games, includeHistory, count, mode, yearFrom, yearTo },
       }),
     }),
   }),

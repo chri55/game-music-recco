@@ -29,10 +29,10 @@ function Nav() {
         My listening history
       </Link>
       <Link href="/playlist" className={[styles.navLink, onPlaylist ? styles.active : ''].filter(Boolean).join(' ')}>
-        Playlist / Album
+        Music to Games
       </Link>
       <Link href="/music" className={[styles.navLink, onMusic ? styles.active : ''].filter(Boolean).join(' ')}>
-        Games → Music
+        Games to Music
       </Link>
       <span className={styles.navSpacer} />
       <button className={styles.themeToggle} onClick={toggle}>
