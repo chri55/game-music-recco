@@ -20,6 +20,11 @@ router.get('/analyze', ...middleware, async (req, res) => {
     const spotifyType = req.query.spotifyType as 'playlist' | 'album' | undefined;
     const spotifyId = req.query.spotifyId as string | undefined;
     const timeRange = (req.query.timeRange as string) || 'medium_term';
+
+    if (spotifyId && !/^[A-Za-z0-9]{22}$/.test(spotifyId)) {
+      return res.status(400).json({ error: 'Invalid Spotify ID format' });
+    }
+
     let audioFeatures: any[];
 
     if (spotifyType && spotifyId) {
