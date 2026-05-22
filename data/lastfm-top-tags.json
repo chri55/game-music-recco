@@ -1,0 +1,706 @@
+{
+  "fetched": "2026-05-22T00:25:00.720Z",
+  "count": 100,
+  "tags": [
+    {
+      "rank": 1,
+      "name": "rock",
+      "reach": 403067,
+      "taggings": 4071635,
+      "url": "https://www.last.fm/tag/rock"
+    },
+    {
+      "rank": 2,
+      "name": "electronic",
+      "reach": 262420,
+      "taggings": 2502343,
+      "url": "https://www.last.fm/tag/electronic"
+    },
+    {
+      "rank": 3,
+      "name": "seen live",
+      "reach": 82561,
+      "taggings": 2195799,
+      "url": "https://www.last.fm/tag/seen+live"
+    },
+    {
+      "rank": 4,
+      "name": "alternative",
+      "reach": 267309,
+      "taggings": 2131863,
+      "url": "https://www.last.fm/tag/alternative"
+    },
+    {
+      "rank": 5,
+      "name": "pop",
+      "reach": 233946,
+      "taggings": 2085176,
+      "url": "https://www.last.fm/tag/pop"
+    },
+    {
+      "rank": 6,
+      "name": "indie",
+      "reach": 260594,
+      "taggings": 2066201,
+      "url": "https://www.last.fm/tag/indie"
+    },
+    {
+      "rank": 7,
+      "name": "female vocalists",
+      "reach": 169187,
+      "taggings": 1634977,
+      "url": "https://www.last.fm/tag/female+vocalists"
+    },
+    {
+      "rank": 8,
+      "name": "metal",
+      "reach": 159093,
+      "taggings": 1306662,
+      "url": "https://www.last.fm/tag/metal"
+    },
+    {
+      "rank": 9,
+      "name": "alternative rock",
+      "reach": 170362,
+      "taggings": 1232636,
+      "url": "https://www.last.fm/tag/alternative+rock"
+    },
+    {
+      "rank": 10,
+      "name": "jazz",
+      "reach": 150055,
+      "taggings": 1197789,
+      "url": "https://www.last.fm/tag/jazz"
+    },
+    {
+      "rank": 11,
+      "name": "classic rock",
+      "reach": 137120,
+      "taggings": 1149517,
+      "url": "https://www.last.fm/tag/classic+rock"
+    },
+    {
+      "rank": 12,
+      "name": "ambient",
+      "reach": 150344,
+      "taggings": 1127579,
+      "url": "https://www.last.fm/tag/ambient"
+    },
+    {
+      "rank": 13,
+      "name": "experimental",
+      "reach": 145552,
+      "taggings": 1113929,
+      "url": "https://www.last.fm/tag/experimental"
+    },
+    {
+      "rank": 14,
+      "name": "folk",
+      "reach": 151428,
+      "taggings": 960165,
+      "url": "https://www.last.fm/tag/folk"
+    },
+    {
+      "rank": 15,
+      "name": "indie rock",
+      "reach": 137551,
+      "taggings": 931179,
+      "url": "https://www.last.fm/tag/indie+rock"
+    },
+    {
+      "rank": 16,
+      "name": "punk",
+      "reach": 145586,
+      "taggings": 921004,
+      "url": "https://www.last.fm/tag/punk"
+    },
+    {
+      "rank": 17,
+      "name": "Hip-Hop",
+      "reach": 131523,
+      "taggings": 920531,
+      "url": "https://www.last.fm/tag/Hip-Hop"
+    },
+    {
+      "rank": 18,
+      "name": "hard rock",
+      "reach": 115350,
+      "taggings": 915010,
+      "url": "https://www.last.fm/tag/hard+rock"
+    },
+    {
+      "rank": 19,
+      "name": "black metal",
+      "reach": 64621,
+      "taggings": 907571,
+      "url": "https://www.last.fm/tag/black+metal"
+    },
+    {
+      "rank": 20,
+      "name": "instrumental",
+      "reach": 126208,
+      "taggings": 890383,
+      "url": "https://www.last.fm/tag/instrumental"
+    },
+    {
+      "rank": 21,
+      "name": "singer-songwriter",
+      "reach": 110085,
+      "taggings": 858752,
+      "url": "https://www.last.fm/tag/singer-songwriter"
+    },
+    {
+      "rank": 22,
+      "name": "dance",
+      "reach": 134448,
+      "taggings": 821178,
+      "url": "https://www.last.fm/tag/dance"
+    },
+    {
+      "rank": 23,
+      "name": "80s",
+      "reach": 100683,
+      "taggings": 798320,
+      "url": "https://www.last.fm/tag/80s"
+    },
+    {
+      "rank": 24,
+      "name": "death metal",
+      "reach": 72982,
+      "taggings": 762708,
+      "url": "https://www.last.fm/tag/death+metal"
+    },
+    {
+      "rank": 25,
+      "name": "Progressive rock",
+      "reach": 96812,
+      "taggings": 756121,
+      "url": "https://www.last.fm/tag/Progressive+rock"
+    },
+    {
+      "rank": 26,
+      "name": "heavy metal",
+      "reach": 90925,
+      "taggings": 752732,
+      "url": "https://www.last.fm/tag/heavy+metal"
+    },
+    {
+      "rank": 27,
+      "name": "hardcore",
+      "reach": 99665,
+      "taggings": 722693,
+      "url": "https://www.last.fm/tag/hardcore"
+    },
+    {
+      "rank": 28,
+      "name": "british",
+      "reach": 93568,
+      "taggings": 700751,
+      "url": "https://www.last.fm/tag/british"
+    },
+    {
+      "rank": 29,
+      "name": "soul",
+      "reach": 102175,
+      "taggings": 696373,
+      "url": "https://www.last.fm/tag/soul"
+    },
+    {
+      "rank": 30,
+      "name": "chillout",
+      "reach": 103628,
+      "taggings": 652770,
+      "url": "https://www.last.fm/tag/chillout"
+    },
+    {
+      "rank": 31,
+      "name": "electronica",
+      "reach": 102568,
+      "taggings": 639211,
+      "url": "https://www.last.fm/tag/electronica"
+    },
+    {
+      "rank": 32,
+      "name": "rap",
+      "reach": 111084,
+      "taggings": 627895,
+      "url": "https://www.last.fm/tag/rap"
+    },
+    {
+      "rank": 33,
+      "name": "industrial",
+      "reach": 85181,
+      "taggings": 586444,
+      "url": "https://www.last.fm/tag/industrial"
+    },
+    {
+      "rank": 34,
+      "name": "punk rock",
+      "reach": 98483,
+      "taggings": 582538,
+      "url": "https://www.last.fm/tag/punk+rock"
+    },
+    {
+      "rank": 35,
+      "name": "Classical",
+      "reach": 74960,
+      "taggings": 580867,
+      "url": "https://www.last.fm/tag/Classical"
+    },
+    {
+      "rank": 36,
+      "name": "Soundtrack",
+      "reach": 85895,
+      "taggings": 577992,
+      "url": "https://www.last.fm/tag/Soundtrack"
+    },
+    {
+      "rank": 37,
+      "name": "blues",
+      "reach": 96471,
+      "taggings": 556392,
+      "url": "https://www.last.fm/tag/blues"
+    },
+    {
+      "rank": 38,
+      "name": "thrash metal",
+      "reach": 62985,
+      "taggings": 526653,
+      "url": "https://www.last.fm/tag/thrash+metal"
+    },
+    {
+      "rank": 39,
+      "name": "90s",
+      "reach": 57181,
+      "taggings": 501403,
+      "url": "https://www.last.fm/tag/90s"
+    },
+    {
+      "rank": 40,
+      "name": "metalcore",
+      "reach": 68587,
+      "taggings": 501206,
+      "url": "https://www.last.fm/tag/metalcore"
+    },
+    {
+      "rank": 41,
+      "name": "psychedelic",
+      "reach": 78693,
+      "taggings": 487562,
+      "url": "https://www.last.fm/tag/psychedelic"
+    },
+    {
+      "rank": 42,
+      "name": "acoustic",
+      "reach": 111818,
+      "taggings": 486202,
+      "url": "https://www.last.fm/tag/acoustic"
+    },
+    {
+      "rank": 43,
+      "name": "bookmark",
+      "reach": 177,
+      "taggings": 486023,
+      "url": "https://www.last.fm/tag/bookmark"
+    },
+    {
+      "rank": 44,
+      "name": "japanese",
+      "reach": 50360,
+      "taggings": 480980,
+      "url": "https://www.last.fm/tag/japanese"
+    },
+    {
+      "rank": 45,
+      "name": "hip hop",
+      "reach": 80608,
+      "taggings": 466108,
+      "url": "https://www.last.fm/tag/hip+hop"
+    },
+    {
+      "rank": 46,
+      "name": "post-rock",
+      "reach": 66289,
+      "taggings": 459493,
+      "url": "https://www.last.fm/tag/post-rock"
+    },
+    {
+      "rank": 47,
+      "name": "Progressive metal",
+      "reach": 62938,
+      "taggings": 455212,
+      "url": "https://www.last.fm/tag/Progressive+metal"
+    },
+    {
+      "rank": 48,
+      "name": "House",
+      "reach": 75005,
+      "taggings": 453155,
+      "url": "https://www.last.fm/tag/House"
+    },
+    {
+      "rank": 49,
+      "name": "german",
+      "reach": 59888,
+      "taggings": 447599,
+      "url": "https://www.last.fm/tag/german"
+    },
+    {
+      "rank": 50,
+      "name": "techno",
+      "reach": 72597,
+      "taggings": 447089,
+      "url": "https://www.last.fm/tag/techno"
+    },
+    {
+      "rank": 51,
+      "name": "new wave",
+      "reach": 64964,
+      "taggings": 440493,
+      "url": "https://www.last.fm/tag/new+wave"
+    },
+    {
+      "rank": 52,
+      "name": "funk",
+      "reach": 84157,
+      "taggings": 438573,
+      "url": "https://www.last.fm/tag/funk"
+    },
+    {
+      "rank": 53,
+      "name": "trance",
+      "reach": 65488,
+      "taggings": 438531,
+      "url": "https://www.last.fm/tag/trance"
+    },
+    {
+      "rank": 54,
+      "name": "post-punk",
+      "reach": 60567,
+      "taggings": 422902,
+      "url": "https://www.last.fm/tag/post-punk"
+    },
+    {
+      "rank": 55,
+      "name": "american",
+      "reach": 28132,
+      "taggings": 422383,
+      "url": "https://www.last.fm/tag/american"
+    },
+    {
+      "rank": 56,
+      "name": "piano",
+      "reach": 76318,
+      "taggings": 415387,
+      "url": "https://www.last.fm/tag/piano"
+    },
+    {
+      "rank": 57,
+      "name": "indie pop",
+      "reach": 67807,
+      "taggings": 406695,
+      "url": "https://www.last.fm/tag/indie+pop"
+    },
+    {
+      "rank": 58,
+      "name": "reggae",
+      "reach": 80090,
+      "taggings": 403062,
+      "url": "https://www.last.fm/tag/reggae"
+    },
+    {
+      "rank": 59,
+      "name": "70s",
+      "reach": 50580,
+      "taggings": 401019,
+      "url": "https://www.last.fm/tag/70s"
+    },
+    {
+      "rank": 60,
+      "name": "electro",
+      "reach": 76829,
+      "taggings": 394779,
+      "url": "https://www.last.fm/tag/electro"
+    },
+    {
+      "rank": 61,
+      "name": "trip-hop",
+      "reach": 71744,
+      "taggings": 388741,
+      "url": "https://www.last.fm/tag/trip-hop"
+    },
+    {
+      "rank": 62,
+      "name": "rnb",
+      "reach": 57671,
+      "taggings": 386890,
+      "url": "https://www.last.fm/tag/rnb"
+    },
+    {
+      "rank": 63,
+      "name": "60s",
+      "reach": 47642,
+      "taggings": 379151,
+      "url": "https://www.last.fm/tag/60s"
+    },
+    {
+      "rank": 64,
+      "name": "country",
+      "reach": 60071,
+      "taggings": 375319,
+      "url": "https://www.last.fm/tag/country"
+    },
+    {
+      "rank": 65,
+      "name": "Power metal",
+      "reach": 50521,
+      "taggings": 365387,
+      "url": "https://www.last.fm/tag/Power+metal"
+    },
+    {
+      "rank": 66,
+      "name": "Melodic Death Metal",
+      "reach": 53836,
+      "taggings": 360794,
+      "url": "https://www.last.fm/tag/Melodic+Death+Metal"
+    },
+    {
+      "rank": 67,
+      "name": "downtempo",
+      "reach": 56224,
+      "taggings": 356113,
+      "url": "https://www.last.fm/tag/downtempo"
+    },
+    {
+      "rank": 68,
+      "name": "emo",
+      "reach": 66842,
+      "taggings": 352776,
+      "url": "https://www.last.fm/tag/emo"
+    },
+    {
+      "rank": 69,
+      "name": "male vocalists",
+      "reach": 28388,
+      "taggings": 343468,
+      "url": "https://www.last.fm/tag/male+vocalists"
+    },
+    {
+      "rank": 70,
+      "name": "post-hardcore",
+      "reach": 48099,
+      "taggings": 339164,
+      "url": "https://www.last.fm/tag/post-hardcore"
+    },
+    {
+      "rank": 71,
+      "name": "doom metal",
+      "reach": 41954,
+      "taggings": 330404,
+      "url": "https://www.last.fm/tag/doom+metal"
+    },
+    {
+      "rank": 72,
+      "name": "Psychedelic Rock",
+      "reach": 46614,
+      "taggings": 302000,
+      "url": "https://www.last.fm/tag/Psychedelic+Rock"
+    },
+    {
+      "rank": 73,
+      "name": "synthpop",
+      "reach": 48359,
+      "taggings": 299137,
+      "url": "https://www.last.fm/tag/synthpop"
+    },
+    {
+      "rank": 74,
+      "name": "oldies",
+      "reach": 36339,
+      "taggings": 291283,
+      "url": "https://www.last.fm/tag/oldies"
+    },
+    {
+      "rank": 75,
+      "name": "Love",
+      "reach": 52719,
+      "taggings": 290247,
+      "url": "https://www.last.fm/tag/Love"
+    },
+    {
+      "rank": 76,
+      "name": "beautiful",
+      "reach": 42994,
+      "taggings": 284694,
+      "url": "https://www.last.fm/tag/beautiful"
+    },
+    {
+      "rank": 77,
+      "name": "french",
+      "reach": 55745,
+      "taggings": 282857,
+      "url": "https://www.last.fm/tag/french"
+    },
+    {
+      "rank": 78,
+      "name": "00s",
+      "reach": 13367,
+      "taggings": 277973,
+      "url": "https://www.last.fm/tag/00s"
+    },
+    {
+      "rank": 79,
+      "name": "russian",
+      "reach": 43900,
+      "taggings": 275220,
+      "url": "https://www.last.fm/tag/russian"
+    },
+    {
+      "rank": 80,
+      "name": "Gothic Metal",
+      "reach": 46565,
+      "taggings": 274003,
+      "url": "https://www.last.fm/tag/Gothic+Metal"
+    },
+    {
+      "rank": 81,
+      "name": "cover",
+      "reach": 30497,
+      "taggings": 273859,
+      "url": "https://www.last.fm/tag/cover"
+    },
+    {
+      "rank": 82,
+      "name": "noise",
+      "reach": 43533,
+      "taggings": 268150,
+      "url": "https://www.last.fm/tag/noise"
+    },
+    {
+      "rank": 83,
+      "name": "dark ambient",
+      "reach": 35508,
+      "taggings": 267688,
+      "url": "https://www.last.fm/tag/dark+ambient"
+    },
+    {
+      "rank": 84,
+      "name": "idm",
+      "reach": 39140,
+      "taggings": 267327,
+      "url": "https://www.last.fm/tag/idm"
+    },
+    {
+      "rank": 85,
+      "name": "Grunge",
+      "reach": 70893,
+      "taggings": 267199,
+      "url": "https://www.last.fm/tag/Grunge"
+    },
+    {
+      "rank": 86,
+      "name": "jazz fusion",
+      "reach": 12425,
+      "taggings": 265316,
+      "url": "https://www.last.fm/tag/jazz+fusion"
+    },
+    {
+      "rank": 87,
+      "name": "guitar",
+      "reach": 52019,
+      "taggings": 262667,
+      "url": "https://www.last.fm/tag/guitar"
+    },
+    {
+      "rank": 88,
+      "name": "Gothic",
+      "reach": 47971,
+      "taggings": 261727,
+      "url": "https://www.last.fm/tag/Gothic"
+    },
+    {
+      "rank": 89,
+      "name": "pop rock",
+      "reach": 52188,
+      "taggings": 255842,
+      "url": "https://www.last.fm/tag/pop+rock"
+    },
+    {
+      "rank": 90,
+      "name": "britpop",
+      "reach": 62076,
+      "taggings": 253964,
+      "url": "https://www.last.fm/tag/britpop"
+    },
+    {
+      "rank": 91,
+      "name": "screamo",
+      "reach": 44418,
+      "taggings": 252299,
+      "url": "https://www.last.fm/tag/screamo"
+    },
+    {
+      "rank": 92,
+      "name": "swedish",
+      "reach": 44073,
+      "taggings": 249449,
+      "url": "https://www.last.fm/tag/swedish"
+    },
+    {
+      "rank": 93,
+      "name": "favorites",
+      "reach": 27743,
+      "taggings": 245430,
+      "url": "https://www.last.fm/tag/favorites"
+    },
+    {
+      "rank": 94,
+      "name": "lounge",
+      "reach": 42425,
+      "taggings": 242102,
+      "url": "https://www.last.fm/tag/lounge"
+    },
+    {
+      "rank": 95,
+      "name": "Mellow",
+      "reach": 37861,
+      "taggings": 240981,
+      "url": "https://www.last.fm/tag/Mellow"
+    },
+    {
+      "rank": 96,
+      "name": "Nu Metal",
+      "reach": 50536,
+      "taggings": 240085,
+      "url": "https://www.last.fm/tag/Nu+Metal"
+    },
+    {
+      "rank": 97,
+      "name": "grindcore",
+      "reach": 32375,
+      "taggings": 239803,
+      "url": "https://www.last.fm/tag/grindcore"
+    },
+    {
+      "rank": 98,
+      "name": "j-pop",
+      "reach": 26876,
+      "taggings": 236631,
+      "url": "https://www.last.fm/tag/j-pop"
+    },
+    {
+      "rank": 99,
+      "name": "albums I own",
+      "reach": 14035,
+      "taggings": 233782,
+      "url": "https://www.last.fm/tag/albums+I+own"
+    },
+    {
+      "rank": 100,
+      "name": "under 2000 listeners",
+      "reach": 6402,
+      "taggings": 232024,
+      "url": "https://www.last.fm/tag/under+2000+listeners"
+    }
+  ]
+}

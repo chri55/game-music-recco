@@ -1,0 +1,525 @@
+{
+  "generated": "2026-05-22T00:28:42.400Z",
+  "note": "Edit MAP in scripts/build-lastfm-genre-map.mjs to update mappings, then re-run.",
+  "count": 74,
+  "mappings": [
+    {
+      "lastfmTag": "rock",
+      "reach": 403067,
+      "taggings": 4071635,
+      "spotifyGenre": "rock",
+      "genreId": "0e3fc579-2d24-4f20-9dae-736e1ec78798"
+    },
+    {
+      "lastfmTag": "electronic",
+      "reach": 262420,
+      "taggings": 2502343,
+      "spotifyGenre": "electronic",
+      "genreId": "89255676-1f14-4dd8-bbad-fca839d6aff4"
+    },
+    {
+      "lastfmTag": "alternative",
+      "reach": 267309,
+      "taggings": 2131863,
+      "spotifyGenre": "alternative rock",
+      "genreId": "ceeaa283-5d7b-4202-8d1d-e25d116b2a18"
+    },
+    {
+      "lastfmTag": "pop",
+      "reach": 233946,
+      "taggings": 2085176,
+      "spotifyGenre": "pop",
+      "genreId": "911c7bbb-172d-4df8-9478-dbff4296e791"
+    },
+    {
+      "lastfmTag": "indie",
+      "reach": 260594,
+      "taggings": 2066201,
+      "spotifyGenre": "indie rock",
+      "genreId": "ccd19ebf-052c-4afe-8ad9-fbb0a73f94a7"
+    },
+    {
+      "lastfmTag": "metal",
+      "reach": 159093,
+      "taggings": 1306662,
+      "spotifyGenre": "heavy metal",
+      "genreId": "a6719055-99c4-47eb-beaa-71081f2376f9"
+    },
+    {
+      "lastfmTag": "alternative rock",
+      "reach": 170362,
+      "taggings": 1232636,
+      "spotifyGenre": "alternative rock",
+      "genreId": "ceeaa283-5d7b-4202-8d1d-e25d116b2a18"
+    },
+    {
+      "lastfmTag": "jazz",
+      "reach": 150055,
+      "taggings": 1197789,
+      "spotifyGenre": "jazz",
+      "genreId": "a715278f-1580-409f-8078-4ffbc800e08b"
+    },
+    {
+      "lastfmTag": "classic rock",
+      "reach": 137120,
+      "taggings": 1149517,
+      "spotifyGenre": "classic rock",
+      "genreId": "93244085-20e5-4f16-9067-1d19143b3810"
+    },
+    {
+      "lastfmTag": "ambient",
+      "reach": 150344,
+      "taggings": 1127579,
+      "spotifyGenre": "ambient",
+      "genreId": "608b0471-7531-4854-a348-e698c69cb699"
+    },
+    {
+      "lastfmTag": "experimental",
+      "reach": 145552,
+      "taggings": 1113929,
+      "spotifyGenre": "experimental",
+      "genreId": "68c81274-5770-4e7b-a4bf-ab0d7d425d99"
+    },
+    {
+      "lastfmTag": "folk",
+      "reach": 151428,
+      "taggings": 960165,
+      "spotifyGenre": "folk",
+      "genreId": "a91eed3a-fdd0-494e-ade0-95ea4117f6eb"
+    },
+    {
+      "lastfmTag": "indie rock",
+      "reach": 137551,
+      "taggings": 931179,
+      "spotifyGenre": "indie rock",
+      "genreId": "ccd19ebf-052c-4afe-8ad9-fbb0a73f94a7"
+    },
+    {
+      "lastfmTag": "punk",
+      "reach": 145586,
+      "taggings": 921004,
+      "spotifyGenre": "punk",
+      "genreId": "8cc9b280-230b-4a3a-b1e2-8acab0744dd3"
+    },
+    {
+      "lastfmTag": "Hip-Hop",
+      "reach": 131523,
+      "taggings": 920531,
+      "spotifyGenre": "hip hop",
+      "genreId": "52faa157-6bad-4d86-a0ab-d4dec7d2513c"
+    },
+    {
+      "lastfmTag": "hard rock",
+      "reach": 115350,
+      "taggings": 915010,
+      "spotifyGenre": "hard rock",
+      "genreId": "51cb9f91-e6a2-41bf-891f-e78e3f1e52ab"
+    },
+    {
+      "lastfmTag": "black metal",
+      "reach": 64621,
+      "taggings": 907571,
+      "spotifyGenre": "black metal",
+      "genreId": "12568698-97cc-49a9-80ab-9c5e3fe4dd33"
+    },
+    {
+      "lastfmTag": "instrumental",
+      "reach": 126208,
+      "taggings": 890383,
+      "spotifyGenre": "ambient",
+      "genreId": "608b0471-7531-4854-a348-e698c69cb699"
+    },
+    {
+      "lastfmTag": "singer-songwriter",
+      "reach": 110085,
+      "taggings": 858752,
+      "spotifyGenre": "singer-songwriter",
+      "genreId": "455f264b-db00-4716-991d-fbd32dc24523"
+    },
+    {
+      "lastfmTag": "dance",
+      "reach": 134448,
+      "taggings": 821178,
+      "spotifyGenre": "dance",
+      "genreId": "e5bba957-8c91-496a-a675-c6d0c6b51c33"
+    },
+    {
+      "lastfmTag": "death metal",
+      "reach": 72982,
+      "taggings": 762708,
+      "spotifyGenre": "death metal",
+      "genreId": "eacfa027-2fad-413f-a2f1-80fa43674f0b"
+    },
+    {
+      "lastfmTag": "Progressive rock",
+      "reach": 96812,
+      "taggings": 756121,
+      "spotifyGenre": "progressive rock",
+      "genreId": "ae9b8279-3959-48d8-8a88-741a7f6d4a48"
+    },
+    {
+      "lastfmTag": "heavy metal",
+      "reach": 90925,
+      "taggings": 752732,
+      "spotifyGenre": "heavy metal",
+      "genreId": "a6719055-99c4-47eb-beaa-71081f2376f9"
+    },
+    {
+      "lastfmTag": "hardcore",
+      "reach": 99665,
+      "taggings": 722693,
+      "spotifyGenre": "punk",
+      "genreId": "8cc9b280-230b-4a3a-b1e2-8acab0744dd3"
+    },
+    {
+      "lastfmTag": "soul",
+      "reach": 102175,
+      "taggings": 696373,
+      "spotifyGenre": "soul",
+      "genreId": "1b5e7b16-336b-473e-a364-5120413a9827"
+    },
+    {
+      "lastfmTag": "chillout",
+      "reach": 103628,
+      "taggings": 652770,
+      "spotifyGenre": "chillout",
+      "genreId": "7232e5df-8466-421f-ad5a-ce2048e5522d"
+    },
+    {
+      "lastfmTag": "electronica",
+      "reach": 102568,
+      "taggings": 639211,
+      "spotifyGenre": "electronic",
+      "genreId": "89255676-1f14-4dd8-bbad-fca839d6aff4"
+    },
+    {
+      "lastfmTag": "rap",
+      "reach": 111084,
+      "taggings": 627895,
+      "spotifyGenre": "hip hop",
+      "genreId": "52faa157-6bad-4d86-a0ab-d4dec7d2513c"
+    },
+    {
+      "lastfmTag": "industrial",
+      "reach": 85181,
+      "taggings": 586444,
+      "spotifyGenre": "industrial",
+      "genreId": "060beed7-e597-4c42-8e25-5bf8bd5dd3cb"
+    },
+    {
+      "lastfmTag": "punk rock",
+      "reach": 98483,
+      "taggings": 582538,
+      "spotifyGenre": "punk",
+      "genreId": "8cc9b280-230b-4a3a-b1e2-8acab0744dd3"
+    },
+    {
+      "lastfmTag": "Classical",
+      "reach": 74960,
+      "taggings": 580867,
+      "spotifyGenre": "classical",
+      "genreId": "6ed4e4d1-9a97-4e2c-b8df-083754f154f4"
+    },
+    {
+      "lastfmTag": "Soundtrack",
+      "reach": 85895,
+      "taggings": 577992,
+      "spotifyGenre": "orchestral",
+      "genreId": "f3fe6570-1e79-4ed5-8eb9-9ed64d631871"
+    },
+    {
+      "lastfmTag": "blues",
+      "reach": 96471,
+      "taggings": 556392,
+      "spotifyGenre": "blues",
+      "genreId": "fe12b346-a10e-450f-bf81-fa20894b5ea2"
+    },
+    {
+      "lastfmTag": "thrash metal",
+      "reach": 62985,
+      "taggings": 526653,
+      "spotifyGenre": "thrash metal",
+      "genreId": "cc4cf136-5690-4ee3-a62b-b172febfe322"
+    },
+    {
+      "lastfmTag": "metalcore",
+      "reach": 68587,
+      "taggings": 501206,
+      "spotifyGenre": "metalcore",
+      "genreId": "62f88295-0605-4ce8-958b-2e0063ece47e"
+    },
+    {
+      "lastfmTag": "psychedelic",
+      "reach": 78693,
+      "taggings": 487562,
+      "spotifyGenre": "psychedelic rock",
+      "genreId": "146ef761-5ad9-48b4-b0b3-483104f7da48"
+    },
+    {
+      "lastfmTag": "acoustic",
+      "reach": 111818,
+      "taggings": 486202,
+      "spotifyGenre": "folk",
+      "genreId": "a91eed3a-fdd0-494e-ade0-95ea4117f6eb"
+    },
+    {
+      "lastfmTag": "hip hop",
+      "reach": 80608,
+      "taggings": 466108,
+      "spotifyGenre": "hip hop",
+      "genreId": "52faa157-6bad-4d86-a0ab-d4dec7d2513c"
+    },
+    {
+      "lastfmTag": "post-rock",
+      "reach": 66289,
+      "taggings": 459493,
+      "spotifyGenre": "post-rock",
+      "genreId": "0bfffa19-4e4a-4bf7-bf53-6ec44f0a2f8e"
+    },
+    {
+      "lastfmTag": "Progressive metal",
+      "reach": 62938,
+      "taggings": 455212,
+      "spotifyGenre": "symphonic metal",
+      "genreId": "2a4cae89-5a5a-44b7-9cf8-bf92c38a31dc"
+    },
+    {
+      "lastfmTag": "House",
+      "reach": 75005,
+      "taggings": 453155,
+      "spotifyGenre": "house",
+      "genreId": "a2782cb6-1cd0-477c-a61d-b3f8b42dd1b3"
+    },
+    {
+      "lastfmTag": "techno",
+      "reach": 72597,
+      "taggings": 447089,
+      "spotifyGenre": "techno",
+      "genreId": "41fe3260-fcc1-450b-bd5a-803886c56912"
+    },
+    {
+      "lastfmTag": "new wave",
+      "reach": 64964,
+      "taggings": 440493,
+      "spotifyGenre": "new wave",
+      "genreId": "56407f9d-3398-4bf3-bbbd-ea372fa5adeb"
+    },
+    {
+      "lastfmTag": "funk",
+      "reach": 84157,
+      "taggings": 438573,
+      "spotifyGenre": "funk",
+      "genreId": "fe4ba6a1-9873-4fd0-a12b-a70c81818514"
+    },
+    {
+      "lastfmTag": "trance",
+      "reach": 65488,
+      "taggings": 438531,
+      "spotifyGenre": "trance",
+      "genreId": "2afc2320-384f-43a4-a71e-1b763c485045"
+    },
+    {
+      "lastfmTag": "post-punk",
+      "reach": 60567,
+      "taggings": 422902,
+      "spotifyGenre": "post-punk",
+      "genreId": "f6d8cadd-6a5e-4ec9-9c2b-996b5332a639"
+    },
+    {
+      "lastfmTag": "indie pop",
+      "reach": 67807,
+      "taggings": 406695,
+      "spotifyGenre": "indie pop",
+      "genreId": "f390be72-360b-41bb-a310-6a2e638779d2"
+    },
+    {
+      "lastfmTag": "reggae",
+      "reach": 80090,
+      "taggings": 403062,
+      "spotifyGenre": "reggae",
+      "genreId": "02b2f720-d06e-42ce-85c2-1ecd4191ffcb"
+    },
+    {
+      "lastfmTag": "electro",
+      "reach": 76829,
+      "taggings": 394779,
+      "spotifyGenre": "electronic",
+      "genreId": "89255676-1f14-4dd8-bbad-fca839d6aff4"
+    },
+    {
+      "lastfmTag": "trip-hop",
+      "reach": 71744,
+      "taggings": 388741,
+      "spotifyGenre": "trip hop",
+      "genreId": "45eb1d9c-588c-4dc8-9394-a14b7c8f02bc"
+    },
+    {
+      "lastfmTag": "rnb",
+      "reach": 57671,
+      "taggings": 386890,
+      "spotifyGenre": "r&b",
+      "genreId": "31be54b2-4d0c-42df-aa44-c496c7b4c3c3"
+    },
+    {
+      "lastfmTag": "country",
+      "reach": 60071,
+      "taggings": 375319,
+      "spotifyGenre": "country",
+      "genreId": "5f665615-7fb3-49d8-b541-62a7b239edbe"
+    },
+    {
+      "lastfmTag": "Power metal",
+      "reach": 50521,
+      "taggings": 365387,
+      "spotifyGenre": "symphonic metal",
+      "genreId": "2a4cae89-5a5a-44b7-9cf8-bf92c38a31dc"
+    },
+    {
+      "lastfmTag": "Melodic Death Metal",
+      "reach": 53836,
+      "taggings": 360794,
+      "spotifyGenre": "death metal",
+      "genreId": "eacfa027-2fad-413f-a2f1-80fa43674f0b"
+    },
+    {
+      "lastfmTag": "downtempo",
+      "reach": 56224,
+      "taggings": 356113,
+      "spotifyGenre": "downtempo",
+      "genreId": "cc38aba3-48ed-439a-83b9-f81a34a66598"
+    },
+    {
+      "lastfmTag": "emo",
+      "reach": 66842,
+      "taggings": 352776,
+      "spotifyGenre": "emo",
+      "genreId": "ef0c2769-9c8f-49fc-b66e-27b8242b004a"
+    },
+    {
+      "lastfmTag": "post-hardcore",
+      "reach": 48099,
+      "taggings": 339164,
+      "spotifyGenre": "punk",
+      "genreId": "8cc9b280-230b-4a3a-b1e2-8acab0744dd3"
+    },
+    {
+      "lastfmTag": "doom metal",
+      "reach": 41954,
+      "taggings": 330404,
+      "spotifyGenre": "doom metal",
+      "genreId": "db815815-60fe-44a3-9859-2232df479dc9"
+    },
+    {
+      "lastfmTag": "Psychedelic Rock",
+      "reach": 46614,
+      "taggings": 302000,
+      "spotifyGenre": "psychedelic rock",
+      "genreId": "146ef761-5ad9-48b4-b0b3-483104f7da48"
+    },
+    {
+      "lastfmTag": "synthpop",
+      "reach": 48359,
+      "taggings": 299137,
+      "spotifyGenre": "synthwave",
+      "genreId": "19565d07-8460-4773-8d54-149208a61bb4"
+    },
+    {
+      "lastfmTag": "Gothic Metal",
+      "reach": 46565,
+      "taggings": 274003,
+      "spotifyGenre": "doom metal",
+      "genreId": "db815815-60fe-44a3-9859-2232df479dc9"
+    },
+    {
+      "lastfmTag": "noise",
+      "reach": 43533,
+      "taggings": 268150,
+      "spotifyGenre": "noise rock",
+      "genreId": "8e5474b7-f445-49a7-866d-0f8e34b0a519"
+    },
+    {
+      "lastfmTag": "dark ambient",
+      "reach": 35508,
+      "taggings": 267688,
+      "spotifyGenre": "dark ambient",
+      "genreId": "01ecf8e4-7f7a-4145-ae97-504d3109633d"
+    },
+    {
+      "lastfmTag": "idm",
+      "reach": 39140,
+      "taggings": 267327,
+      "spotifyGenre": "electronic",
+      "genreId": "89255676-1f14-4dd8-bbad-fca839d6aff4"
+    },
+    {
+      "lastfmTag": "Grunge",
+      "reach": 70893,
+      "taggings": 267199,
+      "spotifyGenre": "grunge",
+      "genreId": "3f08faa9-6c3e-4b6d-b4b8-08eea45954e2"
+    },
+    {
+      "lastfmTag": "jazz fusion",
+      "reach": 12425,
+      "taggings": 265316,
+      "spotifyGenre": "jazz fusion",
+      "genreId": "2377ff19-83e7-4873-b425-dce6d1ad4ef4"
+    },
+    {
+      "lastfmTag": "Gothic",
+      "reach": 47971,
+      "taggings": 261727,
+      "spotifyGenre": "dark wave",
+      "genreId": "c4a72fcd-e291-43c8-a546-9ce1764ff31b"
+    },
+    {
+      "lastfmTag": "pop rock",
+      "reach": 52188,
+      "taggings": 255842,
+      "spotifyGenre": "rock",
+      "genreId": "0e3fc579-2d24-4f20-9dae-736e1ec78798"
+    },
+    {
+      "lastfmTag": "britpop",
+      "reach": 62076,
+      "taggings": 253964,
+      "spotifyGenre": "indie rock",
+      "genreId": "ccd19ebf-052c-4afe-8ad9-fbb0a73f94a7"
+    },
+    {
+      "lastfmTag": "screamo",
+      "reach": 44418,
+      "taggings": 252299,
+      "spotifyGenre": "punk",
+      "genreId": "8cc9b280-230b-4a3a-b1e2-8acab0744dd3"
+    },
+    {
+      "lastfmTag": "lounge",
+      "reach": 42425,
+      "taggings": 242102,
+      "spotifyGenre": "jazz",
+      "genreId": "a715278f-1580-409f-8078-4ffbc800e08b"
+    },
+    {
+      "lastfmTag": "Nu Metal",
+      "reach": 50536,
+      "taggings": 240085,
+      "spotifyGenre": "heavy metal",
+      "genreId": "a6719055-99c4-47eb-beaa-71081f2376f9"
+    },
+    {
+      "lastfmTag": "grindcore",
+      "reach": 32375,
+      "taggings": 239803,
+      "spotifyGenre": "death metal",
+      "genreId": "eacfa027-2fad-413f-a2f1-80fa43674f0b"
+    },
+    {
+      "lastfmTag": "j-pop",
+      "reach": 26876,
+      "taggings": 236631,
+      "spotifyGenre": "j-pop",
+      "genreId": "eba7715e-ee26-4989-8d49-9db382955419"
+    }
+  ]
+}

@@ -200,6 +200,25 @@ export async function searchAlbumsByArtist(
   return data.albums?.items ?? [];
 }
 
+export async function searchArtistByName(session: SpotifySession, name: string): Promise<any | null> {
+  const params = new URLSearchParams({ q: `artist:"${name}"`, type: 'artist', limit: '1' });
+  const data = await spotifyFetch(session, `/search?${params}`);
+  return data.artists?.items?.[0] ?? null;
+}
+
+export async function searchAlbumByTitle(
+  session: SpotifySession,
+  albumName: string,
+  artistName: string,
+  year?: string,
+): Promise<any | null> {
+  const parts = [`album:"${albumName}"`, `artist:"${artistName}"`];
+  if (year) parts.push(`year:${year}`);
+  const params = new URLSearchParams({ q: parts.join(' '), type: 'album', limit: '1' });
+  const data = await spotifyFetch(session, `/search?${params}`);
+  return data.albums?.items?.[0] ?? null;
+}
+
 export async function searchSpotify(session: SpotifySession, query: string) {
   const params = new URLSearchParams({ q: `${query} OST`, type: 'playlist,album', limit: '6' })
   const data = await spotifyFetch(session, `/search?${params}`)

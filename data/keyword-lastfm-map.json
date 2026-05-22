@@ -1,0 +1,551 @@
+{
+  "generated": "2026-05-22T00:34:35.138Z",
+  "note": "Auto-generated from genre-keyword-map.json + lastfm-genre-map.json. Re-run after changing either source.",
+  "count": 68,
+  "mappings": [
+    {
+      "keyword": "Warfare",
+      "igdb_id": null,
+      "lastfmTags": [
+        "metal",
+        "industrial"
+      ]
+    },
+    {
+      "keyword": "Horror",
+      "igdb_id": null,
+      "lastfmTags": [
+        "dark ambient",
+        "Gothic Metal"
+      ]
+    },
+    {
+      "keyword": "Thriller",
+      "igdb_id": null,
+      "lastfmTags": [
+        "industrial",
+        "Gothic"
+      ]
+    },
+    {
+      "keyword": "Mystery",
+      "igdb_id": null,
+      "lastfmTags": [
+        "dark jazz",
+        "dark ambient"
+      ]
+    },
+    {
+      "keyword": "Survival",
+      "igdb_id": null,
+      "lastfmTags": [
+        "industrial",
+        "metal"
+      ]
+    },
+    {
+      "keyword": "Stealth",
+      "igdb_id": null,
+      "lastfmTags": [
+        "ambient",
+        "trip-hop"
+      ]
+    },
+    {
+      "keyword": "Party",
+      "igdb_id": null,
+      "lastfmTags": [
+        "edm",
+        "dance"
+      ]
+    },
+    {
+      "keyword": "Comedy",
+      "igdb_id": null,
+      "lastfmTags": [
+        "pop",
+        "funk"
+      ]
+    },
+    {
+      "keyword": "Kids",
+      "igdb_id": null,
+      "lastfmTags": [
+        "pop",
+        "indie pop"
+      ]
+    },
+    {
+      "keyword": "Fantasy",
+      "igdb_id": null,
+      "lastfmTags": [
+        "Soundtrack",
+        "folk"
+      ]
+    },
+    {
+      "keyword": "Science Fiction",
+      "igdb_id": null,
+      "lastfmTags": [
+        "synthpop",
+        "ambient"
+      ]
+    },
+    {
+      "keyword": "Open World",
+      "igdb_id": null,
+      "lastfmTags": [
+        "ambient",
+        "new age"
+      ]
+    },
+    {
+      "keyword": "Historical",
+      "igdb_id": null,
+      "lastfmTags": [
+        "Classical",
+        "baroque"
+      ]
+    },
+    {
+      "keyword": "Sandbox",
+      "igdb_id": null,
+      "lastfmTags": [
+        "ambient",
+        "folk"
+      ]
+    },
+    {
+      "keyword": "Business",
+      "igdb_id": null,
+      "lastfmTags": [
+        "jazz",
+        "bossa nova"
+      ]
+    },
+    {
+      "keyword": "Drama",
+      "igdb_id": null,
+      "lastfmTags": [
+        "singer-songwriter",
+        "folk"
+      ]
+    },
+    {
+      "keyword": "Educational",
+      "igdb_id": null,
+      "lastfmTags": [
+        "ambient",
+        "Classical"
+      ]
+    },
+    {
+      "keyword": "bullet hell",
+      "igdb_id": 911,
+      "lastfmTags": [
+        "drum and bass",
+        "electronic"
+      ]
+    },
+    {
+      "keyword": "run and gun",
+      "igdb_id": 660,
+      "lastfmTags": [
+        "drum and bass",
+        "hard rock"
+      ]
+    },
+    {
+      "keyword": "action platformer",
+      "igdb_id": 43348,
+      "lastfmTags": [
+        "punk",
+        "electronic"
+      ]
+    },
+    {
+      "keyword": "action-rpg",
+      "igdb_id": 43599,
+      "lastfmTags": [
+        "metal",
+        "electronic"
+      ]
+    },
+    {
+      "keyword": "looter shooter",
+      "igdb_id": 26519,
+      "lastfmTags": [
+        "hard rock",
+        "electronic"
+      ]
+    },
+    {
+      "keyword": "hack and slash",
+      "igdb_id": null,
+      "lastfmTags": [
+        "metal",
+        "hard rock"
+      ]
+    },
+    {
+      "keyword": "beat 'em up",
+      "igdb_id": null,
+      "lastfmTags": [
+        "hard rock",
+        "metal"
+      ]
+    },
+    {
+      "keyword": "twin-stick shooter",
+      "igdb_id": null,
+      "lastfmTags": [
+        "electronic",
+        "drum and bass"
+      ]
+    },
+    {
+      "keyword": "battle royale",
+      "igdb_id": null,
+      "lastfmTags": [
+        "Hip-Hop",
+        "electronic"
+      ]
+    },
+    {
+      "keyword": "psychological horror",
+      "igdb_id": 131,
+      "lastfmTags": [
+        "dark ambient",
+        "industrial"
+      ]
+    },
+    {
+      "keyword": "survival horror",
+      "igdb_id": 1836,
+      "lastfmTags": [
+        "dark ambient",
+        "ambient"
+      ]
+    },
+    {
+      "keyword": "post-apocalyptic",
+      "igdb_id": 69,
+      "lastfmTags": [
+        "dark ambient",
+        "industrial"
+      ]
+    },
+    {
+      "keyword": "soulslike",
+      "igdb_id": 17326,
+      "lastfmTags": [
+        "dark ambient",
+        "dungeon synth"
+      ]
+    },
+    {
+      "keyword": "dungeon crawler",
+      "igdb_id": 2228,
+      "lastfmTags": [
+        "dungeon synth",
+        "dark ambient"
+      ]
+    },
+    {
+      "keyword": "dark fantasy",
+      "igdb_id": 537,
+      "lastfmTags": [
+        "Soundtrack",
+        "dark ambient"
+      ]
+    },
+    {
+      "keyword": "atmospheric",
+      "igdb_id": 1697,
+      "lastfmTags": [
+        "ambient",
+        "dark ambient"
+      ]
+    },
+    {
+      "keyword": "walking simulator",
+      "igdb_id": 1493,
+      "lastfmTags": [
+        "ambient",
+        "new age"
+      ]
+    },
+    {
+      "keyword": "metroidvania",
+      "igdb_id": 477,
+      "lastfmTags": [
+        "ambient",
+        "electronic"
+      ]
+    },
+    {
+      "keyword": "immersive sim",
+      "igdb_id": 43194,
+      "lastfmTags": [
+        "trip-hop",
+        "dark ambient"
+      ]
+    },
+    {
+      "keyword": "turn-based",
+      "igdb_id": 415,
+      "lastfmTags": [
+        "Classical",
+        "jazz"
+      ]
+    },
+    {
+      "keyword": "turn-based rpg",
+      "igdb_id": 25963,
+      "lastfmTags": [
+        "Classical",
+        "jazz"
+      ]
+    },
+    {
+      "keyword": "turn-based tactics",
+      "igdb_id": 1548,
+      "lastfmTags": [
+        "Classical",
+        "dark ambient"
+      ]
+    },
+    {
+      "keyword": "tactical rpg",
+      "igdb_id": 50609,
+      "lastfmTags": [
+        "Classical",
+        "jazz"
+      ]
+    },
+    {
+      "keyword": "tower defense",
+      "igdb_id": 77,
+      "lastfmTags": [
+        "Classical",
+        "ambient"
+      ]
+    },
+    {
+      "keyword": "grand strategy",
+      "igdb_id": 149,
+      "lastfmTags": [
+        "Classical",
+        "baroque"
+      ]
+    },
+    {
+      "keyword": "deck building",
+      "igdb_id": 52703,
+      "lastfmTags": [
+        "jazz",
+        "Classical"
+      ]
+    },
+    {
+      "keyword": "city builder",
+      "igdb_id": 3533,
+      "lastfmTags": [
+        "Classical",
+        "ambient"
+      ]
+    },
+    {
+      "keyword": "narrative",
+      "igdb_id": 17268,
+      "lastfmTags": [
+        "indie pop",
+        "singer-songwriter"
+      ]
+    },
+    {
+      "keyword": "visual novel",
+      "igdb_id": null,
+      "lastfmTags": [
+        "Classical",
+        "indie pop"
+      ]
+    },
+    {
+      "keyword": "point and click",
+      "igdb_id": null,
+      "lastfmTags": [
+        "ambient",
+        "folk"
+      ]
+    },
+    {
+      "keyword": "jrpg",
+      "igdb_id": 521,
+      "lastfmTags": [
+        "j-pop",
+        "Soundtrack"
+      ]
+    },
+    {
+      "keyword": "roguelike",
+      "igdb_id": 416,
+      "lastfmTags": [
+        "drum and bass",
+        "electronic"
+      ]
+    },
+    {
+      "keyword": "roguelite",
+      "igdb_id": 17292,
+      "lastfmTags": [
+        "drum and bass",
+        "electronic"
+      ]
+    },
+    {
+      "keyword": "space opera",
+      "igdb_id": 19113,
+      "lastfmTags": [
+        "Soundtrack",
+        "Classical"
+      ]
+    },
+    {
+      "keyword": "local co-op",
+      "igdb_id": 1635,
+      "lastfmTags": [
+        "dance",
+        "pop"
+      ]
+    },
+    {
+      "keyword": "party game",
+      "igdb_id": null,
+      "lastfmTags": [
+        "pop",
+        "dance"
+      ]
+    },
+    {
+      "keyword": "multiplayer",
+      "igdb_id": 50415,
+      "lastfmTags": [
+        "rock",
+        "pop"
+      ]
+    },
+    {
+      "keyword": "co-op",
+      "igdb_id": null,
+      "lastfmTags": [
+        "rock",
+        "pop"
+      ]
+    },
+    {
+      "keyword": "sandbox",
+      "igdb_id": null,
+      "lastfmTags": [
+        "rock",
+        "electronic"
+      ]
+    },
+    {
+      "keyword": "platformer",
+      "igdb_id": null,
+      "lastfmTags": [
+        "chiptune",
+        "electronic"
+      ]
+    },
+    {
+      "keyword": "puzzle platformer",
+      "igdb_id": 4527,
+      "lastfmTags": [
+        "indie pop",
+        "chiptune"
+      ]
+    },
+    {
+      "keyword": "cyberpunk",
+      "igdb_id": 103,
+      "lastfmTags": [
+        "synthpop",
+        "darksynth"
+      ]
+    },
+    {
+      "keyword": "steampunk",
+      "igdb_id": 906,
+      "lastfmTags": [
+        "industrial",
+        "Gothic"
+      ]
+    },
+    {
+      "keyword": "noir",
+      "igdb_id": 1136,
+      "lastfmTags": [
+        "jazz",
+        "trip-hop"
+      ]
+    },
+    {
+      "keyword": "western",
+      "igdb_id": 9,
+      "lastfmTags": [
+        "country",
+        "blues"
+      ]
+    },
+    {
+      "keyword": "mythology",
+      "igdb_id": 953,
+      "lastfmTags": [
+        "celtic",
+        "Soundtrack"
+      ]
+    },
+    {
+      "keyword": "mecha",
+      "igdb_id": 1448,
+      "lastfmTags": [
+        "synthpop",
+        "industrial"
+      ]
+    },
+    {
+      "keyword": "naval",
+      "igdb_id": 999,
+      "lastfmTags": [
+        "celtic",
+        "folk"
+      ]
+    },
+    {
+      "keyword": "time travel",
+      "igdb_id": 170,
+      "lastfmTags": [
+        "synthpop",
+        "ambient"
+      ]
+    },
+    {
+      "keyword": "crafting",
+      "igdb_id": 510,
+      "lastfmTags": [
+        "folk",
+        "indie folk"
+      ]
+    },
+    {
+      "keyword": "farming",
+      "igdb_id": 1103,
+      "lastfmTags": [
+        "folk",
+        "indie folk"
+      ]
+    }
+  ]
+}

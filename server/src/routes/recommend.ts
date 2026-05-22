@@ -1,5 +1,6 @@
 import { Router } from 'express';
-import { getTopTracks, getPlaylistTracks, getAlbumTracks, getAlbumInfo, getSavedAlbumIds, getFollowedArtistIds, searchByGenre, searchAlbumsByArtist } from '../services/spotify.ts';
+import { getTopTracks, getPlaylistTracks, getAlbumTracks, getAlbumInfo, getSavedAlbumIds, getFollowedArtistIds, searchArtistByName, searchAlbumByTitle } from '../services/spotify.ts';
+import { getTopArtistsByTag, getTopAlbumsByTag } from '../services/lastfm.ts';
 import { cacheWrap } from '../cache.ts';
 import { getAudioFeatures, getAudioFeaturesInBatches } from '../services/reccobeats.ts';
 import { buildTasteProfile } from '../services/tasteProfile.ts';
@@ -229,18 +230,43 @@ function jitter(score: number, factor = 0.10): number {
   return score * (1 + (Math.random() * 2 - 1) * factor);
 }
 
-const ARTISTS_PER_GENRE = 5;   // per genre search; 3 genres × 5 = up to 15 before dedup
-const ALBUMS_PER_ARTIST = 5;
-const GENRE_ARTIST_TTL = parseInt(process.env.GENRE_ARTIST_TTL_SEC ?? '900'); // default 15 min
-const ARTIST_ALBUMS_TTL = 86400; // 24 h — album catalogues are stable
+
+const LASTFM_PER_TAG     = 2;     // artists (and albums) picked per tag after fetch → 3 tags × 2 = 6 each
+const LASTFM_TTL         = 86400; // 24 h — Last.fm popularity rankings are very stable
+const SPOTIFY_SEARCH_TTL = 86400; // 24 h — artist/album identity doesn't change
+
+// Extract an artist's Romanized name from a Last.fm URL.
+// Last.fm URLs use the canonical (often Romanized) name in the path:
+//   https://www.last.fm/music/Aram+Khachaturian  →  "Aram Khachaturian"
+// Used as a Spotify-search fallback when the native-script name yields no results.
+function nameFromLastfmUrl(url: string): string | null {
+  try {
+    const segment = new URL(url).pathname.split('/')[2]; // e.g. "Aram+Khachaturian"
+    if (!segment) return null;
+    return decodeURIComponent(segment.replace(/\+/g, ' '));
+  } catch {
+    return null;
+  }
+}
+
+// Pick n random items from an array without mutating it
+function pickRandom<T>(arr: T[], n: number): T[] {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy.slice(0, n);
+}
 
 // POST /recommend/music
-// body: { games: RankedGame[] }
-// 1. Tallies keyword/theme/genre frequency across all games (equal weight per game).
-// 2. Derives top 3 genre seeds from that frequency map.
-// 3. Searches Spotify for ~10 artists, one genre search per seed.
-// 4. For each artist fetches 5 albums by artist name (cached 24 h per artist).
-// 5. Returns artists + albums.
+// body: { games: RankedGame[], yearFrom?, yearTo? }
+// Pipeline:
+//   1. Map game keywords → top 3 Last.fm tags via keyword-lastfm-map.json
+//   2. Fetch 2 artists + 2 albums per tag from Last.fm (6 each, all parallel, cached 24 h)
+//   3. Search Spotify for each by name (6 + 6 = 12 parallel calls, cached 24 h)
+//   4. Filter out already-followed artists / saved albums
+//   5. Return artists + albums
 router.post('/music', ...middleware, async (req, res) => {
   try {
     const games = parseGames(req.body.games);
@@ -254,78 +280,96 @@ router.post('/music', ...middleware, async (req, res) => {
       ? `${yearFrom}-${yearTo}`
       : yearFrom ? String(yearFrom) : undefined;
 
-    const { genreSeeds, matchedTags } = buildReverseMap(games);
-    const top3Genres = genreSeeds.slice(0, 3);
-    console.log('[/recommend/music] top genres:', top3Genres, '| matched tags:', matchedTags.slice(0, 6), '| year:', year ?? 'any');
+    // Step 1 — derive top 3 Last.fm tags from game keywords
+    const { lastfmTags, matchedTags } = buildReverseMap(games);
+    const top3Tags = lastfmTags.slice(0, 3);
+    console.log('[/recommend/music] top Last.fm tags:', top3Tags, '| matched keywords:', matchedTags.slice(0, 6), '| year:', year ?? 'any');
 
-    // Step 3 — parallel artist searches, one per genre; cached briefly for variety
-    const artistBatches = await Promise.all(
-      top3Genres.map(genre =>
-        cacheWrap(`spotify:genre-artists:${genre}`, GENRE_ARTIST_TTL, async () => {
-          try {
-            const { artists } = await searchByGenre(req.session, [genre], ARTISTS_PER_GENRE, randomInt(0, 100), []);
-            return artists;
-          } catch (err) {
-            console.error(`[/recommend/music] genre artist search failed for "${genre}":`, err);
-            return [] as any[];
-          }
-        })
-      )
+    // Step 2 — fetch 50 artists + 50 albums per tag from Last.fm (cached 24 h),
+    //           then randomly pick LASTFM_PER_TAG from each for variety on every request
+    const [lastfmArtistBatches, lastfmAlbumBatches] = await Promise.all([
+      Promise.all(top3Tags.map(tag =>
+        cacheWrap(`lastfm:tag-artists:${tag}`, LASTFM_TTL, () => getTopArtistsByTag(tag))
+      )),
+      Promise.all(top3Tags.map(tag =>
+        cacheWrap(`lastfm:tag-albums:${tag}`, LASTFM_TTL, () => getTopAlbumsByTag(tag))
+      )),
+    ]);
+
+    console.log({lastfmAlbumBatches, lastfmArtistBatches});
+
+    // Randomly pick per tag, then flatten + deduplicate by name
+    const seenArtists = new Set<string>();
+    const rawLastfmArtists = lastfmArtistBatches.flatMap((batch, i) =>
+      pickRandom(batch, LASTFM_PER_TAG)
+        .filter(a => { const k = a.name.toLowerCase(); if (seenArtists.has(k)) return false; seenArtists.add(k); return true; })
+        .map(a => ({ ...a, _matchedTag: top3Tags[i] }))
     );
 
-    // Deduplicate + exclude already-followed artists
-    const followedIds = await getFollowedArtistIds(req.session);
-    const seen = new Set<string>();
-    const rawArtists = shuffle(
-      artistBatches
-        .flatMap((batch, i) => batch.map((a: any) => ({ ...a, _matchedGenre: top3Genres[i] })))
-        .filter((a: any) => {
-          if (seen.has(a.id) || followedIds.has(a.id)) return false;
-          seen.add(a.id);
-          return true;
-        })
+    const seenAlbums = new Set<string>();
+    const rawLastfmAlbums = lastfmAlbumBatches.flatMap((batch, i) =>
+      pickRandom(batch, LASTFM_PER_TAG)
+        .filter(a => { const k = `${a.name}::${a.artist}`.toLowerCase(); if (seenAlbums.has(k)) return false; seenAlbums.add(k); return true; })
+        .map(a => ({ ...a, _matchedTag: top3Tags[i] }))
     );
 
-    // Step 4 — fetch albums per artist in parallel; year-filtered and cached per artist+year
-    const savedAlbumIds = await getSavedAlbumIds(req.session);
+    console.log('[/recommend/music] Last.fm picks — artists:', rawLastfmArtists.map(a => `${a.name} [${a._matchedTag}]`));
+    console.log('[/recommend/music] Last.fm picks — albums:', rawLastfmAlbums.map(a => `${a.name} by ${a.artist} [${a._matchedTag}]`));
+
+    // Step 3 — search Spotify for each (12 parallel calls)
     const albumCacheKeySuffix = year ? `:${year}` : '';
+    const [spotifyArtistResults, spotifyAlbumResults, followedIds, savedAlbumIds] = await Promise.all([
+      Promise.all(rawLastfmArtists.map(a =>
+        cacheWrap(`spotify:artist-search:${a.name.toLowerCase()}`, SPOTIFY_SEARCH_TTL, async () => {
+          const result = await searchArtistByName(req.session, a.name);
+          if (result) return result;
+          // Fallback: Last.fm URLs contain the Romanized name (e.g. "Aram+Khachaturian")
+          // even when the display name is in native script. Try that if the first search missed.
+          const romanized = nameFromLastfmUrl(a.url);
+          if (romanized && romanized.toLowerCase() !== a.name.toLowerCase()) {
+            console.log(`[/recommend/music] Retrying artist search with romanized name: "${romanized}" (was "${a.name}")`);
+            return searchArtistByName(req.session, romanized);
+          }
+          return null;
+        }).then(r => r ? { ...r, _matchedTag: a._matchedTag } : null)
+      )),
+      Promise.all(rawLastfmAlbums.map(a =>
+        cacheWrap(`spotify:album-search:${a.name.toLowerCase()}::${a.artist.toLowerCase()}${albumCacheKeySuffix}`, SPOTIFY_SEARCH_TTL, () =>
+          searchAlbumByTitle(req.session, a.name, a.artist, year)
+        ).then(r => r ? { ...r, _matchedTag: a._matchedTag } : null)
+      )),
+      getFollowedArtistIds(req.session),
+      getSavedAlbumIds(req.session),
+    ]);
 
-    const albumBatches = await Promise.all(
-      rawArtists.map((artist: any) =>
-        cacheWrap(`spotify:artist-albums:${artist.id}${albumCacheKeySuffix}`, ARTIST_ALBUMS_TTL, () =>
-          searchAlbumsByArtist(req.session, artist.name, ALBUMS_PER_ARTIST, year)
-        )
-      )
-    );
+    // Step 4 — filter + shape
+    const artists: ArtistResult[] = spotifyArtistResults
+      .filter((a): a is NonNullable<typeof a> => a !== null && !followedIds.has(a.id))
+      .map((a): ArtistResult => ({
+        id: a.id,
+        name: a.name,
+        image: a.images?.[0]?.url ?? null,
+        genres: a.genres ?? [],
+        url: a.external_urls?.spotify ?? '',
+        matchedGenre: a._matchedTag ?? '',
+      }));
 
-    const artists: ArtistResult[] = rawArtists.map((a: any): ArtistResult => ({
-      id: a.id,
-      name: a.name,
-      image: a.images?.[0]?.url ?? null,
-      genres: a.genres ?? [],
-      url: a.external_urls?.spotify ?? '',
-      matchedGenre: a._matchedGenre ?? '',
-    }));
-
-    const albums: AlbumResult[] = albumBatches
-      .flatMap((batch: any[], i: number) =>
-        batch
-          .filter((a: any) => !savedAlbumIds.has(a.id))
-          .map((a: any): AlbumResult => ({
-            id: a.id,
-            name: a.name,
-            artist: (a.artists ?? []).map((x: any) => x.name).join(', '),
-            artistUrl: a.artists?.[0]?.external_urls?.spotify ?? null,
-            image: a.images?.[0]?.url ?? null,
-            releaseDate: a.release_date ?? '',
-            url: a.external_urls?.spotify ?? '',
-            matchedGenre: rawArtists[i]?._matchedGenre ?? '',
-            totalTracks: a.total_tracks ?? undefined,
-          }))
-      );
+    const albums: AlbumResult[] = spotifyAlbumResults
+      .filter((a): a is NonNullable<typeof a> => a !== null && !savedAlbumIds.has(a.id))
+      .map((a): AlbumResult => ({
+        id: a.id,
+        name: a.name,
+        artist: (a.artists ?? []).map((x: any) => x.name).join(', '),
+        artistUrl: a.artists?.[0]?.external_urls?.spotify ?? null,
+        image: a.images?.[0]?.url ?? null,
+        releaseDate: a.release_date ?? '',
+        url: a.external_urls?.spotify ?? '',
+        matchedGenre: a._matchedTag ?? '',
+        totalTracks: a.total_tracks ?? undefined,
+      }));
 
     console.log(`[/recommend/music] ${artists.length} artists, ${albums.length} albums`);
-    res.json({ genreSeeds: top3Genres, matchedTags: matchedTags.slice(0, 8), artists, albums } satisfies MusicRecommendResponse);
+    res.json({ genreSeeds: top3Tags, matchedTags: matchedTags.slice(0, 8), artists, albums } satisfies MusicRecommendResponse);
   } catch (err) {
     console.error(err);
     res.status(500).json({ error: 'An unexpected error occurred' });
