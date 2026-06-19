@@ -68,7 +68,7 @@ game-music-rec/
 │  Browser                                                             │
 │  ┌─────────────────────┐    ┌─────────────────────────────────────┐  │
 │  │ GameRecommendations │    │ PlaylistRecommendations             │  │
-│  │ (top Spotify tracks)│    │ (Spotify playlist or album URL)     │  │
+│  │ (top Spotify tracks)│    │ (Spotify album URL)                 │  │
 │  └──────────┬──────────┘    └──────────────────┬──────────────────┘  │
 │             └──────────────────────────────────┘                     │
 │                    GET /api/v1/recommend/games                        │

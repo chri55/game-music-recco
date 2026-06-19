@@ -13,7 +13,7 @@ export default function PlaylistRecommendations() {
   const [search, { data, isLoading, isError, error }] = useLazyGetGameRecommendationsQuery()
 
   const parsed = parseSpotifyUrl(url)
-  const urlError = url && !parsed ? 'Enter a valid Spotify playlist or album URL' : null
+  const urlError = url && !parsed ? 'Enter a valid Spotify album URL' : null
   const dateError = filters.releasedBefore && !filters.releasedAfter
     ? '"From" date is required when a "To" date is set'
     : null
@@ -40,7 +40,7 @@ export default function PlaylistRecommendations() {
       <aside className={layout.sidebar}>
         <h2 className={layout.sidebarHeading}>Filters</h2>
         <div className={styles.urlSection}>
-          <label htmlFor="spotify-url" className={styles.urlLabel}>Spotify playlist or album URL</label>
+          <label htmlFor="spotify-url" className={styles.urlLabel}>Spotify album URL</label>
           <input
             id="spotify-url"
             type="url"
@@ -69,7 +69,7 @@ export default function PlaylistRecommendations() {
         <div aria-live="polite" aria-atomic="true">
           {!data && !isLoading && !isError && (
             <p className={layout.hint}>
-              Paste a Spotify playlist or album link above and click "Find games" to get recommendations.
+              Paste s Spotify album link above and click "Find games" to get recommendations.
             </p>
           )}
           {isLoading && <p className={layout.hint}>Finding games…</p>}
