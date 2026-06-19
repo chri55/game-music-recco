@@ -5,8 +5,32 @@ type SpotifySession = Session & Partial<SessionData>;
 
 const SPOTIFY_API = 'https://api.spotify.com/v1';
 
+// ── Rate-limit circuit breaker ────────────────────────────────────────────────
+// When Spotify returns 429 + Retry-After, we record when the block lifts.
+// Every subsequent call fails immediately until that time passes, preventing
+// further requests from piling up against an already-saturated API.
+let blockedUntil = 0;
+
+function setSpotifyBlock(retryAfterSeconds: number) {
+  blockedUntil = Date.now() + retryAfterSeconds * 1000;
+  console.warn(`[spotify] circuit open — all requests blocked for ${retryAfterSeconds}s`);
+}
+
+function remainingBlockSeconds(): number {
+  return Math.max(0, Math.ceil((blockedUntil - Date.now()) / 1000));
+}
+
 // Fetch wrapper that automatically refreshes an expired token
 async function spotifyFetch(session: SpotifySession, path: string, options: RequestInit = {}) {
+  // Fail fast if we're in a rate-limit backoff window
+  const blocked = remainingBlockSeconds();
+  if (blocked > 0) {
+    const e: any = new Error(`Spotify rate limit active — retry in ${blocked}s`);
+    e.spotifyStatus = 429;
+    e.retryAfter = blocked;
+    throw e;
+  }
+
   // Refresh token if it's expired (with a 60s buffer)
   if (session.tokenExpiresAt && Date.now() > session.tokenExpiresAt - 60_000) {
     await refreshAccessToken(session);
@@ -25,6 +49,12 @@ async function spotifyFetch(session: SpotifySession, path: string, options: Requ
     const e: any = new Error(`Spotify API error ${res.status}: ${body?.error?.message ?? path}`)
     e.spotifyStatus = res.status
     e.spotifyPath = path
+    const retryAfterHeader = res.headers.get('Retry-After');
+    if (retryAfterHeader) {
+      const seconds = parseInt(retryAfterHeader, 10) || 30;
+      setSpotifyBlock(seconds);
+      e.retryAfter = seconds;
+    }
     throw e
   }
 
@@ -54,9 +84,14 @@ async function refreshAccessToken(session: SpotifySession) {
     throw new Error(`Token refresh failed: ${res.status} ${res.statusText}`);
   }
 
-  const { access_token, expires_in } = await res.json();
+  const { access_token, refresh_token, expires_in } = await res.json();
   session.accessToken = access_token;
   session.tokenExpiresAt = Date.now() + expires_in * 1000;
+  // Spotify rotates refresh tokens on every redemption — the old one is immediately
+  // invalidated. Always persist the new one or the next refresh will 400.
+  if (refresh_token) {
+    session.refreshToken = refresh_token;
+  }
 }
 
 // Fetch user's top tracks (short/medium/long term, up to 50)

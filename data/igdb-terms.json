@@ -1,0 +1,1755 @@
+{
+  "generated": "2026-05-22T03:33:03.769Z",
+  "note": "Genres and themes are the complete IGDB official lists. Keywords are the top 300 most-used tags across popular games (total_rating ≥ 70, total_rating_count ≥ 30), each appearing on ≥3 games. scorer_profile fields are carried forward from igdb-keywords.json. sampleSize is the total games scanned — used as N when computing IDF weights.",
+  "sampleSize": 2000,
+  "genreCount": 23,
+  "themeCount": 22,
+  "keywordCount": 300,
+  "genres": [
+    {
+      "id": 31,
+      "name": "Adventure",
+      "gameCount": 1179
+    },
+    {
+      "id": 33,
+      "name": "Arcade",
+      "gameCount": 127
+    },
+    {
+      "id": 35,
+      "name": "Card & Board Game",
+      "gameCount": 23
+    },
+    {
+      "id": 4,
+      "name": "Fighting",
+      "gameCount": 93
+    },
+    {
+      "id": 25,
+      "name": "Hack and slash/Beat 'em up",
+      "gameCount": 163
+    },
+    {
+      "id": 32,
+      "name": "Indie",
+      "gameCount": 365
+    },
+    {
+      "id": 36,
+      "name": "MOBA",
+      "gameCount": 6
+    },
+    {
+      "id": 7,
+      "name": "Music",
+      "gameCount": 21
+    },
+    {
+      "id": 30,
+      "name": "Pinball",
+      "gameCount": 1
+    },
+    {
+      "id": 8,
+      "name": "Platform",
+      "gameCount": 368
+    },
+    {
+      "id": 2,
+      "name": "Point-and-click",
+      "gameCount": 86
+    },
+    {
+      "id": 9,
+      "name": "Puzzle",
+      "gameCount": 345
+    },
+    {
+      "id": 26,
+      "name": "Quiz/Trivia",
+      "gameCount": 9
+    },
+    {
+      "id": 10,
+      "name": "Racing",
+      "gameCount": 121
+    },
+    {
+      "id": 11,
+      "name": "Real Time Strategy (RTS)",
+      "gameCount": 90
+    },
+    {
+      "id": 12,
+      "name": "Role-playing (RPG)",
+      "gameCount": 566
+    },
+    {
+      "id": 5,
+      "name": "Shooter",
+      "gameCount": 574
+    },
+    {
+      "id": 13,
+      "name": "Simulator",
+      "gameCount": 247
+    },
+    {
+      "id": 14,
+      "name": "Sport",
+      "gameCount": 85
+    },
+    {
+      "id": 15,
+      "name": "Strategy",
+      "gameCount": 310
+    },
+    {
+      "id": 24,
+      "name": "Tactical",
+      "gameCount": 112
+    },
+    {
+      "id": 16,
+      "name": "Turn-based strategy (TBS)",
+      "gameCount": 119
+    },
+    {
+      "id": 34,
+      "name": "Visual Novel",
+      "gameCount": 35
+    }
+  ],
+  "themes": [
+    {
+      "id": 41,
+      "name": "4X (explore, expand, exploit, and exterminate)",
+      "gameCount": 17
+    },
+    {
+      "id": 1,
+      "name": "Action",
+      "gameCount": 1541
+    },
+    {
+      "id": 28,
+      "name": "Business",
+      "gameCount": 29
+    },
+    {
+      "id": 27,
+      "name": "Comedy",
+      "gameCount": 292
+    },
+    {
+      "id": 31,
+      "name": "Drama",
+      "gameCount": 126
+    },
+    {
+      "id": 34,
+      "name": "Educational",
+      "gameCount": 8
+    },
+    {
+      "id": 42,
+      "name": "Erotic",
+      "gameCount": 2
+    },
+    {
+      "id": 17,
+      "name": "Fantasy",
+      "gameCount": 720
+    },
+    {
+      "id": 22,
+      "name": "Historical",
+      "gameCount": 235
+    },
+    {
+      "id": 19,
+      "name": "Horror",
+      "gameCount": 287
+    },
+    {
+      "id": 35,
+      "name": "Kids",
+      "gameCount": 103
+    },
+    {
+      "id": 43,
+      "name": "Mystery",
+      "gameCount": 112
+    },
+    {
+      "id": 32,
+      "name": "Non-fiction",
+      "gameCount": 55
+    },
+    {
+      "id": 38,
+      "name": "Open world",
+      "gameCount": 377
+    },
+    {
+      "id": 40,
+      "name": "Party",
+      "gameCount": 57
+    },
+    {
+      "id": 44,
+      "name": "Romance",
+      "gameCount": 20
+    },
+    {
+      "id": 33,
+      "name": "Sandbox",
+      "gameCount": 178
+    },
+    {
+      "id": 18,
+      "name": "Science fiction",
+      "gameCount": 581
+    },
+    {
+      "id": 23,
+      "name": "Stealth",
+      "gameCount": 230
+    },
+    {
+      "id": 21,
+      "name": "Survival",
+      "gameCount": 219
+    },
+    {
+      "id": 20,
+      "name": "Thriller",
+      "gameCount": 74
+    },
+    {
+      "id": 39,
+      "name": "Warfare",
+      "gameCount": 158
+    }
+  ],
+  "keywords": [
+    {
+      "id": 4134,
+      "name": "digital distribution",
+      "gameCount": 632
+    },
+    {
+      "id": 1158,
+      "name": "steam",
+      "gameCount": 478
+    },
+    {
+      "id": 4359,
+      "name": "polygonal 3d",
+      "gameCount": 478
+    },
+    {
+      "id": 4287,
+      "name": "voice acting",
+      "gameCount": 433
+    },
+    {
+      "id": 558,
+      "name": "death",
+      "gameCount": 425
+    },
+    {
+      "id": 1293,
+      "name": "achievements",
+      "gameCount": 391
+    },
+    {
+      "id": 3486,
+      "name": "boss fight",
+      "gameCount": 388
+    },
+    {
+      "id": 23933,
+      "name": "male protagonist",
+      "gameCount": 375
+    },
+    {
+      "id": 4891,
+      "name": "melee",
+      "gameCount": 357
+    },
+    {
+      "id": 3831,
+      "name": "explosion",
+      "gameCount": 347
+    },
+    {
+      "id": 129,
+      "name": "bloody",
+      "gameCount": 337
+    },
+    {
+      "id": 4918,
+      "name": "real-time combat",
+      "gameCount": 320
+    },
+    {
+      "id": 4541,
+      "name": "original soundtrack release",
+      "gameCount": 315
+    },
+    {
+      "id": 1033,
+      "name": "action-adventure",
+      "gameCount": 304
+    },
+    {
+      "id": 2071,
+      "name": "sequel",
+      "gameCount": 301
+    },
+    {
+      "id": 4245,
+      "name": "playstation trophies",
+      "gameCount": 286
+    },
+    {
+      "id": 4004,
+      "name": "steam achievements",
+      "gameCount": 275
+    },
+    {
+      "id": 4613,
+      "name": "non-player character",
+      "gameCount": 271
+    },
+    {
+      "id": 4345,
+      "name": "bink video",
+      "gameCount": 270
+    },
+    {
+      "id": 5029,
+      "name": "difficulty level",
+      "gameCount": 269
+    },
+    {
+      "id": 4353,
+      "name": "human",
+      "gameCount": 266
+    },
+    {
+      "id": 1440,
+      "name": "artificial intelligence",
+      "gameCount": 247
+    },
+    {
+      "id": 1333,
+      "name": "online",
+      "gameCount": 238
+    },
+    {
+      "id": 5323,
+      "name": "mercenary",
+      "gameCount": 233
+    },
+    {
+      "id": 962,
+      "name": "female protagonist",
+      "gameCount": 220
+    },
+    {
+      "id": 1313,
+      "name": "multiple endings",
+      "gameCount": 214
+    },
+    {
+      "id": 4869,
+      "name": "downloadable content",
+      "gameCount": 214
+    },
+    {
+      "id": 4484,
+      "name": "collectibles",
+      "gameCount": 208
+    },
+    {
+      "id": 4138,
+      "name": "single-player only",
+      "gameCount": 206
+    },
+    {
+      "id": 9529,
+      "name": "greatest hits",
+      "gameCount": 206
+    },
+    {
+      "id": 4150,
+      "name": "steam cloud",
+      "gameCount": 201
+    },
+    {
+      "id": 1494,
+      "name": "steam trading cards",
+      "gameCount": 199
+    },
+    {
+      "id": 1186,
+      "name": "multiple protagonists",
+      "gameCount": 197
+    },
+    {
+      "id": 72,
+      "name": "exploration",
+      "gameCount": 194
+    },
+    {
+      "id": 575,
+      "name": "robots",
+      "gameCount": 188
+    },
+    {
+      "id": 4392,
+      "name": "bow and arrow",
+      "gameCount": 182
+    },
+    {
+      "id": 226,
+      "name": "magic",
+      "gameCount": 182
+    },
+    {
+      "id": 4580,
+      "name": "wasd movement",
+      "gameCount": 179
+    },
+    {
+      "id": 4890,
+      "name": "xbox live",
+      "gameCount": 179
+    },
+    {
+      "id": 4135,
+      "name": "xbox controller support for pc",
+      "gameCount": 175
+    },
+    {
+      "id": 4544,
+      "name": "unlockables",
+      "gameCount": 174
+    },
+    {
+      "id": 4615,
+      "name": "profanity",
+      "gameCount": 169
+    },
+    {
+      "id": 2543,
+      "name": "playstation network",
+      "gameCount": 169
+    },
+    {
+      "id": 1710,
+      "name": "snow",
+      "gameCount": 165
+    },
+    {
+      "id": 5783,
+      "name": "games on demand",
+      "gameCount": 164
+    },
+    {
+      "id": 5308,
+      "name": "rpg elements",
+      "gameCount": 159
+    },
+    {
+      "id": 4397,
+      "name": "upgradeable weapons",
+      "gameCount": 158
+    },
+    {
+      "id": 4284,
+      "name": "leveling up",
+      "gameCount": 153
+    },
+    {
+      "id": 4726,
+      "name": "playstation plus",
+      "gameCount": 151
+    },
+    {
+      "id": 4162,
+      "name": "anthropomorphism",
+      "gameCount": 150
+    },
+    {
+      "id": 2452,
+      "name": "day/night cycle",
+      "gameCount": 148
+    },
+    {
+      "id": 3,
+      "name": "aliens",
+      "gameCount": 147
+    },
+    {
+      "id": 274,
+      "name": "minigames",
+      "gameCount": 146
+    },
+    {
+      "id": 221,
+      "name": "murder",
+      "gameCount": 146
+    },
+    {
+      "id": 4777,
+      "name": "checkpoints",
+      "gameCount": 143
+    },
+    {
+      "id": 1986,
+      "name": "teleportation",
+      "gameCount": 141
+    },
+    {
+      "id": 3203,
+      "name": "darkness",
+      "gameCount": 140
+    },
+    {
+      "id": 2152,
+      "name": "high score",
+      "gameCount": 139
+    },
+    {
+      "id": 4239,
+      "name": "platform exclusive",
+      "gameCount": 139
+    },
+    {
+      "id": 4388,
+      "name": "shopping",
+      "gameCount": 138
+    },
+    {
+      "id": 4852,
+      "name": "side quests",
+      "gameCount": 138
+    },
+    {
+      "id": 4179,
+      "name": "throwing weapons",
+      "gameCount": 138
+    },
+    {
+      "id": 5633,
+      "name": "xbox one backwards compatibility",
+      "gameCount": 134
+    },
+    {
+      "id": 563,
+      "name": "military",
+      "gameCount": 134
+    },
+    {
+      "id": 1299,
+      "name": "time limit",
+      "gameCount": 134
+    },
+    {
+      "id": 4711,
+      "name": "sprinting mechanics",
+      "gameCount": 132
+    },
+    {
+      "id": 4990,
+      "name": "instant kill",
+      "gameCount": 131
+    },
+    {
+      "id": 4282,
+      "name": "60 fps on consoles",
+      "gameCount": 130
+    },
+    {
+      "id": 6137,
+      "name": "linear gameplay",
+      "gameCount": 130
+    },
+    {
+      "id": 4709,
+      "name": "save point",
+      "gameCount": 128
+    },
+    {
+      "id": 1107,
+      "name": "war",
+      "gameCount": 127
+    },
+    {
+      "id": 4520,
+      "name": "ea app",
+      "gameCount": 127
+    },
+    {
+      "id": 4285,
+      "name": "world map",
+      "gameCount": 126
+    },
+    {
+      "id": 5453,
+      "name": "destructible environment",
+      "gameCount": 124
+    },
+    {
+      "id": 4897,
+      "name": "auto-saving",
+      "gameCount": 123
+    },
+    {
+      "id": 4297,
+      "name": "protagonist's name in the title",
+      "gameCount": 122
+    },
+    {
+      "id": 21,
+      "name": "helicopter",
+      "gameCount": 121
+    },
+    {
+      "id": 5587,
+      "name": "villain",
+      "gameCount": 121
+    },
+    {
+      "id": 4272,
+      "name": "customizable characters",
+      "gameCount": 120
+    },
+    {
+      "id": 1403,
+      "name": "building",
+      "gameCount": 120
+    },
+    {
+      "id": 4956,
+      "name": "a.i. companion",
+      "gameCount": 119
+    },
+    {
+      "id": 2199,
+      "name": "silent protagonist",
+      "gameCount": 119
+    },
+    {
+      "id": 4266,
+      "name": "alternate costumes",
+      "gameCount": 119
+    },
+    {
+      "id": 16,
+      "name": "ghosts",
+      "gameCount": 118
+    },
+    {
+      "id": 2242,
+      "name": "good vs evil",
+      "gameCount": 118
+    },
+    {
+      "id": 415,
+      "name": "turn-based",
+      "gameCount": 118,
+      "scorer_profile": "calm, deliberate, instrumental — low energy and tempo",
+      "in_scorer": true
+    },
+    {
+      "id": 78,
+      "name": "anime",
+      "gameCount": 117
+    },
+    {
+      "id": 4787,
+      "name": "treasure chest",
+      "gameCount": 116
+    },
+    {
+      "id": 1898,
+      "name": "easter egg",
+      "gameCount": 116
+    },
+    {
+      "id": 2324,
+      "name": "swimming",
+      "gameCount": 116
+    },
+    {
+      "id": 69,
+      "name": "post-apocalyptic",
+      "gameCount": 116,
+      "scorer_profile": "desolate, dark, minor key — low valence and mode, instrumental",
+      "in_scorer": true
+    },
+    {
+      "id": 5963,
+      "name": "plot twist",
+      "gameCount": 115
+    },
+    {
+      "id": 4850,
+      "name": "moral decisions",
+      "gameCount": 115
+    },
+    {
+      "id": 4998,
+      "name": "betrayal",
+      "gameCount": 115
+    },
+    {
+      "id": 5850,
+      "name": "high definition graphics",
+      "gameCount": 115
+    },
+    {
+      "id": 2472,
+      "name": "sword & sorcery",
+      "gameCount": 114
+    },
+    {
+      "id": 5599,
+      "name": "been here before",
+      "gameCount": 113
+    },
+    {
+      "id": 1669,
+      "name": "crime",
+      "gameCount": 113
+    },
+    {
+      "id": 4210,
+      "name": "split-screen multiplayer",
+      "gameCount": 109
+    },
+    {
+      "id": 1345,
+      "name": "traps",
+      "gameCount": 108
+    },
+    {
+      "id": 1289,
+      "name": "backtracking",
+      "gameCount": 107
+    },
+    {
+      "id": 1821,
+      "name": "tank",
+      "gameCount": 107
+    },
+    {
+      "id": 1320,
+      "name": "undead",
+      "gameCount": 107
+    },
+    {
+      "id": 4843,
+      "name": "saving the world",
+      "gameCount": 106
+    },
+    {
+      "id": 4637,
+      "name": "corpse",
+      "gameCount": 106
+    },
+    {
+      "id": 4614,
+      "name": "extreme violence",
+      "gameCount": 105
+    },
+    {
+      "id": 5909,
+      "name": "dolby digital",
+      "gameCount": 105
+    },
+    {
+      "id": 4578,
+      "name": "motion blur",
+      "gameCount": 104
+    },
+    {
+      "id": 5441,
+      "name": "moving platforms",
+      "gameCount": 104
+    },
+    {
+      "id": 137,
+      "name": "gravity",
+      "gameCount": 104
+    },
+    {
+      "id": 6648,
+      "name": "new game plus",
+      "gameCount": 103
+    },
+    {
+      "id": 1228,
+      "name": "bird",
+      "gameCount": 103
+    },
+    {
+      "id": 4250,
+      "name": "rivaling factions",
+      "gameCount": 102
+    },
+    {
+      "id": 623,
+      "name": "horse",
+      "gameCount": 102
+    },
+    {
+      "id": 4940,
+      "name": "underwater gameplay",
+      "gameCount": 101
+    },
+    {
+      "id": 4622,
+      "name": "descendants of other characters",
+      "gameCount": 101
+    },
+    {
+      "id": 2280,
+      "name": "climbing",
+      "gameCount": 101
+    },
+    {
+      "id": 5025,
+      "name": "games with gold",
+      "gameCount": 101
+    },
+    {
+      "id": 4410,
+      "name": "game reference",
+      "gameCount": 100
+    },
+    {
+      "id": 4221,
+      "name": "game critics awards",
+      "gameCount": 99
+    },
+    {
+      "id": 4142,
+      "name": "licensed game",
+      "gameCount": 98
+    },
+    {
+      "id": 977,
+      "name": "hand-to-hand combat",
+      "gameCount": 98
+    },
+    {
+      "id": 1059,
+      "name": "side-scrolling",
+      "gameCount": 97
+    },
+    {
+      "id": 6620,
+      "name": "scripted events",
+      "gameCount": 97
+    },
+    {
+      "id": 4213,
+      "name": "countdown timer",
+      "gameCount": 97
+    },
+    {
+      "id": 5999,
+      "name": "stealth kill",
+      "gameCount": 97
+    },
+    {
+      "id": 4823,
+      "name": "character creation",
+      "gameCount": 96
+    },
+    {
+      "id": 6295,
+      "name": "regenerating health",
+      "gameCount": 96
+    },
+    {
+      "id": 5523,
+      "name": "leaderboard",
+      "gameCount": 96
+    },
+    {
+      "id": 5264,
+      "name": "vending machine interaction",
+      "gameCount": 95
+    },
+    {
+      "id": 1935,
+      "name": "dog",
+      "gameCount": 94
+    },
+    {
+      "id": 1,
+      "name": "modern warfare",
+      "gameCount": 94
+    },
+    {
+      "id": 4398,
+      "name": "breaking the fourth wall",
+      "gameCount": 93
+    },
+    {
+      "id": 4259,
+      "name": "modern military",
+      "gameCount": 93
+    },
+    {
+      "id": 1705,
+      "name": "pixel art",
+      "gameCount": 93
+    },
+    {
+      "id": 1523,
+      "name": "dialogue trees",
+      "gameCount": 93
+    },
+    {
+      "id": 4984,
+      "name": "stat tracking",
+      "gameCount": 92
+    },
+    {
+      "id": 4681,
+      "name": "retail games with steam activation",
+      "gameCount": 92
+    },
+    {
+      "id": 5328,
+      "name": "playstation tv support",
+      "gameCount": 91
+    },
+    {
+      "id": 4522,
+      "name": "virtual console",
+      "gameCount": 91
+    },
+    {
+      "id": 510,
+      "name": "crafting",
+      "gameCount": 91,
+      "scorer_profile": "folk/acoustic, relaxed, high valence — slow tempo, positive, acoustic",
+      "in_scorer": true
+    },
+    {
+      "id": 12556,
+      "name": "the game awards - nominee",
+      "gameCount": 90
+    },
+    {
+      "id": 4357,
+      "name": "xbox one x enhanced",
+      "gameCount": 90
+    },
+    {
+      "id": 30703,
+      "name": "fan translation - portuguese",
+      "gameCount": 90
+    },
+    {
+      "id": 26906,
+      "name": "retroachievements",
+      "gameCount": 90
+    },
+    {
+      "id": 6036,
+      "name": "voice chat",
+      "gameCount": 89
+    },
+    {
+      "id": 4927,
+      "name": "useable vehicles",
+      "gameCount": 89
+    },
+    {
+      "id": 1697,
+      "name": "atmospheric",
+      "gameCount": 89,
+      "scorer_profile": "ambient, quiet, instrumental — minimal speech and energy",
+      "in_scorer": true
+    },
+    {
+      "id": 151,
+      "name": "medieval",
+      "gameCount": 89
+    },
+    {
+      "id": 6716,
+      "name": "dual wielding",
+      "gameCount": 89
+    },
+    {
+      "id": 7593,
+      "name": "trilogy",
+      "gameCount": 89
+    },
+    {
+      "id": 250,
+      "name": "3d",
+      "gameCount": 88
+    },
+    {
+      "id": 4730,
+      "name": "sniping",
+      "gameCount": 88
+    },
+    {
+      "id": 4991,
+      "name": "secret area",
+      "gameCount": 88
+    },
+    {
+      "id": 4609,
+      "name": "humble bundle",
+      "gameCount": 88
+    },
+    {
+      "id": 4879,
+      "name": "potion",
+      "gameCount": 88
+    },
+    {
+      "id": 1971,
+      "name": "over the shoulder",
+      "gameCount": 86
+    },
+    {
+      "id": 4403,
+      "name": "pop culture reference",
+      "gameCount": 86
+    },
+    {
+      "id": 7215,
+      "name": "context sensitive",
+      "gameCount": 86
+    },
+    {
+      "id": 170,
+      "name": "time travel",
+      "gameCount": 85,
+      "scorer_profile": "synthwave/ambient, moderate energy, electronic — diverse energy, instrumental",
+      "in_scorer": true
+    },
+    {
+      "id": 660,
+      "name": "run and gun",
+      "gameCount": 84,
+      "scorer_profile": "fast, high energy, very consistent — like bullet hell but slightly less extreme",
+      "in_scorer": true
+    },
+    {
+      "id": 5564,
+      "name": "british accent",
+      "gameCount": 84
+    },
+    {
+      "id": 4468,
+      "name": "party system",
+      "gameCount": 84
+    },
+    {
+      "id": 1961,
+      "name": "nudity",
+      "gameCount": 83
+    },
+    {
+      "id": 5989,
+      "name": "quick time event",
+      "gameCount": 82
+    },
+    {
+      "id": 22,
+      "name": "assassin",
+      "gameCount": 82
+    },
+    {
+      "id": 6326,
+      "name": "ambient music",
+      "gameCount": 82
+    },
+    {
+      "id": 947,
+      "name": "spaceship",
+      "gameCount": 82
+    },
+    {
+      "id": 992,
+      "name": "flight",
+      "gameCount": 81
+    },
+    {
+      "id": 30490,
+      "name": "wii u virtual console",
+      "gameCount": 81
+    },
+    {
+      "id": 2426,
+      "name": "story rich",
+      "gameCount": 81
+    },
+    {
+      "id": 5657,
+      "name": "gamersgate",
+      "gameCount": 80
+    },
+    {
+      "id": 5542,
+      "name": "interactive environments",
+      "gameCount": 79
+    },
+    {
+      "id": 61,
+      "name": "martial arts",
+      "gameCount": 79
+    },
+    {
+      "id": 4770,
+      "name": "ragdoll physics",
+      "gameCount": 79
+    },
+    {
+      "id": 6461,
+      "name": "flashback",
+      "gameCount": 79
+    },
+    {
+      "id": 4855,
+      "name": "branching storyline",
+      "gameCount": 78
+    },
+    {
+      "id": 3087,
+      "name": "one-man army",
+      "gameCount": 77
+    },
+    {
+      "id": 5175,
+      "name": "female antagonist",
+      "gameCount": 77
+    },
+    {
+      "id": 4903,
+      "name": "grapple",
+      "gameCount": 77
+    },
+    {
+      "id": 4989,
+      "name": "in-game map editor",
+      "gameCount": 77
+    },
+    {
+      "id": 7048,
+      "name": "escaping imprisonment",
+      "gameCount": 76
+    },
+    {
+      "id": 5941,
+      "name": "weapons swap",
+      "gameCount": 75
+    },
+    {
+      "id": 23856,
+      "name": "lgbtq+",
+      "gameCount": 75
+    },
+    {
+      "id": 5436,
+      "name": "cheat code",
+      "gameCount": 74
+    },
+    {
+      "id": 7423,
+      "name": "status effects",
+      "gameCount": 73
+    },
+    {
+      "id": 25,
+      "name": "vehicular combat",
+      "gameCount": 73
+    },
+    {
+      "id": 5675,
+      "name": "suicide",
+      "gameCount": 73
+    },
+    {
+      "id": 4329,
+      "name": "cat",
+      "gameCount": 73
+    },
+    {
+      "id": 4396,
+      "name": "damsel in distress",
+      "gameCount": 73
+    },
+    {
+      "id": 1675,
+      "name": "revenge",
+      "gameCount": 72
+    },
+    {
+      "id": 5593,
+      "name": "anti-hero",
+      "gameCount": 72
+    },
+    {
+      "id": 994,
+      "name": "management",
+      "gameCount": 72
+    },
+    {
+      "id": 5316,
+      "name": "pax prime 2014",
+      "gameCount": 72
+    },
+    {
+      "id": 2141,
+      "name": "slow-motion",
+      "gameCount": 72
+    },
+    {
+      "id": 27629,
+      "name": "wii virtual console",
+      "gameCount": 72
+    },
+    {
+      "id": 4399,
+      "name": "loot gathering",
+      "gameCount": 72
+    },
+    {
+      "id": 5,
+      "name": "zombies",
+      "gameCount": 71
+    },
+    {
+      "id": 8784,
+      "name": "fictional currencies",
+      "gameCount": 71
+    },
+    {
+      "id": 6619,
+      "name": "invisibility",
+      "gameCount": 71
+    },
+    {
+      "id": 5789,
+      "name": "realism",
+      "gameCount": 71
+    },
+    {
+      "id": 1834,
+      "name": "camera",
+      "gameCount": 70
+    },
+    {
+      "id": 5307,
+      "name": "political thriller",
+      "gameCount": 70
+    },
+    {
+      "id": 6541,
+      "name": "poisoning",
+      "gameCount": 70
+    },
+    {
+      "id": 4623,
+      "name": "fake in-game advertising",
+      "gameCount": 69
+    },
+    {
+      "id": 4974,
+      "name": "male antagonist",
+      "gameCount": 69
+    },
+    {
+      "id": 4452,
+      "name": "licensed soundtrack",
+      "gameCount": 69
+    },
+    {
+      "id": 4154,
+      "name": "pax west 2017",
+      "gameCount": 69
+    },
+    {
+      "id": 394,
+      "name": "mascot",
+      "gameCount": 69
+    },
+    {
+      "id": 4261,
+      "name": "pre-release public testing",
+      "gameCount": 68
+    },
+    {
+      "id": 4781,
+      "name": "falling damage",
+      "gameCount": 68
+    },
+    {
+      "id": 6298,
+      "name": "camping",
+      "gameCount": 68
+    },
+    {
+      "id": 7026,
+      "name": "bots",
+      "gameCount": 68
+    },
+    {
+      "id": 5517,
+      "name": "theft",
+      "gameCount": 68
+    },
+    {
+      "id": 6084,
+      "name": "not-so-bad guys",
+      "gameCount": 68
+    },
+    {
+      "id": 4412,
+      "name": "rat",
+      "gameCount": 68
+    },
+    {
+      "id": 5305,
+      "name": "pax prime 2013",
+      "gameCount": 68
+    },
+    {
+      "id": 6471,
+      "name": "women in refrigerators syndrome",
+      "gameCount": 67
+    },
+    {
+      "id": 2841,
+      "name": "airplane",
+      "gameCount": 67
+    },
+    {
+      "id": 562,
+      "name": "soldier",
+      "gameCount": 67
+    },
+    {
+      "id": 1102,
+      "name": "religion",
+      "gameCount": 67
+    },
+    {
+      "id": 7369,
+      "name": "secret achievements",
+      "gameCount": 67
+    },
+    {
+      "id": 429,
+      "name": "dystopian",
+      "gameCount": 67
+    },
+    {
+      "id": 5730,
+      "name": "controversy",
+      "gameCount": 67
+    },
+    {
+      "id": 288,
+      "name": "2d",
+      "gameCount": 66
+    },
+    {
+      "id": 6653,
+      "name": "fire manipulation",
+      "gameCount": 65
+    },
+    {
+      "id": 5659,
+      "name": "sleeping",
+      "gameCount": 65
+    },
+    {
+      "id": 4999,
+      "name": "vision obstruction",
+      "gameCount": 65
+    },
+    {
+      "id": 4400,
+      "name": "microtransaction",
+      "gameCount": 65
+    },
+    {
+      "id": 6621,
+      "name": "vent crawling",
+      "gameCount": 64
+    },
+    {
+      "id": 5691,
+      "name": "difficulty achievement",
+      "gameCount": 64
+    },
+    {
+      "id": 2109,
+      "name": "level selection",
+      "gameCount": 64
+    },
+    {
+      "id": 1322,
+      "name": "mutants",
+      "gameCount": 63
+    },
+    {
+      "id": 57,
+      "name": "motorcycle",
+      "gameCount": 63
+    },
+    {
+      "id": 5150,
+      "name": "wilhelm scream",
+      "gameCount": 63
+    },
+    {
+      "id": 2155,
+      "name": "wall jump",
+      "gameCount": 63
+    },
+    {
+      "id": 4352,
+      "name": "mind control",
+      "gameCount": 63
+    },
+    {
+      "id": 4767,
+      "name": "resource gathering",
+      "gameCount": 63
+    },
+    {
+      "id": 10919,
+      "name": "online multiplayer achievements",
+      "gameCount": 63
+    },
+    {
+      "id": 4286,
+      "name": "character select screen",
+      "gameCount": 63
+    },
+    {
+      "id": 5164,
+      "name": "self-referential humor",
+      "gameCount": 62
+    },
+    {
+      "id": 3988,
+      "name": "death match",
+      "gameCount": 62
+    },
+    {
+      "id": 103,
+      "name": "cyberpunk",
+      "gameCount": 62,
+      "scorer_profile": "electronic (not acoustic), energetic, dark — low mode, low acousticness",
+      "in_scorer": true
+    },
+    {
+      "id": 5287,
+      "name": "rock music",
+      "gameCount": 62
+    },
+    {
+      "id": 5987,
+      "name": "team deathmatch",
+      "gameCount": 62
+    },
+    {
+      "id": 12087,
+      "name": "the game awards 2017",
+      "gameCount": 62
+    },
+    {
+      "id": 1754,
+      "name": "dark humor",
+      "gameCount": 61
+    },
+    {
+      "id": 7080,
+      "name": "fast traveling",
+      "gameCount": 61
+    },
+    {
+      "id": 5703,
+      "name": "tentacles",
+      "gameCount": 61
+    },
+    {
+      "id": 4407,
+      "name": "skeletons",
+      "gameCount": 61
+    },
+    {
+      "id": 5451,
+      "name": "cover system",
+      "gameCount": 60
+    },
+    {
+      "id": 10048,
+      "name": "pc to console port",
+      "gameCount": 60
+    },
+    {
+      "id": 4882,
+      "name": "pax west 2016",
+      "gameCount": 60
+    },
+    {
+      "id": 6692,
+      "name": "aggressive door-opening",
+      "gameCount": 60
+    },
+    {
+      "id": 5801,
+      "name": "temporary invincibility",
+      "gameCount": 60
+    },
+    {
+      "id": 4776,
+      "name": "escort mission",
+      "gameCount": 60
+    },
+    {
+      "id": 13295,
+      "name": "xbox 360 backwards compatibility",
+      "gameCount": 60
+    },
+    {
+      "id": 4249,
+      "name": "attributes",
+      "gameCount": 59
+    },
+    {
+      "id": 4901,
+      "name": "kill feed",
+      "gameCount": 59
+    },
+    {
+      "id": 6062,
+      "name": "fetch quests",
+      "gameCount": 59
+    },
+    {
+      "id": 5814,
+      "name": "onlive",
+      "gameCount": 59
+    },
+    {
+      "id": 8150,
+      "name": "sex work",
+      "gameCount": 59
+    },
+    {
+      "id": 4854,
+      "name": "pick your gender",
+      "gameCount": 59
+    },
+    {
+      "id": 37362,
+      "name": "nintendo gateway system",
+      "gameCount": 59
+    },
+    {
+      "id": 5905,
+      "name": "pre-order exclusive",
+      "gameCount": 59
+    },
+    {
+      "id": 923,
+      "name": "futuristic",
+      "gameCount": 58
+    },
+    {
+      "id": 2415,
+      "name": "bats",
+      "gameCount": 58
+    },
+    {
+      "id": 222,
+      "name": "drugs",
+      "gameCount": 58
+    },
+    {
+      "id": 5329,
+      "name": "coming of age",
+      "gameCount": 58
+    },
+    {
+      "id": 4,
+      "name": "pirates",
+      "gameCount": 58
+    },
+    {
+      "id": 8983,
+      "name": "tragic hero",
+      "gameCount": 57
+    },
+    {
+      "id": 5379,
+      "name": "pax prime 2015",
+      "gameCount": 57
+    },
+    {
+      "id": 4235,
+      "name": "spider",
+      "gameCount": 57
+    },
+    {
+      "id": 7062,
+      "name": "severed limbs",
+      "gameCount": 57
+    },
+    {
+      "id": 1219,
+      "name": "espionage",
+      "gameCount": 57
+    },
+    {
+      "id": 3627,
+      "name": "vehicle combat",
+      "gameCount": 57
+    },
+    {
+      "id": 497,
+      "name": "summoning support",
+      "gameCount": 56
+    },
+    {
+      "id": 4871,
+      "name": "pax east 2016",
+      "gameCount": 56
+    },
+    {
+      "id": 1381,
+      "name": "princess",
+      "gameCount": 56
+    },
+    {
+      "id": 5967,
+      "name": "boss assistance",
+      "gameCount": 56
+    },
+    {
+      "id": 392,
+      "name": "construction",
+      "gameCount": 56
+    },
+    {
+      "id": 164,
+      "name": "ninja",
+      "gameCount": 56
+    },
+    {
+      "id": 4510,
+      "name": "touch controls",
+      "gameCount": 56
+    },
+    {
+      "id": 4760,
+      "name": "ice stage",
+      "gameCount": 56
+    },
+    {
+      "id": 4992,
+      "name": "infinite ammo",
+      "gameCount": 56
+    },
+    {
+      "id": 49308,
+      "name": "previously on - xbox gamepass",
+      "gameCount": 56
+    },
+    {
+      "id": 5466,
+      "name": "terrorists",
+      "gameCount": 55
+    },
+    {
+      "id": 4405,
+      "name": "transforming boss",
+      "gameCount": 55
+    },
+    {
+      "id": 2111,
+      "name": "giant insects",
+      "gameCount": 55
+    },
+    {
+      "id": 147,
+      "name": "wizards",
+      "gameCount": 55
+    },
+    {
+      "id": 5214,
+      "name": "movie reference",
+      "gameCount": 55
+    },
+    {
+      "id": 7185,
+      "name": "innocent people die",
+      "gameCount": 55
+    },
+    {
+      "id": 4438,
+      "name": "motion control",
+      "gameCount": 55
+    },
+    {
+      "id": 5823,
+      "name": "motion capture animation",
+      "gameCount": 54
+    },
+    {
+      "id": 1836,
+      "name": "survival horror",
+      "gameCount": 54,
+      "scorer_profile": "tense, dark, minimal — low valence, low energy, instrumental",
+      "in_scorer": true
+    },
+    {
+      "id": 4310,
+      "name": "based on - comics",
+      "gameCount": 54
+    },
+    {
+      "id": 2387,
+      "name": "superhero",
+      "gameCount": 54
+    },
+    {
+      "id": 1032,
+      "name": "insanity",
+      "gameCount": 54
+    },
+    {
+      "id": 5812,
+      "name": "surveillance camera",
+      "gameCount": 54
+    },
+    {
+      "id": 4725,
+      "name": "young protagonist",
+      "gameCount": 53
+    }
+  ]
+}

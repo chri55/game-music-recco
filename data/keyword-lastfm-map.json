@@ -1,550 +1,1140 @@
 {
-  "generated": "2026-05-22T00:34:35.138Z",
-  "note": "Auto-generated from genre-keyword-map.json + lastfm-genre-map.json. Re-run after changing either source.",
-  "count": 68,
+  "generated": "2026-05-22T04:02:27.580Z",
+  "note": "Generated from keyword-lastfm-embedding-map-filtered.json — manually curated embedding results. Covers IGDB genres, themes, and keywords.",
+  "count": 126,
   "mappings": [
     {
-      "keyword": "Warfare",
-      "igdb_id": null,
+      "keyword": "Indie",
+      "igdb_id": 32,
+      "type": "genre",
       "lastfmTags": [
-        "metal",
-        "industrial"
+        "indie",
+        "indie rock"
       ]
     },
     {
-      "keyword": "Horror",
-      "igdb_id": null,
-      "lastfmTags": [
-        "dark ambient",
-        "Gothic Metal"
-      ]
-    },
-    {
-      "keyword": "Thriller",
-      "igdb_id": null,
-      "lastfmTags": [
-        "industrial",
-        "Gothic"
-      ]
-    },
-    {
-      "keyword": "Mystery",
-      "igdb_id": null,
-      "lastfmTags": [
-        "dark jazz",
-        "dark ambient"
-      ]
-    },
-    {
-      "keyword": "Survival",
-      "igdb_id": null,
-      "lastfmTags": [
-        "industrial",
-        "metal"
-      ]
-    },
-    {
-      "keyword": "Stealth",
-      "igdb_id": null,
-      "lastfmTags": [
-        "ambient",
-        "trip-hop"
-      ]
-    },
-    {
-      "keyword": "Party",
-      "igdb_id": null,
-      "lastfmTags": [
-        "edm",
-        "dance"
-      ]
-    },
-    {
-      "keyword": "Comedy",
-      "igdb_id": null,
-      "lastfmTags": [
-        "pop",
-        "funk"
-      ]
-    },
-    {
-      "keyword": "Kids",
-      "igdb_id": null,
-      "lastfmTags": [
-        "pop",
-        "indie pop"
-      ]
-    },
-    {
-      "keyword": "Fantasy",
-      "igdb_id": null,
-      "lastfmTags": [
-        "Soundtrack",
-        "folk"
-      ]
-    },
-    {
-      "keyword": "Science Fiction",
-      "igdb_id": null,
-      "lastfmTags": [
-        "synthpop",
-        "ambient"
-      ]
-    },
-    {
-      "keyword": "Open World",
-      "igdb_id": null,
-      "lastfmTags": [
-        "ambient",
-        "new age"
-      ]
-    },
-    {
-      "keyword": "Historical",
-      "igdb_id": null,
-      "lastfmTags": [
-        "Classical",
-        "baroque"
-      ]
-    },
-    {
-      "keyword": "Sandbox",
-      "igdb_id": null,
-      "lastfmTags": [
-        "ambient",
-        "folk"
-      ]
-    },
-    {
-      "keyword": "Business",
-      "igdb_id": null,
-      "lastfmTags": [
-        "jazz",
-        "bossa nova"
-      ]
-    },
-    {
-      "keyword": "Drama",
-      "igdb_id": null,
-      "lastfmTags": [
-        "singer-songwriter",
-        "folk"
-      ]
-    },
-    {
-      "keyword": "Educational",
-      "igdb_id": null,
-      "lastfmTags": [
-        "ambient",
-        "Classical"
-      ]
-    },
-    {
-      "keyword": "bullet hell",
-      "igdb_id": 911,
-      "lastfmTags": [
-        "drum and bass",
-        "electronic"
-      ]
-    },
-    {
-      "keyword": "run and gun",
-      "igdb_id": 660,
-      "lastfmTags": [
-        "drum and bass",
-        "hard rock"
-      ]
-    },
-    {
-      "keyword": "action platformer",
-      "igdb_id": 43348,
-      "lastfmTags": [
-        "punk",
-        "electronic"
-      ]
-    },
-    {
-      "keyword": "action-rpg",
-      "igdb_id": 43599,
-      "lastfmTags": [
-        "metal",
-        "electronic"
-      ]
-    },
-    {
-      "keyword": "looter shooter",
-      "igdb_id": 26519,
-      "lastfmTags": [
-        "hard rock",
-        "electronic"
-      ]
-    },
-    {
-      "keyword": "hack and slash",
-      "igdb_id": null,
-      "lastfmTags": [
-        "metal",
-        "hard rock"
-      ]
-    },
-    {
-      "keyword": "beat 'em up",
-      "igdb_id": null,
-      "lastfmTags": [
-        "hard rock",
-        "metal"
-      ]
-    },
-    {
-      "keyword": "twin-stick shooter",
-      "igdb_id": null,
-      "lastfmTags": [
-        "electronic",
-        "drum and bass"
-      ]
-    },
-    {
-      "keyword": "battle royale",
-      "igdb_id": null,
-      "lastfmTags": [
-        "Hip-Hop",
-        "electronic"
-      ]
-    },
-    {
-      "keyword": "psychological horror",
-      "igdb_id": 131,
-      "lastfmTags": [
-        "dark ambient",
-        "industrial"
-      ]
-    },
-    {
-      "keyword": "survival horror",
-      "igdb_id": 1836,
-      "lastfmTags": [
-        "dark ambient",
-        "ambient"
-      ]
-    },
-    {
-      "keyword": "post-apocalyptic",
-      "igdb_id": 69,
-      "lastfmTags": [
-        "dark ambient",
-        "industrial"
-      ]
-    },
-    {
-      "keyword": "soulslike",
-      "igdb_id": 17326,
-      "lastfmTags": [
-        "dark ambient",
-        "dungeon synth"
-      ]
-    },
-    {
-      "keyword": "dungeon crawler",
-      "igdb_id": 2228,
-      "lastfmTags": [
-        "dungeon synth",
-        "dark ambient"
-      ]
-    },
-    {
-      "keyword": "dark fantasy",
-      "igdb_id": 537,
-      "lastfmTags": [
-        "Soundtrack",
-        "dark ambient"
-      ]
-    },
-    {
-      "keyword": "atmospheric",
-      "igdb_id": 1697,
-      "lastfmTags": [
-        "ambient",
-        "dark ambient"
-      ]
-    },
-    {
-      "keyword": "walking simulator",
-      "igdb_id": 1493,
-      "lastfmTags": [
-        "ambient",
-        "new age"
-      ]
-    },
-    {
-      "keyword": "metroidvania",
-      "igdb_id": 477,
-      "lastfmTags": [
-        "ambient",
-        "electronic"
-      ]
-    },
-    {
-      "keyword": "immersive sim",
-      "igdb_id": 43194,
-      "lastfmTags": [
-        "trip-hop",
-        "dark ambient"
-      ]
-    },
-    {
-      "keyword": "turn-based",
-      "igdb_id": 415,
-      "lastfmTags": [
-        "Classical",
-        "jazz"
-      ]
-    },
-    {
-      "keyword": "turn-based rpg",
-      "igdb_id": 25963,
-      "lastfmTags": [
-        "Classical",
-        "jazz"
-      ]
-    },
-    {
-      "keyword": "turn-based tactics",
-      "igdb_id": 1548,
-      "lastfmTags": [
-        "Classical",
-        "dark ambient"
-      ]
-    },
-    {
-      "keyword": "tactical rpg",
-      "igdb_id": 50609,
-      "lastfmTags": [
-        "Classical",
-        "jazz"
-      ]
-    },
-    {
-      "keyword": "tower defense",
-      "igdb_id": 77,
-      "lastfmTags": [
-        "Classical",
-        "ambient"
-      ]
-    },
-    {
-      "keyword": "grand strategy",
-      "igdb_id": 149,
-      "lastfmTags": [
-        "Classical",
-        "baroque"
-      ]
-    },
-    {
-      "keyword": "deck building",
-      "igdb_id": 52703,
-      "lastfmTags": [
-        "jazz",
-        "Classical"
-      ]
-    },
-    {
-      "keyword": "city builder",
-      "igdb_id": 3533,
-      "lastfmTags": [
-        "Classical",
-        "ambient"
-      ]
-    },
-    {
-      "keyword": "narrative",
-      "igdb_id": 17268,
-      "lastfmTags": [
-        "indie pop",
-        "singer-songwriter"
-      ]
-    },
-    {
-      "keyword": "visual novel",
-      "igdb_id": null,
-      "lastfmTags": [
-        "Classical",
-        "indie pop"
-      ]
-    },
-    {
-      "keyword": "point and click",
-      "igdb_id": null,
-      "lastfmTags": [
-        "ambient",
-        "folk"
-      ]
-    },
-    {
-      "keyword": "jrpg",
-      "igdb_id": 521,
-      "lastfmTags": [
-        "j-pop",
-        "Soundtrack"
-      ]
-    },
-    {
-      "keyword": "roguelike",
-      "igdb_id": 416,
-      "lastfmTags": [
-        "drum and bass",
-        "electronic"
-      ]
-    },
-    {
-      "keyword": "roguelite",
-      "igdb_id": 17292,
-      "lastfmTags": [
-        "drum and bass",
-        "electronic"
-      ]
-    },
-    {
-      "keyword": "space opera",
-      "igdb_id": 19113,
-      "lastfmTags": [
-        "Soundtrack",
-        "Classical"
-      ]
-    },
-    {
-      "keyword": "local co-op",
-      "igdb_id": 1635,
-      "lastfmTags": [
-        "dance",
-        "pop"
-      ]
-    },
-    {
-      "keyword": "party game",
-      "igdb_id": null,
-      "lastfmTags": [
-        "pop",
-        "dance"
-      ]
-    },
-    {
-      "keyword": "multiplayer",
-      "igdb_id": 50415,
+      "keyword": "rock music",
+      "igdb_id": 5287,
+      "type": "keyword",
       "lastfmTags": [
         "rock",
-        "pop"
+        "pop rock"
       ]
     },
     {
-      "keyword": "co-op",
-      "igdb_id": null,
+      "keyword": "ambient music",
+      "igdb_id": 6326,
+      "type": "keyword",
       "lastfmTags": [
-        "rock",
-        "pop"
+        "ambient",
+        "dark ambient"
       ]
     },
     {
-      "keyword": "sandbox",
-      "igdb_id": null,
+      "keyword": "licensed soundtrack",
+      "igdb_id": 4452,
+      "type": "keyword",
       "lastfmTags": [
-        "rock",
-        "electronic"
+        "Soundtrack",
+        "instrumental"
       ]
     },
     {
-      "keyword": "platformer",
-      "igdb_id": null,
+      "keyword": "original soundtrack release",
+      "igdb_id": 4541,
+      "type": "keyword",
       "lastfmTags": [
-        "chiptune",
-        "electronic"
+        "Soundtrack",
+        "instrumental"
       ]
     },
     {
-      "keyword": "puzzle platformer",
-      "igdb_id": 4527,
+      "keyword": "british accent",
+      "igdb_id": 5564,
+      "type": "keyword",
       "lastfmTags": [
-        "indie pop",
-        "chiptune"
+        "british",
+        "britpop"
       ]
     },
     {
-      "keyword": "cyberpunk",
-      "igdb_id": 103,
+      "keyword": "Music",
+      "igdb_id": 7,
+      "type": "genre",
       "lastfmTags": [
-        "synthpop",
-        "darksynth"
+        "piano"
       ]
     },
     {
-      "keyword": "steampunk",
-      "igdb_id": 906,
+      "keyword": "pop culture reference",
+      "igdb_id": 4403,
+      "type": "keyword",
       "lastfmTags": [
-        "industrial",
-        "Gothic"
+        "pop",
+        "pop rock"
       ]
     },
     {
-      "keyword": "noir",
-      "igdb_id": 1136,
+      "keyword": "darkness",
+      "igdb_id": 3203,
+      "type": "keyword",
       "lastfmTags": [
-        "jazz",
-        "trip-hop"
+        "dark ambient",
+        "black metal"
       ]
     },
     {
-      "keyword": "western",
-      "igdb_id": 9,
+      "keyword": "death match",
+      "igdb_id": 3988,
+      "type": "keyword",
       "lastfmTags": [
-        "country",
-        "blues"
+        "death metal",
+        "Melodic Death Metal"
       ]
     },
     {
-      "keyword": "mythology",
-      "igdb_id": 953,
+      "keyword": "futuristic",
+      "igdb_id": 923,
+      "type": "keyword",
       "lastfmTags": [
-        "celtic",
-        "Soundtrack"
+        "techno",
+        "90s"
       ]
     },
     {
-      "keyword": "mecha",
-      "igdb_id": 1448,
+      "keyword": "drugs",
+      "igdb_id": 222,
+      "type": "keyword",
       "lastfmTags": [
-        "synthpop",
-        "industrial"
-      ]
-    },
-    {
-      "keyword": "naval",
-      "igdb_id": 999,
-      "lastfmTags": [
-        "celtic",
-        "folk"
-      ]
-    },
-    {
-      "keyword": "time travel",
-      "igdb_id": 170,
-      "lastfmTags": [
-        "synthpop",
-        "ambient"
+        "psychedelic",
+        "punk"
       ]
     },
     {
       "keyword": "crafting",
       "igdb_id": 510,
+      "type": "keyword",
       "lastfmTags": [
-        "folk",
-        "indie folk"
+        "acoustic",
+        "guitar"
       ]
     },
     {
-      "keyword": "farming",
-      "igdb_id": 1103,
+      "keyword": "death",
+      "igdb_id": 558,
+      "type": "keyword",
       "lastfmTags": [
-        "folk",
-        "indie folk"
+        "death metal"
+      ]
+    },
+    {
+      "keyword": "turn-based",
+      "igdb_id": 415,
+      "type": "keyword",
+      "lastfmTags": [
+        "instrumental",
+        "trance"
+      ]
+    },
+    {
+      "keyword": "Adventure",
+      "igdb_id": 31,
+      "type": "genre",
+      "lastfmTags": [
+        "pop",
+        "rock"
+      ]
+    },
+    {
+      "keyword": "atmospheric",
+      "igdb_id": 1697,
+      "type": "keyword",
+      "lastfmTags": [
+        "ambient",
+        "dark ambient"
+      ]
+    },
+    {
+      "keyword": "Romance",
+      "igdb_id": 44,
+      "type": "theme",
+      "lastfmTags": [
+        "Love",
+        "Gothic"
+      ]
+    },
+    {
+      "keyword": "zombies",
+      "igdb_id": 5,
+      "type": "keyword",
+      "lastfmTags": [
+        "punk",
+        "punk rock"
+      ]
+    },
+    {
+      "keyword": "corpse",
+      "igdb_id": 4637,
+      "type": "keyword",
+      "lastfmTags": [
+        "death metal"
+      ]
+    },
+    {
+      "keyword": "Party",
+      "igdb_id": 40,
+      "type": "theme",
+      "lastfmTags": [
+        "dance",
+        "punk"
+      ]
+    },
+    {
+      "keyword": "anime",
+      "igdb_id": 78,
+      "type": "keyword",
+      "lastfmTags": [
+        "japanese"
+      ]
+    },
+    {
+      "keyword": "undead",
+      "igdb_id": 1320,
+      "type": "keyword",
+      "lastfmTags": [
+        "death metal",
+        "Melodic Death Metal"
+      ]
+    },
+    {
+      "keyword": "cyberpunk",
+      "igdb_id": 103,
+      "type": "keyword",
+      "lastfmTags": [
+        "electronic"
+      ]
+    },
+    {
+      "keyword": "action-adventure",
+      "igdb_id": 1033,
+      "type": "keyword",
+      "lastfmTags": [
+        "pop",
+        "pop rock"
+      ]
+    },
+    {
+      "keyword": "building",
+      "igdb_id": 1403,
+      "type": "keyword",
+      "lastfmTags": [
+        "trance",
+        "instrumental"
+      ]
+    },
+    {
+      "keyword": "ninja",
+      "igdb_id": 164,
+      "type": "keyword",
+      "lastfmTags": [
+        "japanese",
+        "punk"
+      ]
+    },
+    {
+      "keyword": "Sport",
+      "igdb_id": 14,
+      "type": "genre",
+      "lastfmTags": [
+        "dance",
+        "rock"
+      ]
+    },
+    {
+      "keyword": "melee",
+      "igdb_id": 4891,
+      "type": "keyword",
+      "lastfmTags": [
+        "guitar",
+        "grindcore"
+      ]
+    },
+    {
+      "keyword": "time travel",
+      "igdb_id": 170,
+      "type": "keyword",
+      "lastfmTags": [
+        "techno",
+        "synthpop"
+      ]
+    },
+    {
+      "keyword": "Business",
+      "igdb_id": 28,
+      "type": "theme",
+      "lastfmTags": [
+        "jazz"
+      ]
+    },
+    {
+      "keyword": "extreme violence",
+      "igdb_id": 4614,
+      "type": "keyword",
+      "lastfmTags": [
+        "hardcore",
+        "thrash metal"
+      ]
+    },
+    {
+      "keyword": "Horror",
+      "igdb_id": 19,
+      "type": "theme",
+      "lastfmTags": [
+        "Gothic",
+        "Gothic Metal"
+      ]
+    },
+    {
+      "keyword": "apocalypse",
+      "igdb_id": 1317,
+      "type": "keyword",
+      "lastfmTags": [
+        "doom metal",
+        "emo"
+      ]
+    },
+    {
+      "keyword": "flashback",
+      "igdb_id": 6461,
+      "type": "keyword",
+      "lastfmTags": [
+        "90s",
+        "80s"
+      ]
+    },
+    {
+      "keyword": "Arcade",
+      "igdb_id": 33,
+      "type": "genre",
+      "lastfmTags": [
+        "instrumental"
+      ]
+    },
+    {
+      "keyword": "dark humor",
+      "igdb_id": 1754,
+      "type": "keyword",
+      "lastfmTags": [
+        "dark ambient",
+        "Mellow"
+      ]
+    },
+    {
+      "keyword": "Science fiction",
+      "igdb_id": 18,
+      "type": "theme",
+      "lastfmTags": [
+        "punk",
+        "punk rock"
+      ]
+    },
+    {
+      "keyword": "climbing",
+      "igdb_id": 2280,
+      "type": "keyword",
+      "lastfmTags": [
+        "rock",
+        "hard rock"
+      ]
+    },
+    {
+      "keyword": "wizards",
+      "igdb_id": 147,
+      "type": "keyword",
+      "lastfmTags": [
+        "jazz",
+        "rap"
+      ]
+    },
+    {
+      "keyword": "insanity",
+      "igdb_id": 1032,
+      "type": "keyword",
+      "lastfmTags": [
+        "psychedelic",
+        "soul"
+      ]
+    },
+    {
+      "keyword": "Comedy",
+      "igdb_id": 27,
+      "type": "theme",
+      "lastfmTags": [
+        "pop"
+      ]
+    },
+    {
+      "keyword": "murder",
+      "igdb_id": 221,
+      "type": "keyword",
+      "lastfmTags": [
+        "death metal"
+      ]
+    },
+    {
+      "keyword": "Historical",
+      "igdb_id": 22,
+      "type": "theme",
+      "lastfmTags": [
+        "classical"
+      ]
+    },
+    {
+      "keyword": "medieval",
+      "igdb_id": 151,
+      "type": "keyword",
+      "lastfmTags": [
+        "Classical",
+        "70s"
+      ]
+    },
+    {
+      "keyword": "potion",
+      "igdb_id": 4879,
+      "type": "keyword",
+      "lastfmTags": [
+        "psychedelic",
+        "hip hop"
+      ]
+    },
+    {
+      "keyword": "team deathmatch",
+      "igdb_id": 5987,
+      "type": "keyword",
+      "lastfmTags": [
+        "death metal",
+        "Melodic Death Metal"
+      ]
+    },
+    {
+      "keyword": "psone classics",
+      "igdb_id": 4372,
+      "type": "keyword",
+      "lastfmTags": [
+        "doom metal",
+        "oldies"
+      ]
+    },
+    {
+      "keyword": "MOBA",
+      "igdb_id": 36,
+      "type": "genre",
+      "lastfmTags": [
+        "screamo",
+        "electronica"
+      ]
+    },
+    {
+      "keyword": "Erotic",
+      "igdb_id": 42,
+      "type": "theme",
+      "lastfmTags": [
+        "Love",
+        "dance"
+      ]
+    },
+    {
+      "keyword": "Thriller",
+      "igdb_id": 20,
+      "type": "theme",
+      "lastfmTags": [
+        "Gothic",
+        "death metal"
+      ]
+    },
+    {
+      "keyword": "martial arts",
+      "igdb_id": 61,
+      "type": "keyword",
+      "lastfmTags": [
+        "dance",
+        "japanese"
+      ]
+    },
+    {
+      "keyword": "Fighting",
+      "igdb_id": 4,
+      "type": "genre",
+      "lastfmTags": [
+        "punk",
+        "rock"
+      ]
+    },
+    {
+      "keyword": "Stealth",
+      "igdb_id": 23,
+      "type": "theme",
+      "lastfmTags": [
+        "dark ambient",
+        "ambient"
+      ]
+    },
+    {
+      "keyword": "exploration",
+      "igdb_id": 72,
+      "type": "keyword",
+      "lastfmTags": [
+        "instrumental",
+        "ambient"
+      ]
+    },
+    {
+      "keyword": "construction",
+      "igdb_id": 392,
+      "type": "keyword",
+      "lastfmTags": [
+        "ambient",
+        "instrumental"
+      ]
+    },
+    {
+      "keyword": "war",
+      "igdb_id": 1107,
+      "type": "keyword",
+      "lastfmTags": [
+        "rock",
+        "metal"
+      ]
+    },
+    {
+      "keyword": "Drama",
+      "igdb_id": 31,
+      "type": "theme",
+      "lastfmTags": [
+        "punk",
+        "hardcore"
+      ]
+    },
+    {
+      "keyword": "poisoning",
+      "igdb_id": 6541,
+      "type": "keyword",
+      "lastfmTags": [
+        "psychedelic",
+        "heavy metal"
+      ]
+    },
+    {
+      "keyword": "swimming",
+      "igdb_id": 2324,
+      "type": "keyword",
+      "lastfmTags": [
+        "dance",
+        "rock"
+      ]
+    },
+    {
+      "keyword": "slow-motion",
+      "igdb_id": 2141,
+      "type": "keyword",
+      "lastfmTags": [
+        "dance",
+        "electronic"
+      ]
+    },
+    {
+      "keyword": "dystopian",
+      "igdb_id": 429,
+      "type": "keyword",
+      "lastfmTags": [
+        "punk",
+        "post-punk"
+      ]
+    },
+    {
+      "keyword": "post-apocalyptic",
+      "igdb_id": 69,
+      "type": "keyword",
+      "lastfmTags": [
+        "Melodic Death Metal",
+        "Psychedelic Rock"
+      ]
+    },
+    {
+      "keyword": "management",
+      "igdb_id": 994,
+      "type": "keyword",
+      "lastfmTags": [
+        "instrumental",
+        "ambient"
+      ]
+    },
+    {
+      "keyword": "military",
+      "igdb_id": 563,
+      "type": "keyword",
+      "lastfmTags": [
+        "industrial",
+        "country"
+      ]
+    },
+    {
+      "keyword": "skeletons",
+      "igdb_id": 4407,
+      "type": "keyword",
+      "lastfmTags": [
+        "rock",
+        "thrash metal"
+      ]
+    },
+    {
+      "keyword": "Pinball",
+      "igdb_id": 30,
+      "type": "genre",
+      "lastfmTags": [
+        "dance",
+        "jazz"
+      ]
+    },
+    {
+      "keyword": "Fantasy",
+      "igdb_id": 17,
+      "type": "theme",
+      "lastfmTags": [
+        "folk"
+      ]
+    },
+    {
+      "keyword": "religion",
+      "igdb_id": 1102,
+      "type": "keyword",
+      "lastfmTags": [
+        "soul",
+        "Love"
+      ]
+    },
+    {
+      "keyword": "robots",
+      "igdb_id": 575,
+      "type": "keyword",
+      "lastfmTags": [
+        "industrial",
+        "electronic"
+      ]
+    },
+    {
+      "keyword": "rpg elements",
+      "igdb_id": 5308,
+      "type": "keyword",
+      "lastfmTags": [
+        "Power metal",
+        "metal"
+      ]
+    },
+    {
+      "keyword": "movie reference",
+      "igdb_id": 5214,
+      "type": "keyword",
+      "lastfmTags": [
+        "Soundtrack",
+        "90s"
+      ]
+    },
+    {
+      "keyword": "artificial intelligence",
+      "igdb_id": 1440,
+      "type": "keyword",
+      "lastfmTags": [
+        "electronic",
+        "industrial"
+      ]
+    },
+    {
+      "keyword": "Action",
+      "igdb_id": 1,
+      "type": "theme",
+      "lastfmTags": [
+        "dance",
+        "pop rock"
+      ]
+    },
+    {
+      "keyword": "Simulator",
+      "igdb_id": 13,
+      "type": "genre",
+      "lastfmTags": [
+        "classical",
+        "instrumental"
+      ]
+    },
+    {
+      "keyword": "camping",
+      "igdb_id": 6298,
+      "type": "keyword",
+      "lastfmTags": [
+        "lounge",
+        "trance"
+      ]
+    },
+    {
+      "keyword": "Puzzle",
+      "igdb_id": 9,
+      "type": "genre",
+      "lastfmTags": [
+        "instrumental",
+        "ambient"
+      ]
+    },
+    {
+      "keyword": "Tactical",
+      "igdb_id": 24,
+      "type": "genre",
+      "lastfmTags": [
+        "hardcore",
+        "punk"
+      ]
+    },
+    {
+      "keyword": "instant kill",
+      "igdb_id": 4990,
+      "type": "keyword",
+      "lastfmTags": [
+        "death metal",
+        "Melodic Death Metal"
+      ]
+    },
+    {
+      "keyword": "Kids",
+      "igdb_id": 35,
+      "type": "theme",
+      "lastfmTags": [
+        "pop"
+      ]
+    },
+    {
+      "keyword": "Mystery",
+      "igdb_id": 43,
+      "type": "theme",
+      "lastfmTags": [
+        "dark ambient",
+        "jazz"
+      ]
+    },
+    {
+      "keyword": "Warfare",
+      "igdb_id": 39,
+      "type": "theme",
+      "lastfmTags": [
+        "doom metal",
+        "thrash metal"
+      ]
+    },
+    {
+      "keyword": "cat",
+      "igdb_id": 4329,
+      "type": "keyword",
+      "lastfmTags": [
+        "pop"
+      ]
+    },
+    {
+      "keyword": "Sandbox",
+      "igdb_id": 33,
+      "type": "theme",
+      "lastfmTags": [
+        "ambient",
+        "instrumental"
+      ]
+    },
+    {
+      "keyword": "Non-fiction",
+      "igdb_id": 32,
+      "type": "theme",
+      "lastfmTags": [
+        "classical",
+        "folk"
+      ]
+    },
+    {
+      "keyword": "airplane",
+      "igdb_id": 2841,
+      "type": "keyword",
+      "lastfmTags": [
+        "trip-hop",
+        "electronic"
+      ]
+    },
+    {
+      "keyword": "espionage",
+      "igdb_id": 1219,
+      "type": "keyword",
+      "lastfmTags": [
+        "russian",
+        "electronic"
+      ]
+    },
+    {
+      "keyword": "crime",
+      "igdb_id": 1669,
+      "type": "keyword",
+      "lastfmTags": [
+        "dance",
+        "jazz"
+      ]
+    },
+    {
+      "keyword": "aliens",
+      "igdb_id": 3,
+      "type": "keyword",
+      "lastfmTags": [
+        "techno",
+        "indie"
+      ]
+    },
+    {
+      "keyword": "motorcycle",
+      "igdb_id": 57,
+      "type": "keyword",
+      "lastfmTags": [
+        "techno",
+        "guitar"
+      ]
+    },
+    {
+      "keyword": "superhero",
+      "igdb_id": 2387,
+      "type": "keyword",
+      "lastfmTags": [
+        "Power metal",
+        "punk"
+      ]
+    },
+    {
+      "keyword": "Shooter",
+      "igdb_id": 5,
+      "type": "genre",
+      "lastfmTags": [
+        "metal",
+        "grindcore"
+      ]
+    },
+    {
+      "keyword": "stealth kill",
+      "igdb_id": 5999,
+      "type": "keyword",
+      "lastfmTags": [
+        "ambient",
+        "dark ambient"
+      ]
+    },
+    {
+      "keyword": "sword & sorcery",
+      "igdb_id": 2472,
+      "type": "keyword",
+      "lastfmTags": [
+        "Gothic Metal",
+        "classical"
+      ]
+    },
+    {
+      "keyword": "vent crawling",
+      "igdb_id": 6621,
+      "type": "keyword",
+      "lastfmTags": [
+        "funk",
+        "jazz fusion"
+      ]
+    },
+    {
+      "keyword": "run and gun",
+      "igdb_id": 660,
+      "type": "keyword",
+      "lastfmTags": [
+        "metal",
+        "punk rock"
+      ]
+    },
+    {
+      "keyword": "coming of age",
+      "igdb_id": 5329,
+      "type": "keyword",
+      "lastfmTags": [
+        "80s",
+        "new wave"
+      ]
+    },
+    {
+      "keyword": "snow",
+      "igdb_id": 1710,
+      "type": "keyword",
+      "lastfmTags": [
+        "ambient",
+        "instrumental"
+      ]
+    },
+    {
+      "keyword": "retroachievements",
+      "igdb_id": 26906,
+      "type": "keyword",
+      "lastfmTags": [
+        "90s",
+        "industrial"
+      ]
+    },
+    {
+      "keyword": "Strategy",
+      "igdb_id": 15,
+      "type": "genre",
+      "lastfmTags": [
+        "instrumental",
+        "ambient",
+        "dark ambient"
+      ]
+    },
+    {
+      "keyword": "Racing",
+      "igdb_id": 10,
+      "type": "genre",
+      "lastfmTags": [
+        "j-pop",
+        "rock",
+        "pop rock"
+      ]
+    },
+    {
+      "keyword": "Educational",
+      "igdb_id": 34,
+      "type": "theme",
+      "lastfmTags": [
+        "classical"
+      ]
+    },
+    {
+      "keyword": "revenge",
+      "igdb_id": 1675,
+      "type": "keyword",
+      "lastfmTags": [
+        "thrash metal"
+      ]
+    },
+    {
+      "keyword": "modern warfare",
+      "igdb_id": 1,
+      "type": "keyword",
+      "lastfmTags": [
+        "doom metal",
+        "hardcore"
+      ]
+    },
+    {
+      "keyword": "explosion",
+      "igdb_id": 3831,
+      "type": "keyword",
+      "lastfmTags": [
+        "Power metal",
+        "pop"
+      ]
+    },
+    {
+      "keyword": "mutants",
+      "igdb_id": 1322,
+      "type": "keyword",
+      "lastfmTags": [
+        "punk rock",
+        "synthpop"
+      ]
+    },
+    {
+      "keyword": "Platform",
+      "igdb_id": 8,
+      "type": "genre",
+      "lastfmTags": [
+        "pop",
+        "rock",
+        "jazz fusion",
+        "japanese",
+        "80s"
+      ]
+    },
+    {
+      "keyword": "pirates",
+      "igdb_id": 4,
+      "type": "keyword",
+      "lastfmTags": [
+        "punk",
+        "blues",
+        "jazz fusion",
+        "jazz"
+      ]
+    },
+    {
+      "keyword": "spaceship",
+      "igdb_id": 947,
+      "type": "keyword",
+      "lastfmTags": [
+        "techno",
+        "industrial"
+      ]
+    },
+    {
+      "keyword": "traps",
+      "igdb_id": 1345,
+      "type": "keyword",
+      "lastfmTags": [
+        "dance",
+        "experimental"
+      ]
+    },
+    {
+      "keyword": "difficulty level",
+      "igdb_id": 5029,
+      "type": "keyword",
+      "lastfmTags": [
+        "hard rock",
+        "hardcore"
+      ]
+    },
+    {
+      "keyword": "Open world",
+      "igdb_id": 38,
+      "type": "theme",
+      "lastfmTags": [
+        "country",
+        "ambient",
+        "instrumental",
+        "indie"
+      ]
+    },
+    {
+      "keyword": "minigames",
+      "igdb_id": 274,
+      "type": "keyword",
+      "lastfmTags": [
+        "pop"
+      ]
+    },
+    {
+      "keyword": "realism",
+      "igdb_id": 5789,
+      "type": "keyword",
+      "lastfmTags": [
+        "classical"
+      ]
+    },
+    {
+      "keyword": "gore",
+      "igdb_id": 1308,
+      "type": "keyword",
+      "lastfmTags": [
+        "Gothic",
+        "punk"
+      ]
+    },
+    {
+      "keyword": "mind control",
+      "igdb_id": 4352,
+      "type": "keyword",
+      "lastfmTags": [
+        "psychedelic",
+        "soul"
+      ]
+    },
+    {
+      "keyword": "infinite ammo",
+      "igdb_id": 4992,
+      "type": "keyword",
+      "lastfmTags": [
+        "black metal",
+        "Nu Metal"
+      ]
+    },
+    {
+      "keyword": "2d",
+      "igdb_id": 288,
+      "type": "keyword",
+      "lastfmTags": [
+        "jazz fusion",
+        "80s",
+        "pop",
+        "rock"
+      ]
+    },
+    {
+      "keyword": "princess",
+      "igdb_id": 1381,
+      "type": "keyword",
+      "lastfmTags": [
+        "j-pop",
+        "japanese",
+        "country"
+      ]
+    },
+    {
+      "keyword": "horse",
+      "igdb_id": 623,
+      "type": "keyword",
+      "lastfmTags": [
+        "country"
+      ]
+    },
+    {
+      "keyword": "3d",
+      "igdb_id": 250,
+      "type": "keyword",
+      "lastfmTags": [
+        "rock",
+        "90s",
+        "doom metal"
+      ]
+    },
+    {
+      "keyword": "theft",
+      "igdb_id": 5517,
+      "type": "keyword",
+      "lastfmTags": [
+        "punk",
+        "punk rock",
+        "post-punk",
+        "metal"
+      ]
+    },
+    {
+      "keyword": "Point-and-click",
+      "igdb_id": 2,
+      "type": "genre",
+      "lastfmTags": [
+        "j-pop",
+        "classical",
+        "ambient",
+        "dark ambient",
+        "instrumental"
+      ]
+    },
+    {
+      "keyword": "assassin",
+      "igdb_id": 22,
+      "type": "keyword",
+      "lastfmTags": [
+        "death metal",
+        "dance"
+      ]
+    },
+    {
+      "keyword": "political thriller",
+      "igdb_id": 5307,
+      "type": "keyword",
+      "lastfmTags": [
+        "death metal",
+        "Classical"
+      ]
+    },
+    {
+      "keyword": "Hack and slash/Beat 'em up",
+      "igdb_id": 25,
+      "type": "genre",
+      "lastfmTags": [
+        "grindcore",
+        "punk"
       ]
     }
   ]

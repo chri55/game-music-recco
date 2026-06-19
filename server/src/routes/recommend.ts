@@ -1,4 +1,5 @@
 import { Router } from 'express';
+import rateLimit, { ipKeyGenerator } from 'express-rate-limit';
 import { getTopTracks, getPlaylistTracks, getAlbumTracks, getAlbumInfo, getSavedAlbumIds, getFollowedArtistIds, searchArtistByName, searchAlbumByTitle } from '../services/spotify.ts';
 import { getTopArtistsByTag, getTopAlbumsByTag } from '../services/lastfm.ts';
 import { cacheWrap } from '../cache.ts';
@@ -231,9 +232,20 @@ function jitter(score: number, factor = 0.10): number {
 }
 
 
-const LASTFM_PER_TAG     = 2;     // artists (and albums) picked per tag after fetch → 3 tags × 2 = 6 each
+const LASTFM_PER_TAG     = 1;     // 1 artist + 1 album picked per tag → 4 tags × 1 = 4 each (8 Spotify calls total)
 const LASTFM_TTL         = 86400; // 24 h — Last.fm popularity rankings are very stable
 const SPOTIFY_SEARCH_TTL = 86400; // 24 h — artist/album identity doesn't change
+
+// 1 music recommendation per minute per session in production.
+// Spotify's search API rate-limits aggressively; each recommendation makes 8 calls.
+const musicRateLimit = rateLimit({
+  windowMs: 60_000,
+  max: process.env.NODE_ENV === 'production' ? 1 : 100,
+  keyGenerator: (req) => (req.session as any)?.id ?? ipKeyGenerator(req),
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { error: 'Please wait a moment before requesting another recommendation.' },
+});
 
 // Extract an artist's Romanized name from a Last.fm URL.
 // Last.fm URLs use the canonical (often Romanized) name in the path:
@@ -262,12 +274,12 @@ function pickRandom<T>(arr: T[], n: number): T[] {
 // POST /recommend/music
 // body: { games: RankedGame[], yearFrom?, yearTo? }
 // Pipeline:
-//   1. Map game keywords → top 3 Last.fm tags via keyword-lastfm-map.json
-//   2. Fetch 2 artists + 2 albums per tag from Last.fm (6 each, all parallel, cached 24 h)
-//   3. Search Spotify for each by name (6 + 6 = 12 parallel calls, cached 24 h)
+//   1. Map game keywords → top 4 Last.fm tags via keyword-lastfm-map.json
+//   2. Fetch 1 artist + 1 album per tag from Last.fm (4 each, all parallel, cached 24 h)
+//   3. Search Spotify for each by name (4 + 4 = 8 parallel calls, cached 24 h)
 //   4. Filter out already-followed artists / saved albums
 //   5. Return artists + albums
-router.post('/music', ...middleware, async (req, res) => {
+router.post('/music', musicRateLimit, ...middleware, async (req, res) => {
   try {
     const games = parseGames(req.body.games);
     if (!games || games.length === 0) {
@@ -280,37 +292,35 @@ router.post('/music', ...middleware, async (req, res) => {
       ? `${yearFrom}-${yearTo}`
       : yearFrom ? String(yearFrom) : undefined;
 
-    // Step 1 — derive top 3 Last.fm tags from game keywords
+    // Step 1 — derive top 4 Last.fm tags from game keywords
     const { lastfmTags, matchedTags } = buildReverseMap(games);
-    const top3Tags = lastfmTags.slice(0, 3);
-    console.log('[/recommend/music] top Last.fm tags:', top3Tags, '| matched keywords:', matchedTags.slice(0, 6), '| year:', year ?? 'any');
+    const top4Tags = lastfmTags.slice(0, 4);
+    console.log('[/recommend/music] top Last.fm tags:', top4Tags, '| matched keywords:', matchedTags.slice(0, 6), '| year:', year ?? 'any');
 
     // Step 2 — fetch 50 artists + 50 albums per tag from Last.fm (cached 24 h),
     //           then randomly pick LASTFM_PER_TAG from each for variety on every request
     const [lastfmArtistBatches, lastfmAlbumBatches] = await Promise.all([
-      Promise.all(top3Tags.map(tag =>
+      Promise.all(top4Tags.map(tag =>
         cacheWrap(`lastfm:tag-artists:${tag}`, LASTFM_TTL, () => getTopArtistsByTag(tag))
       )),
-      Promise.all(top3Tags.map(tag =>
+      Promise.all(top4Tags.map(tag =>
         cacheWrap(`lastfm:tag-albums:${tag}`, LASTFM_TTL, () => getTopAlbumsByTag(tag))
       )),
     ]);
-
-    console.log({lastfmAlbumBatches, lastfmArtistBatches});
 
     // Randomly pick per tag, then flatten + deduplicate by name
     const seenArtists = new Set<string>();
     const rawLastfmArtists = lastfmArtistBatches.flatMap((batch, i) =>
       pickRandom(batch, LASTFM_PER_TAG)
         .filter(a => { const k = a.name.toLowerCase(); if (seenArtists.has(k)) return false; seenArtists.add(k); return true; })
-        .map(a => ({ ...a, _matchedTag: top3Tags[i] }))
+        .map(a => ({ ...a, _matchedTag: top4Tags[i] }))
     );
 
     const seenAlbums = new Set<string>();
     const rawLastfmAlbums = lastfmAlbumBatches.flatMap((batch, i) =>
       pickRandom(batch, LASTFM_PER_TAG)
         .filter(a => { const k = `${a.name}::${a.artist}`.toLowerCase(); if (seenAlbums.has(k)) return false; seenAlbums.add(k); return true; })
-        .map(a => ({ ...a, _matchedTag: top3Tags[i] }))
+        .map(a => ({ ...a, _matchedTag: top4Tags[i] }))
     );
 
     console.log('[/recommend/music] Last.fm picks — artists:', rawLastfmArtists.map(a => `${a.name} [${a._matchedTag}]`));
@@ -369,7 +379,7 @@ router.post('/music', ...middleware, async (req, res) => {
       }));
 
     console.log(`[/recommend/music] ${artists.length} artists, ${albums.length} albums`);
-    res.json({ genreSeeds: top3Tags, matchedTags: matchedTags.slice(0, 8), artists, albums } satisfies MusicRecommendResponse);
+    res.json({ genreSeeds: top4Tags, matchedTags: matchedTags.slice(0, 8), artists, albums } satisfies MusicRecommendResponse);
   } catch (err) {
     console.error(err);
     res.status(500).json({ error: 'An unexpected error occurred' });

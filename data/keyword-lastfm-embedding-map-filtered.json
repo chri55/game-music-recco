@@ -1,0 +1,1749 @@
+{
+  "generated": "2026-05-22T03:17:39.406Z",
+  "model": "Xenova/all-MiniLM-L6-v2",
+  "note": "Sorted by top cosine similarity score descending. Terms at the top are the strongest candidates to wire into music mapping. embedText field (when present) shows the enriched text used for embedding.",
+  "termCount": 345,
+  "tagPoolSize": 94,
+  "breakdown": {
+    "genres": 23,
+    "themes": 22,
+    "keywords": 300
+  },
+  "mappings": [
+    {
+      "type": "genre",
+      "id": 32,
+      "name": "Indie",
+      "lastfmTags": [
+        "indie",
+        "indie rock"
+      ],
+      "scores": [
+        0.986,
+        0.893
+      ]
+    },
+    {
+      "type": "keyword",
+      "id": 5287,
+      "name": "rock music",
+      "lastfmTags": [
+        "rock",
+        "pop rock"
+      ],
+      "scores": [
+        0.847,
+        0.805
+      ],
+      "gameCount": 62
+    },
+    {
+      "type": "keyword",
+      "id": 6326,
+      "name": "ambient music",
+      "lastfmTags": [
+        "ambient",
+        "dark ambient"
+      ],
+      "scores": [
+        0.823,
+        0.679
+      ],
+      "gameCount": 84
+    },
+    {
+      "type": "keyword",
+      "id": 4452,
+      "name": "licensed soundtrack",
+      "lastfmTags": [
+        "Soundtrack",
+        "instrumental"
+      ],
+      "scores": [
+        0.795,
+        0.53
+      ],
+      "gameCount": 69
+    },
+    {
+      "type": "keyword",
+      "id": 4541,
+      "name": "original soundtrack release",
+      "lastfmTags": [
+        "Soundtrack",
+        "instrumental"
+      ],
+      "scores": [
+        0.73,
+        0.492
+      ],
+      "gameCount": 319
+    },
+    {
+      "type": "keyword",
+      "id": 5564,
+      "name": "british accent",
+      "lastfmTags": [
+        "british",
+        "britpop"
+      ],
+      "scores": [
+        0.676,
+        0.507
+      ],
+      "gameCount": 84
+    },
+    {
+      "type": "genre",
+      "id": 7,
+      "name": "Music",
+      "lastfmTags": [
+        "piano"
+      ],
+      "scores": [
+        0.662,
+        0.66
+      ]
+    },
+    {
+      "type": "keyword",
+      "id": 4403,
+      "name": "pop culture reference",
+      "lastfmTags": [
+        "pop",
+        "pop rock"
+      ],
+      "scores": [
+        0.638,
+        0.56
+      ],
+      "gameCount": 87
+    },
+    {
+      "type": "keyword",
+      "id": 3203,
+      "name": "darkness",
+      "lastfmTags": [
+        "dark ambient",
+        "black metal"
+      ],
+      "scores": [
+        0.637,
+        0.462
+      ],
+      "gameCount": 140
+    },
+    {
+      "type": "keyword",
+      "id": 3988,
+      "name": "death match",
+      "lastfmTags": [
+        "death metal",
+        "Melodic Death Metal"
+      ],
+      "scores": [
+        0.591,
+        0.492
+      ],
+      "gameCount": 62
+    },
+    {
+      "type": "keyword",
+      "id": 923,
+      "name": "futuristic",
+      "lastfmTags": [
+        "techno",
+        "90s"
+      ],
+      "scores": [
+        0.581,
+        0.501
+      ],
+      "gameCount": 59
+    },
+    {
+      "type": "keyword",
+      "id": 222,
+      "name": "drugs",
+      "lastfmTags": [
+        "psychedelic",
+        "punk"
+      ],
+      "scores": [
+        0.578,
+        0.452
+      ],
+      "gameCount": 58
+    },
+    {
+      "type": "keyword",
+      "id": 510,
+      "name": "crafting",
+      "lastfmTags": [
+        "acoustic",
+        "guitar"
+      ],
+      "scores": [
+        0.576,
+        0.456
+      ],
+      "gameCount": 92,
+      "embedText": "crafting: folk/acoustic, relaxed, high valence — slow tempo, positive, acoustic"
+    },
+    {
+      "type": "keyword",
+      "id": 558,
+      "name": "death",
+      "lastfmTags": [
+        "death metal"
+      ],
+      "scores": [
+        0.568,
+        0.497
+      ],
+      "gameCount": 431
+    },
+    {
+      "type": "keyword",
+      "id": 415,
+      "name": "turn-based",
+      "lastfmTags": [
+        "instrumental",
+        "trance"
+      ],
+      "scores": [
+        0.567,
+        0.441
+      ],
+      "gameCount": 119,
+      "embedText": "turn-based: calm, deliberate, instrumental — low energy and tempo"
+    },
+    {
+      "type": "genre",
+      "id": 31,
+      "name": "Adventure",
+      "lastfmTags": [
+        "pop",
+        "rock"
+      ],
+      "scores": [
+        0.565,
+        0.422
+      ]
+    },
+    {
+      "type": "keyword",
+      "id": 1697,
+      "name": "atmospheric",
+      "lastfmTags": [
+        "ambient",
+        "dark ambient"
+      ],
+      "scores": [
+        0.558,
+        0.474
+      ],
+      "gameCount": 93,
+      "embedText": "atmospheric: ambient, quiet, instrumental — minimal speech and energy"
+    },
+    {
+      "type": "theme",
+      "id": 44,
+      "name": "Romance",
+      "lastfmTags": [
+        "Love",
+        "Gothic"
+      ],
+      "scores": [
+        0.557,
+        0.415
+      ]
+    },
+    {
+      "type": "keyword",
+      "id": 5,
+      "name": "zombies",
+      "lastfmTags": [
+        "punk",
+        "punk rock"
+      ],
+      "scores": [
+        0.551,
+        0.482
+      ],
+      "gameCount": 72
+    },
+    {
+      "type": "keyword",
+      "id": 4637,
+      "name": "corpse",
+      "lastfmTags": [
+        "death metal"
+      ],
+      "scores": [
+        0.548,
+        0.535
+      ],
+      "gameCount": 106
+    },
+    {
+      "type": "theme",
+      "id": 40,
+      "name": "Party",
+      "lastfmTags": [
+        "dance",
+        "punk"
+      ],
+      "scores": [
+        0.535,
+        0.497
+      ]
+    },
+    {
+      "type": "keyword",
+      "id": 78,
+      "name": "anime",
+      "lastfmTags": [
+        "japanese"
+      ],
+      "scores": [
+        0.533,
+        0.429
+      ],
+      "gameCount": 121
+    },
+    {
+      "type": "keyword",
+      "id": 1320,
+      "name": "undead",
+      "lastfmTags": [
+        "death metal",
+        "Melodic Death Metal"
+      ],
+      "scores": [
+        0.521,
+        0.511
+      ],
+      "gameCount": 108
+    },
+    {
+      "type": "keyword",
+      "id": 103,
+      "name": "cyberpunk",
+      "lastfmTags": [
+        "electronic"
+      ],
+      "scores": [
+        0.519,
+        0.494
+      ],
+      "gameCount": 62,
+      "embedText": "cyberpunk: electronic (not acoustic), energetic, dark — low mode, low acousticness"
+    },
+    {
+      "type": "keyword",
+      "id": 1033,
+      "name": "action-adventure",
+      "lastfmTags": [
+        "pop",
+        "pop rock"
+      ],
+      "scores": [
+        0.516,
+        0.411
+      ],
+      "gameCount": 314
+    },
+    {
+      "type": "keyword",
+      "id": 1403,
+      "name": "building",
+      "lastfmTags": [
+        "trance",
+        "instrumental"
+      ],
+      "scores": [
+        0.514,
+        0.415
+      ],
+      "gameCount": 121
+    },
+    {
+      "type": "keyword",
+      "id": 164,
+      "name": "ninja",
+      "lastfmTags": [
+        "japanese",
+        "punk"
+      ],
+      "scores": [
+        0.511,
+        0.409
+      ],
+      "gameCount": 58
+    },
+    {
+      "type": "genre",
+      "id": 14,
+      "name": "Sport",
+      "lastfmTags": [
+        "dance",
+        "rock"
+      ],
+      "scores": [
+        0.507,
+        0.479
+      ]
+    },
+    {
+      "type": "keyword",
+      "id": 4891,
+      "name": "melee",
+      "lastfmTags": [
+        "guitar",
+        "grindcore"
+      ],
+      "scores": [
+        0.506,
+        0.457
+      ],
+      "gameCount": 366
+    },
+    {
+      "type": "keyword",
+      "id": 170,
+      "name": "time travel",
+      "lastfmTags": [
+        "techno",
+        "synthpop"
+      ],
+      "scores": [
+        0.504,
+        0.473
+      ],
+      "gameCount": 86,
+      "embedText": "time travel: synthwave/ambient, moderate energy, electronic — diverse energy, instrumental"
+    },
+    {
+      "type": "theme",
+      "id": 28,
+      "name": "Business",
+      "lastfmTags": [
+        "jazz"
+      ],
+      "scores": [
+        0.501,
+        0.435
+      ]
+    },
+    {
+      "type": "keyword",
+      "id": 4614,
+      "name": "extreme violence",
+      "lastfmTags": [
+        "hardcore",
+        "thrash metal"
+      ],
+      "scores": [
+        0.5,
+        0.452
+      ],
+      "gameCount": 106
+    },
+    {
+      "type": "theme",
+      "id": 19,
+      "name": "Horror",
+      "lastfmTags": [
+        "Gothic",
+        "Gothic Metal"
+      ],
+      "scores": [
+        0.499,
+        0.431
+      ]
+    },
+    {
+      "type": "keyword",
+      "id": 1317,
+      "name": "apocalypse",
+      "lastfmTags": [
+        "doom metal",
+        "emo"
+      ],
+      "scores": [
+        0.485,
+        0.436
+      ],
+      "gameCount": 55
+    },
+    {
+      "type": "keyword",
+      "id": 6461,
+      "name": "flashback",
+      "lastfmTags": [
+        "90s",
+        "80s"
+      ],
+      "scores": [
+        0.484,
+        0.415
+      ],
+      "gameCount": 79
+    },
+    {
+      "type": "genre",
+      "id": 33,
+      "name": "Arcade",
+      "lastfmTags": [
+        "instrumental"
+      ],
+      "scores": [
+        0.482,
+        0.419
+      ]
+    },
+    {
+      "type": "keyword",
+      "id": 1754,
+      "name": "dark humor",
+      "lastfmTags": [
+        "dark ambient",
+        "Mellow"
+      ],
+      "scores": [
+        0.481,
+        0.33
+      ],
+      "gameCount": 63
+    },
+    {
+      "type": "theme",
+      "id": 18,
+      "name": "Science fiction",
+      "lastfmTags": [
+        "punk",
+        "punk rock"
+      ],
+      "scores": [
+        0.479,
+        0.457
+      ]
+    },
+    {
+      "type": "keyword",
+      "id": 2280,
+      "name": "climbing",
+      "lastfmTags": [
+        "rock",
+        "hard rock"
+      ],
+      "scores": [
+        0.479,
+        0.442
+      ],
+      "gameCount": 101
+    },
+    {
+      "type": "keyword",
+      "id": 147,
+      "name": "wizards",
+      "lastfmTags": [
+        "jazz",
+        "rap"
+      ],
+      "scores": [
+        0.479,
+        0.393
+      ],
+      "gameCount": 55
+    },
+    {
+      "type": "keyword",
+      "id": 1032,
+      "name": "insanity",
+      "lastfmTags": [
+        "psychedelic",
+        "soul"
+      ],
+      "scores": [
+        0.477,
+        0.389
+      ],
+      "gameCount": 55
+    },
+    {
+      "type": "theme",
+      "id": 27,
+      "name": "Comedy",
+      "lastfmTags": [
+        "pop"
+      ],
+      "scores": [
+        0.476,
+        0.455
+      ]
+    },
+    {
+      "type": "keyword",
+      "id": 221,
+      "name": "murder",
+      "lastfmTags": [
+        "death metal"
+      ],
+      "scores": [
+        0.472,
+        0.443
+      ],
+      "gameCount": 148
+    },
+    {
+      "type": "theme",
+      "id": 22,
+      "name": "Historical",
+      "lastfmTags": [
+        "classical"
+      ],
+      "scores": [
+        0.47,
+        0.432
+      ]
+    },
+    {
+      "type": "keyword",
+      "id": 151,
+      "name": "medieval",
+      "lastfmTags": [
+        "Classical",
+        "70s"
+      ],
+      "scores": [
+        0.47,
+        0.44
+      ],
+      "gameCount": 90
+    },
+    {
+      "type": "keyword",
+      "id": 4879,
+      "name": "potion",
+      "lastfmTags": [
+        "psychedelic",
+        "hip hop"
+      ],
+      "scores": [
+        0.47,
+        0.382
+      ],
+      "gameCount": 90
+    },
+    {
+      "type": "keyword",
+      "id": 5987,
+      "name": "team deathmatch",
+      "lastfmTags": [
+        "death metal",
+        "Melodic Death Metal"
+      ],
+      "scores": [
+        0.468,
+        0.403
+      ],
+      "gameCount": 63
+    },
+    {
+      "type": "keyword",
+      "id": 4372,
+      "name": "psone classics",
+      "lastfmTags": [
+        "doom metal",
+        "oldies"
+      ],
+      "scores": [
+        0.465,
+        0.442
+      ],
+      "gameCount": 56
+    },
+    {
+      "type": "genre",
+      "id": 36,
+      "name": "MOBA",
+      "lastfmTags": [
+        "screamo",
+        "electronica"
+      ],
+      "scores": [
+        0.462,
+        0.453
+      ]
+    },
+    {
+      "type": "theme",
+      "id": 42,
+      "name": "Erotic",
+      "lastfmTags": [
+        "Love",
+        "dance"
+      ],
+      "scores": [
+        0.461,
+        0.431
+      ]
+    },
+    {
+      "type": "theme",
+      "id": 20,
+      "name": "Thriller",
+      "lastfmTags": [
+        "Gothic",
+        "death metal"
+      ],
+      "scores": [
+        0.461,
+        0.457
+      ]
+    },
+    {
+      "type": "keyword",
+      "id": 61,
+      "name": "martial arts",
+      "lastfmTags": [
+        "dance",
+        "japanese"
+      ],
+      "scores": [
+        0.46,
+        0.441
+      ],
+      "gameCount": 86
+    },
+    {
+      "type": "genre",
+      "id": 4,
+      "name": "Fighting",
+      "lastfmTags": [
+        "punk",
+        "rock"
+      ],
+      "scores": [
+        0.459,
+        0.459
+      ]
+    },
+    {
+      "type": "theme",
+      "id": 23,
+      "name": "Stealth",
+      "lastfmTags": [
+        "dark ambient",
+        "ambient"
+      ],
+      "scores": [
+        0.459,
+        0.442
+      ]
+    },
+    {
+      "type": "keyword",
+      "id": 72,
+      "name": "exploration",
+      "lastfmTags": [
+        "instrumental",
+        "ambient"
+      ],
+      "scores": [
+        0.458,
+        0.351
+      ],
+      "gameCount": 198
+    },
+    {
+      "type": "keyword",
+      "id": 392,
+      "name": "construction",
+      "lastfmTags": [
+        "ambient",
+        "instrumental"
+      ],
+      "scores": [
+        0.452,
+        0.451
+      ],
+      "gameCount": 56
+    },
+    {
+      "type": "keyword",
+      "id": 1107,
+      "name": "war",
+      "lastfmTags": [
+        "rock",
+        "metal"
+      ],
+      "scores": [
+        0.448,
+        0.414
+      ],
+      "gameCount": 127
+    },
+    {
+      "type": "theme",
+      "id": 31,
+      "name": "Drama",
+      "lastfmTags": [
+        "punk",
+        "hardcore"
+      ],
+      "scores": [
+        0.445,
+        0.399
+      ]
+    },
+    {
+      "type": "keyword",
+      "id": 6541,
+      "name": "poisoning",
+      "lastfmTags": [
+        "psychedelic",
+        "heavy metal"
+      ],
+      "scores": [
+        0.443,
+        0.387
+      ],
+      "gameCount": 71
+    },
+    {
+      "type": "keyword",
+      "id": 2324,
+      "name": "swimming",
+      "lastfmTags": [
+        "dance",
+        "rock"
+      ],
+      "scores": [
+        0.442,
+        0.38
+      ],
+      "gameCount": 118
+    },
+    {
+      "type": "keyword",
+      "id": 2141,
+      "name": "slow-motion",
+      "lastfmTags": [
+        "dance",
+        "electronic"
+      ],
+      "scores": [
+        0.442,
+        0.407
+      ],
+      "gameCount": 72
+    },
+    {
+      "type": "keyword",
+      "id": 429,
+      "name": "dystopian",
+      "lastfmTags": [
+        "punk",
+        "post-punk"
+      ],
+      "scores": [
+        0.44,
+        0.415
+      ],
+      "gameCount": 68
+    },
+    {
+      "type": "keyword",
+      "id": 69,
+      "name": "post-apocalyptic",
+      "lastfmTags": [
+        "Melodic Death Metal",
+        "Psychedelic Rock"
+      ],
+      "scores": [
+        0.439,
+        0.417
+      ],
+      "gameCount": 119,
+      "embedText": "post-apocalyptic: desolate, dark, minor key — low valence and mode, instrumental"
+    },
+    {
+      "type": "keyword",
+      "id": 994,
+      "name": "management",
+      "lastfmTags": [
+        "instrumental",
+        "ambient"
+      ],
+      "scores": [
+        0.438,
+        0.414
+      ],
+      "gameCount": 73
+    },
+    {
+      "type": "keyword",
+      "id": 563,
+      "name": "military",
+      "lastfmTags": [
+        "industrial",
+        "country"
+      ],
+      "scores": [
+        0.436,
+        0.42
+      ],
+      "gameCount": 135
+    },
+    {
+      "type": "keyword",
+      "id": 4407,
+      "name": "skeletons",
+      "lastfmTags": [
+        "rock",
+        "thrash metal"
+      ],
+      "scores": [
+        0.434,
+        0.422
+      ],
+      "gameCount": 61
+    },
+    {
+      "type": "genre",
+      "id": 30,
+      "name": "Pinball",
+      "lastfmTags": [
+        "dance",
+        "jazz"
+      ],
+      "scores": [
+        0.431,
+        0.352
+      ]
+    },
+    {
+      "type": "theme",
+      "id": 17,
+      "name": "Fantasy",
+      "lastfmTags": [
+        "folk"
+      ],
+      "scores": [
+        0.431,
+        0.406
+      ]
+    },
+    {
+      "type": "keyword",
+      "id": 1102,
+      "name": "religion",
+      "lastfmTags": [
+        "soul",
+        "Love"
+      ],
+      "scores": [
+        0.431,
+        0.415
+      ],
+      "gameCount": 68
+    },
+    {
+      "type": "keyword",
+      "id": 575,
+      "name": "robots",
+      "lastfmTags": [
+        "industrial",
+        "electronic"
+      ],
+      "scores": [
+        0.43,
+        0.403
+      ],
+      "gameCount": 190
+    },
+    {
+      "type": "keyword",
+      "id": 5308,
+      "name": "rpg elements",
+      "lastfmTags": [
+        "Power metal",
+        "metal"
+      ],
+      "scores": [
+        0.428,
+        0.424
+      ],
+      "gameCount": 160
+    },
+    {
+      "type": "keyword",
+      "id": 5214,
+      "name": "movie reference",
+      "lastfmTags": [
+        "Soundtrack",
+        "90s"
+      ],
+      "scores": [
+        0.428,
+        0.359
+      ],
+      "gameCount": 56
+    },
+    {
+      "type": "keyword",
+      "id": 1440,
+      "name": "artificial intelligence",
+      "lastfmTags": [
+        "electronic",
+        "industrial"
+      ],
+      "scores": [
+        0.426,
+        0.371
+      ],
+      "gameCount": 250
+    },
+    {
+      "type": "theme",
+      "id": 1,
+      "name": "Action",
+      "lastfmTags": [
+        "dance",
+        "pop rock"
+      ],
+      "scores": [
+        0.421,
+        0.362
+      ]
+    },
+    {
+      "type": "genre",
+      "id": 13,
+      "name": "Simulator",
+      "lastfmTags": [
+        "classical",
+        "instrumental"
+      ],
+      "scores": [
+        0.42,
+        0.312
+      ]
+    },
+    {
+      "type": "keyword",
+      "id": 6298,
+      "name": "camping",
+      "lastfmTags": [
+        "lounge",
+        "trance"
+      ],
+      "scores": [
+        0.42,
+        0.381
+      ],
+      "gameCount": 70
+    },
+    {
+      "type": "genre",
+      "id": 9,
+      "name": "Puzzle",
+      "lastfmTags": [
+        "instrumental",
+        "ambient"
+      ],
+      "scores": [
+        0.419,
+        0.41
+      ]
+    },
+    {
+      "type": "genre",
+      "id": 24,
+      "name": "Tactical",
+      "lastfmTags": [
+        "hardcore",
+        "punk"
+      ],
+      "scores": [
+        0.419,
+        0.415
+      ]
+    },
+    {
+      "type": "keyword",
+      "id": 4990,
+      "name": "instant kill",
+      "lastfmTags": [
+        "death metal",
+        "Melodic Death Metal"
+      ],
+      "scores": [
+        0.419,
+        0.381
+      ],
+      "gameCount": 133
+    },
+    {
+      "type": "theme",
+      "id": 35,
+      "name": "Kids",
+      "lastfmTags": [
+        "pop"
+      ],
+      "scores": [
+        0.417,
+        0.416
+      ]
+    },
+    {
+      "type": "theme",
+      "id": 43,
+      "name": "Mystery",
+      "lastfmTags": [
+        "dark ambient",
+        "jazz"
+      ],
+      "scores": [
+        0.416,
+        0.402
+      ]
+    },
+    {
+      "type": "theme",
+      "id": 39,
+      "name": "Warfare",
+      "lastfmTags": [
+        "doom metal",
+        "thrash metal"
+      ],
+      "scores": [
+        0.412,
+        0.404
+      ]
+    },
+    {
+      "type": "keyword",
+      "id": 4329,
+      "name": "cat",
+      "lastfmTags": [
+        "pop"
+      ],
+      "scores": [
+        0.41,
+        0.397
+      ],
+      "gameCount": 75
+    },
+    {
+      "type": "theme",
+      "id": 33,
+      "name": "Sandbox",
+      "lastfmTags": [
+        "ambient",
+        "instrumental"
+      ],
+      "scores": [
+        0.408,
+        0.392
+      ]
+    },
+    {
+      "type": "theme",
+      "id": 32,
+      "name": "Non-fiction",
+      "lastfmTags": [
+        "classical",
+        "folk"
+      ],
+      "scores": [
+        0.407,
+        0.4
+      ]
+    },
+    {
+      "type": "keyword",
+      "id": 2841,
+      "name": "airplane",
+      "lastfmTags": [
+        "trip-hop",
+        "electronic"
+      ],
+      "scores": [
+        0.406,
+        0.391
+      ],
+      "gameCount": 67
+    },
+    {
+      "type": "keyword",
+      "id": 1219,
+      "name": "espionage",
+      "lastfmTags": [
+        "russian",
+        "electronic"
+      ],
+      "scores": [
+        0.406,
+        0.391
+      ],
+      "gameCount": 57
+    },
+    {
+      "type": "keyword",
+      "id": 1669,
+      "name": "crime",
+      "lastfmTags": [
+        "dance",
+        "jazz"
+      ],
+      "scores": [
+        0.405,
+        0.391
+      ],
+      "gameCount": 114
+    },
+    {
+      "type": "keyword",
+      "id": 3,
+      "name": "aliens",
+      "lastfmTags": [
+        "techno",
+        "indie"
+      ],
+      "scores": [
+        0.404,
+        0.367
+      ],
+      "gameCount": 148
+    },
+    {
+      "type": "keyword",
+      "id": 57,
+      "name": "motorcycle",
+      "lastfmTags": [
+        "techno",
+        "guitar"
+      ],
+      "scores": [
+        0.404,
+        0.4
+      ],
+      "gameCount": 63
+    },
+    {
+      "type": "keyword",
+      "id": 2387,
+      "name": "superhero",
+      "lastfmTags": [
+        "Power metal",
+        "punk"
+      ],
+      "scores": [
+        0.403,
+        0.401
+      ],
+      "gameCount": 55
+    },
+    {
+      "type": "genre",
+      "id": 5,
+      "name": "Shooter",
+      "lastfmTags": [
+        "metal",
+        "grindcore"
+      ],
+      "scores": [
+        0.397,
+        0.392
+      ]
+    },
+    {
+      "type": "keyword",
+      "id": 5999,
+      "name": "stealth kill",
+      "lastfmTags": [
+        "ambient",
+        "dark ambient"
+      ],
+      "scores": [
+        0.394,
+        0.387
+      ],
+      "gameCount": 98
+    },
+    {
+      "type": "keyword",
+      "id": 2472,
+      "name": "sword & sorcery",
+      "lastfmTags": [
+        "Gothic Metal",
+        "classical"
+      ],
+      "scores": [
+        0.393,
+        0.369
+      ],
+      "gameCount": 117
+    },
+    {
+      "type": "keyword",
+      "id": 6621,
+      "name": "vent crawling",
+      "lastfmTags": [
+        "funk",
+        "jazz fusion"
+      ],
+      "scores": [
+        0.392,
+        0.34
+      ],
+      "gameCount": 64
+    },
+    {
+      "type": "keyword",
+      "id": 660,
+      "name": "run and gun",
+      "lastfmTags": [
+        "metal",
+        "punk rock"
+      ],
+      "scores": [
+        0.388,
+        0.354
+      ],
+      "gameCount": 84,
+      "embedText": "run and gun: fast, high energy, very consistent — like bullet hell but slightly less extreme"
+    },
+    {
+      "type": "keyword",
+      "id": 5329,
+      "name": "coming of age",
+      "lastfmTags": [
+        "80s",
+        "new wave"
+      ],
+      "scores": [
+        0.387,
+        0.36
+      ],
+      "gameCount": 58
+    },
+    {
+      "type": "keyword",
+      "id": 1710,
+      "name": "snow",
+      "lastfmTags": [
+        "ambient",
+        "instrumental"
+      ],
+      "scores": [
+        0.386,
+        0.377
+      ],
+      "gameCount": 166
+    },
+    {
+      "type": "keyword",
+      "id": 26906,
+      "name": "retroachievements",
+      "lastfmTags": [
+        "90s",
+        "industrial"
+      ],
+      "scores": [
+        0.385,
+        0.337
+      ],
+      "gameCount": 92
+    },
+    {
+      "type": "genre",
+      "id": 15,
+      "name": "Strategy",
+      "lastfmTags": [
+        "instrumental",
+        "ambient",
+        "dark ambient"
+      ],
+      "scores": [
+        0.384,
+        0.33
+      ]
+    },
+
+    {
+      "type": "genre",
+      "id": 10,
+      "name": "Racing",
+      "lastfmTags": [
+        "j-pop",
+        "rock",
+        "pop rock"
+      ],
+      "scores": [
+        0.383,
+        0.36
+      ]
+    },
+    {
+      "type": "theme",
+      "id": 34,
+      "name": "Educational",
+      "lastfmTags": [
+        "classical"
+      ],
+      "scores": [
+        0.382,
+        0.362
+      ]
+    },
+    {
+      "type": "keyword",
+      "id": 1675,
+      "name": "revenge",
+      "lastfmTags": [
+        "thrash metal"
+      ],
+      "scores": [
+        0.381,
+        0.365
+      ],
+      "gameCount": 76
+    },
+    {
+      "type": "keyword",
+      "id": 1,
+      "name": "modern warfare",
+      "lastfmTags": [
+        "doom metal",
+        "hardcore"
+      ],
+      "scores": [
+        0.378,
+        0.336
+      ],
+      "gameCount": 95
+    },
+    {
+      "type": "keyword",
+      "id": 3831,
+      "name": "explosion",
+      "lastfmTags": [
+        "Power metal",
+        "pop"
+      ],
+      "scores": [
+        0.371,
+        0.366
+      ],
+      "gameCount": 349
+    },
+    {
+      "type": "keyword",
+      "id": 1322,
+      "name": "mutants",
+      "lastfmTags": [
+        "punk rock",
+        "synthpop"
+      ],
+      "scores": [
+        0.37,
+        0.364
+      ],
+      "gameCount": 63
+    },
+    {
+      "type": "genre",
+      "id": 8,
+      "name": "Platform",
+      "lastfmTags": [
+        "pop",
+        "rock",
+        "jazz fusion",
+        "japanese",
+        "80s"
+      ],
+      "scores": [
+        0.368,
+        0.363
+      ]
+    },
+    {
+      "type": "keyword",
+      "id": 4,
+      "name": "pirates",
+      "lastfmTags": [
+        "punk",
+        "blues",
+        "jazz fusion",
+        "jazz"
+      ],
+      "scores": [
+        0.368,
+        0.364
+      ],
+      "gameCount": 59
+    },
+    {
+      "type": "keyword",
+      "id": 947,
+      "name": "spaceship",
+      "lastfmTags": [
+        "techno",
+        "industrial"
+      ],
+      "scores": [
+        0.366,
+        0.359
+      ],
+      "gameCount": 84
+    },
+    {
+      "type": "keyword",
+      "id": 1345,
+      "name": "traps",
+      "lastfmTags": [
+        "dance",
+        "experimental"
+      ],
+      "scores": [
+        0.365,
+        0.353
+      ],
+      "gameCount": 108
+    },
+    {
+      "type": "keyword",
+      "id": 5029,
+      "name": "difficulty level",
+      "lastfmTags": [
+        "hard rock",
+        "hardcore"
+      ],
+      "scores": [
+        0.363,
+        0.341
+      ],
+      "gameCount": 271
+    },
+    {
+      "type": "theme",
+      "id": 38,
+      "name": "Open world",
+      "lastfmTags": [
+        "country",
+        "ambient",
+        "instrumental",
+        "indie"
+      ],
+      "scores": [
+        0.362,
+        0.36
+      ]
+    },
+    {
+      "type": "keyword",
+      "id": 274,
+      "name": "minigames",
+      "lastfmTags": [
+        "pop"
+      ],
+      "scores": [
+        0.362,
+        0.313
+      ],
+      "gameCount": 149
+    },
+    {
+      "type": "keyword",
+      "id": 5789,
+      "name": "realism",
+      "lastfmTags": [
+        "classical"
+      ],
+      "scores": [
+        0.361,
+        0.318
+      ],
+      "gameCount": 72
+    },
+    {
+      "type": "keyword",
+      "id": 1308,
+      "name": "gore",
+      "lastfmTags": [
+        "Gothic",
+        "punk"
+      ],
+      "scores": [
+        0.361,
+        0.358
+      ],
+      "gameCount": 56
+    },
+    {
+      "type": "keyword",
+      "id": 4352,
+      "name": "mind control",
+      "lastfmTags": [
+        "psychedelic",
+        "soul"
+      ],
+      "scores": [
+        0.359,
+        0.341
+      ],
+      "gameCount": 63
+    },
+    {
+      "type": "keyword",
+      "id": 4992,
+      "name": "infinite ammo",
+      "lastfmTags": [
+        "black metal",
+        "Nu Metal"
+      ],
+      "scores": [
+        0.359,
+        0.345
+      ],
+      "gameCount": 56
+    },
+    {
+      "type": "keyword",
+      "id": 288,
+      "name": "2d",
+      "lastfmTags": [
+        "jazz fusion",
+        "80s",
+        "pop",
+        "rock"
+      ],
+      "scores": [
+        0.356,
+        0.341
+      ],
+      "gameCount": 69
+    },
+    {
+      "type": "keyword",
+      "id": 1381,
+      "name": "princess",
+      "lastfmTags": [
+        "j-pop",
+        "japanese",
+        "country"
+      ],
+      "scores": [
+        0.356,
+        0.353
+      ],
+      "gameCount": 57
+    },
+    {
+      "type": "keyword",
+      "id": 623,
+      "name": "horse",
+      "lastfmTags": [
+        "country"
+      ],
+      "scores": [
+        0.355,
+        0.347
+      ],
+      "gameCount": 102
+    },
+    {
+      "type": "keyword",
+      "id": 250,
+      "name": "3d",
+      "lastfmTags": [
+        "rock",
+        "90s",
+        "doom metal"
+      ],
+      "scores": [
+        0.353,
+        0.348
+      ],
+      "gameCount": 90
+    },
+    {
+      "type": "keyword",
+      "id": 5517,
+      "name": "theft",
+      "lastfmTags": [
+        "punk",
+        "punk rock",
+        "post-punk",
+        "metal"
+      ],
+      "scores": [
+        0.351,
+        0.321
+      ],
+      "gameCount": 68
+    },
+    {
+      "type": "genre",
+      "id": 2,
+      "name": "Point-and-click",
+      "lastfmTags": [
+        "j-pop",
+        "classical",
+        "ambient",
+        "dark ambient",
+        "instrumental"
+      ],
+      "scores": [
+        0.347,
+        0.319
+      ]
+    },
+    {
+      "type": "keyword",
+      "id": 22,
+      "name": "assassin",
+      "lastfmTags": [
+        "death metal",
+        "dance"
+      ],
+      "scores": [
+        0.346,
+        0.343
+      ],
+      "gameCount": 83
+    },
+    {
+      "type": "keyword",
+      "id": 5307,
+      "name": "political thriller",
+      "lastfmTags": [
+        "death metal",
+        "Classical"
+      ],
+      "scores": [
+        0.346,
+        0.344
+      ],
+      "gameCount": 70
+    },
+    {
+      "type": "genre",
+      "id": 25,
+      "name": "Hack and slash/Beat 'em up",
+      "lastfmTags": [
+        "grindcore",
+        "punk"
+      ],
+      "scores": [
+        0.342,
+        0.319
+      ]
+    }
+  ]
+}
